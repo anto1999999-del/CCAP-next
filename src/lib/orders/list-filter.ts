@@ -1,4 +1,5 @@
 import { ObjectId } from "mongodb";
+import { orderNumberMatches } from "./order-number";
 
 /**
  * Which orders a filter in the back office shows.
@@ -54,6 +55,9 @@ export function orderListFilter(
 
     // An id is only meaningful whole, so a complete one is matched as well.
     if (/^[a-f\d]{24}$/i.test(term)) matches.push({ _id: new ObjectId(term) });
+
+    // The short reference and the Pinnacle work order number.
+    matches.push(...orderNumberMatches(term));
 
     filter.$or = matches;
   }

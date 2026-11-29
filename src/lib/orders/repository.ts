@@ -54,6 +54,9 @@ function toOrder(document: OrderDocument): Order {
           supplier: {
             state: document.supplierOrder.state,
             message: document.supplierOrder.message,
+            ...(document.supplierOrder.proOrderNumber
+              ? { proOrderNumber: document.supplierOrder.proOrderNumber }
+              : {}),
           },
         }
       : {}),
@@ -107,7 +110,11 @@ export async function listForUser(userId: string): Promise<Order[]> {
 }
 
 export type OrderQuery = {
-  /** Free text over the part, the customer, their phone, address or order id. */
+  /**
+   * Free text over the part, the customer, their phone, address, the order id
+   * (whole, or the six characters the emails and the list show) or the
+   * Pinnacle work order number.
+   */
   search?: string;
   /** One of the four statuses, "Hidden", "Awaiting payment", or nothing for every paid order. */
   status?: string;
@@ -162,6 +169,19 @@ export async function listOrders({
     from: total === 0 ? 0 : (safePage - 1) * size + 1,
     to: Math.min(safePage * size, total),
   };
+}
+
+/** Record the work order number Pinnacle Pro gave an order. */
+export async function recordProOrderNumber(
+  orderId: string,
+  proOrderNumber: number,
+): Promise<void> {
+  await (
+    await orders()
+  ).updateOne(
+    { _id: new ObjectId(orderId), supplierOrder: { $exists: true } },
+    { $set: { "supplierOrder.proOrderNumber": proOrderNumber } },
+  );
 }
 
 /** How many orders sit behind each filter, including the hidden ones. */
