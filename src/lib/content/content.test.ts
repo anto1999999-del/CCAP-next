@@ -97,6 +97,82 @@ describe("markdown rendering", () => {
     expect(html).toContain("<td>Cerato</td>");
   });
 
+  // The three Sydney wrecker posts are stored as markdown with stock tables,
+  // numbered fitment checks and italic photo captions. Before these were
+  // understood the live pages showed raw "| Model | Parts listed |...|---|".
+  it("renders a pipe table as a table", () => {
+    const html = renderBody(
+      [
+        "On 16 November we had 4,670 Subaru parts listed:",
+        "",
+        "| Model | Parts listed |",
+        "|---|---:|",
+        "| Forester | 1,810 |",
+        "| **WRX** | 362 |",
+        "",
+        "Forester is the big one.",
+      ].join("\n"),
+      "markdown",
+    );
+
+    expect(html).not.toContain("|");
+    expect(html).toContain("<table>");
+    expect(html).toContain(
+      '<thead><tr><th scope="col">Model</th><th scope="col">Parts listed</th></tr></thead>',
+    );
+    expect(html).toContain("<tr><td>Forester</td><td>1,810</td></tr>");
+    expect(html).toContain("<td><strong>WRX</strong></td>");
+    expect(html.match(/<tr>/g)).toHaveLength(3);
+    expect(html).toContain("<p>Forester is the big one.</p>");
+  });
+
+  it("leaves a line with pipes but no separator row as text", () => {
+    const html = renderBody("| not | a table |", "markdown");
+    expect(html).not.toContain("<table>");
+    expect(html).toContain("<p>| not | a table |</p>");
+  });
+
+  it("renders numbered lines as one ordered list", () => {
+    const html = renderBody(
+      [
+        "Have these ready before you buy:",
+        "",
+        "1. **Registration or VIN.** We check fitment.",
+        "2. **Build date.** Generations changed in 2008.",
+        "3. **Engine.**",
+        "",
+        "Then ring us.",
+      ].join("\n"),
+      "markdown",
+    );
+
+    expect(html.match(/<ol>/g)).toHaveLength(1);
+    expect(html.match(/<li>/g)).toHaveLength(3);
+    expect(html).toContain("<li><strong>Registration or VIN.</strong> We check fitment.</li>");
+    expect(html).not.toMatch(/<li>\d+\./);
+    expect(html).toContain("</ol>\n<p>Then ring us.</p>");
+  });
+
+  it("does not run a bulleted list into a numbered one", () => {
+    const html = renderBody("- one\n- two\n1. first\n2. second", "markdown");
+    expect(html).toBe(
+      "<ul>\n<li>one</li>\n<li>two</li>\n</ul>\n<ol>\n<li>first</li>\n<li>second</li>\n</ol>",
+    );
+  });
+
+  it("renders *single stars* as italic without touching bold or arithmetic", () => {
+    const caption = renderBody("*A 2025 Crosstrek in our yard. Late model donors.*", "markdown");
+    expect(caption).toBe("<p><em>A 2025 Crosstrek in our yard. Late model donors.</em></p>");
+
+    const mixed = renderBody("**Bold** then *italic* then 2 * 3 * 4", "markdown");
+    expect(mixed).toBe("<p><strong>Bold</strong> then <em>italic</em> then 2 * 3 * 4</p>");
+  });
+
+  it("gives a markdown image one loading attribute, not two", () => {
+    const html = renderBody("![A gearbox](/media/gearbox.webp)", "markdown");
+    expect(html.match(/loading=/g)).toHaveLength(1);
+  });
+
   it("writes an excerpt from the body when nobody has written one", () => {
     const excerpt = excerptFrom(
       "## Heading\n\nThe first sentence of the article carries on for a while.",
