@@ -43,26 +43,51 @@ export const YARD_PHOTOS = {
   navara: photo(18, "Nissan Navara with front-end damage"),
 } as const satisfies Record<string, YardPhoto>;
 
+/*
+  The December 2026 set, photographed by the yard for the website and named by
+  the car's Pinnacle stock number, so a photo and the car's parts can always
+  be matched. Harout chose the angle for each (left front unless noted).
+*/
+const stock = (stockNo: string, car: string): YardPhoto => ({
+  src: `/images/stock/${stockNo.toLowerCase()}.webp`,
+  alt: `A ${car}, stock number ${stockNo}, in the Central Coast Auto Parts yard, Berkeley Vale`,
+});
+
+export const STOCK_PHOTOS = {
+  CC0300: stock("CC0300", "Hyundai Staria"),
+  CC0415: stock("CC0415", "Kia Tasman, right rear"),
+  CC0497: stock("CC0497", "Toyota HiAce van"),
+  CC0487: stock("CC0487", "Kia Sorento"),
+  CC0486: stock("CC0486", "Hyundai iLoad van"),
+  CC0481: stock("CC0481", "Hyundai i30 N, right rear"),
+  CC0436: stock("CC0436", "Hyundai Santa Fe"),
+  CC0437: stock("CC0437", "Kia Carnival"),
+} as const satisfies Record<string, YardPhoto>;
+
+/**
+ * The cars shown under "On the yard now", in this order. Their year, make,
+ * model and part count come live from the parts feed; only the photo is ours.
+ * Add a stock number here with its photo in STOCK_PHOTOS to show another car;
+ * a car whose parts have all sold drops off by itself.
+ */
+export const FEATURED_STOCK = Object.keys(STOCK_PHOTOS) as (keyof typeof STOCK_PHOTOS)[];
+
 /** One photo per page, none repeated between neighbouring pages. */
 export const PAGE_PHOTOS = {
-  home: YARD_PHOTOS.outlander,
-  homeWhyUs: YARD_PHOTOS.colorado,
-  helpBand: YARD_PHOTOS.iload,
-  about: YARD_PHOTOS.xv,
-  aboutStory: [
-    YARD_PHOTOS.wrx,
-    YARD_PHOTOS.tucson,
-    YARD_PHOTOS.lexusIsConvertible,
-  ],
-  contact: YARD_PHOTOS.brz,
-  contactVisit: YARD_PHOTOS.outlanderRear,
-  sellYourCar: YARD_PHOTOS.lexusIs,
-  gallery: YARD_PHOTOS.elgrand,
-  partsHub: YARD_PHOTOS.lexusNx,
-  wreckersHub: YARD_PHOTOS.lexusIsRear,
-  signIn: YARD_PHOTOS.i30,
-  forgotPassword: YARD_PHOTOS.cx5,
-  resetPassword: YARD_PHOTOS.hiace,
+  home: STOCK_PHOTOS.CC0487,
+  homeWhyUs: STOCK_PHOTOS.CC0436,
+  helpBand: STOCK_PHOTOS.CC0486,
+  about: STOCK_PHOTOS.CC0437,
+  aboutStory: [STOCK_PHOTOS.CC0481, STOCK_PHOTOS.CC0415, STOCK_PHOTOS.CC0497],
+  contact: STOCK_PHOTOS.CC0300,
+  contactVisit: STOCK_PHOTOS.CC0415,
+  sellYourCar: STOCK_PHOTOS.CC0497,
+  gallery: STOCK_PHOTOS.CC0481,
+  partsHub: STOCK_PHOTOS.CC0436,
+  wreckersHub: STOCK_PHOTOS.CC0300,
+  signIn: STOCK_PHOTOS.CC0415,
+  forgotPassword: STOCK_PHOTOS.CC0437,
+  resetPassword: STOCK_PHOTOS.CC0486,
 } as const;
 
 /** By part-category slug. The engine page shows an open engine bay. */
@@ -81,9 +106,9 @@ export const CATEGORY_PHOTOS: Record<string, YardPhoto> = {
  * the set yet, so Ford shows a van until a Ford is photographed.
  */
 export const MAKE_PHOTOS: Record<string, YardPhoto> = {
-  hyundai: YARD_PHOTOS.i30,
-  kia: YARD_PHOTOS.cerato,
-  toyota: YARD_PHOTOS.hiace,
+  hyundai: STOCK_PHOTOS.CC0300,
+  kia: STOCK_PHOTOS.CC0487,
+  toyota: STOCK_PHOTOS.CC0497,
   subaru: YARD_PHOTOS.brz,
   mitsubishi: YARD_PHOTOS.outlanderRear,
   mazda: YARD_PHOTOS.cx5,

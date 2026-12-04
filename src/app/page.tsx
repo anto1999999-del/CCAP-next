@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { withSeoOverride } from "@/lib/seo/override-store";
 import JsonLd from "@/components/JsonLd";
 import HomeHero from "@/components/home/HomeHero";
+import YardCars from "@/components/home/YardCars";
 import SupplyTags from "@/components/home/SupplyTags";
 import { WhyChooseUs, WhyUsedParts } from "@/components/home/WhySections";
 import HomeReviews from "@/components/home/HomeReviews";
@@ -9,6 +10,13 @@ import HomeFaq from "@/components/home/HomeFaq";
 import HomeContact from "@/components/home/HomeContact";
 import { HOMEPAGE_FAQS, faqSchema } from "@/lib/faqs";
 import { homeBusinessSchema } from "@/lib/schema/business";
+
+/*
+  Rebuilt daily, like the category and make pages, so "On the yard now"
+  follows the nightly parts sync: part counts stay current and a car whose
+  last part sold drops off. The rest of the page does not change between builds.
+*/
+export const revalidate = 86400;
 
 const BASE_METADATA: Metadata = {
   /*
@@ -47,6 +55,7 @@ export default function HomePage() {
       <JsonLd data={faqSchema(HOMEPAGE_FAQS)} />
 
       <HomeHero />
+      <YardCars />
       <SupplyTags />
       <WhyUsedParts />
       <WhyChooseUs />
