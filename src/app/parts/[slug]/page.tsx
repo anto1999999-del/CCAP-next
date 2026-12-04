@@ -23,7 +23,6 @@ import {
 } from "@/lib/content/part-categories";
 import { breadcrumbSchema } from "@/lib/schema/breadcrumbs";
 import { site } from "@/lib/site";
-import { stagger } from "@/components/ui/motion";
 import PageHero, { PARTS_HERO_ACTIONS } from "@/components/layout/PageHero";
 import { sentenceCase } from "@/lib/content/sentence-case";
 import { CATEGORY_PHOTOS, FALLBACK_PHOTO } from "@/lib/content/yard-photos";
@@ -232,13 +231,12 @@ export default async function PartCategoryPage({ params }: { params: Params }) {
             Why Buy From {site.name}?
           </h2>
           <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {REASONS.map((reason, index) => {
+            {REASONS.map((reason) => {
               const Glyph = reason.icon;
               return (
                 <li
                   key={reason.title}
-                  className="home-reveal border-night-line bg-night-raised rounded-tile border p-6"
-                  style={stagger(index % 4)}
+                  className="border-night-line bg-night-raised rounded-tile border p-6"
                 >
                   <span className="bg-brand/15 text-brand-text rounded-control mb-6 inline-flex h-10 w-10 items-center justify-center">
                     <Glyph size={20} weight="duotone" aria-hidden="true" />

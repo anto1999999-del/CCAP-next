@@ -243,7 +243,7 @@ export default function SiteHeader({ parts }: { parts: PartsMenu }) {
 
       <header
         ref={headerRef}
-        className="border-night-line bg-night/95 supports-[backdrop-filter]:bg-night/85 sticky top-0 z-50 border-b text-white backdrop-blur"
+        className="border-night-line bg-night sticky top-0 z-50 border-b text-white"
       >
         <Container className="flex h-[68px] items-center gap-3 sm:gap-6 xl:gap-8">
           <Link href="/" onClick={close} className="shrink-0">

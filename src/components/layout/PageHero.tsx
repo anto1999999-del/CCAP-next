@@ -7,7 +7,6 @@ import TrustLine, {
   DEFAULT_TRUST,
   type TrustItem,
 } from "@/components/ui/TrustLine";
-import { stagger } from "@/components/ui/motion";
 import type { YardPhoto } from "@/lib/content/yard-photos";
 
 /**
@@ -69,10 +68,7 @@ export default function PageHero({
       >
         <div className={photo ? "lg:col-span-6" : "max-w-3xl lg:py-2"}>
           {eyebrow && (
-            <p
-              className="home-enter text-haze mb-4 inline-flex items-center gap-2 text-[13px] font-medium"
-              style={stagger(0)}
-            >
+            <p className="text-haze mb-4 inline-flex items-center gap-2 text-[13px] font-medium">
               <span
                 className="bg-brand h-1.5 w-1.5 rounded-full"
                 aria-hidden="true"
@@ -81,15 +77,10 @@ export default function PageHero({
             </p>
           )}
 
-          <h1 className="home-enter heading-page mb-4" style={stagger(1)}>
-            {title}
-          </h1>
+          <h1 className="heading-page mb-4">{title}</h1>
 
           {subtitle && (
-            <div
-              className="home-enter text-haze max-w-[56ch] text-[0.95rem] leading-relaxed"
-              style={stagger(2)}
-            >
+            <div className="text-haze max-w-[56ch] text-[0.95rem] leading-relaxed">
               {subtitle}
             </div>
           )}
@@ -97,10 +88,7 @@ export default function PageHero({
           {children}
 
           {actions.length > 0 && (
-            <div
-              className="home-enter mt-7 flex flex-wrap gap-3"
-              style={stagger(3)}
-            >
+            <div className="mt-7 flex flex-wrap gap-3">
               {actions.map((action, index) =>
                 index === 0 ? (
                   <Link
@@ -129,9 +117,7 @@ export default function PageHero({
             </div>
           )}
 
-          {trustItems && (
-            <TrustLine items={trustItems} className="home-enter mt-7" />
-          )}
+          {trustItems && <TrustLine items={trustItems} className="mt-7" />}
         </div>
 
         {photo && (
@@ -144,7 +130,7 @@ export default function PageHero({
               sizes="(min-width: 1280px) 560px, (min-width: 1024px) 45vw, 100vw"
               className="object-cover"
             />
-            <p className="absolute bottom-3 left-3 rounded-full bg-black/55 px-3 py-1 text-xs font-medium backdrop-blur-md">
+            <p className="absolute bottom-3 left-3 rounded-full bg-black/75 px-3 py-1 text-xs font-medium">
               On the yard in Berkeley Vale
             </p>
           </div>

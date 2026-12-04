@@ -1,10 +1,28 @@
 import { describe, expect, it } from "vitest";
-import { stockCarsFrom } from "./stock-cars";
-import type { CatalogPart } from "./types";
+import { newestStockCars } from "./stock-cars";
+import type { CatalogPart, PartImage } from "./types";
 
-const part = (stockNo: string | null, manufacturer = "KIA", model = "SORENTO", year: string | number = "2025"): CatalogPart => ({
+const VEHICLE: PartImage = {
+  type: "Vehicle",
+  img: "/v1/image/m/car.jpeg",
+  thumb: null,
+};
+const PART_PHOTO: PartImage = {
+  type: "Part",
+  img: "/v1/image/m/door.jpeg",
+  thumb: null,
+};
+
+let next = 0;
+const part = (
+  stockNo: string | null,
+  images: PartImage[] | null = [VEHICLE],
+  manufacturer = "KIA",
+  model = "SORENTO",
+  year: string | number = "2025",
+): CatalogPart => ({
   urgId: "nw42",
-  invNumber: Math.random().toString(),
+  invNumber: String((next += 1)),
   stockNo,
   itemName: "Door",
   manufacturer,
@@ -17,44 +35,72 @@ const part = (stockNo: string | null, manufacturer = "KIA", model = "SORENTO", y
   tag: null,
   odoReading: null,
   comments: null,
-  images: null,
+  images,
 });
 
-describe("stockCarsFrom", () => {
+describe("newestStockCars", () => {
   it("groups parts by the car they came off and counts them", () => {
-    const parts = [part("CC0487"), part("CC0487"), part("CC0300", "HYUNDAI", "STARIA", 2024)];
-    expect(stockCarsFrom(parts, ["CC0300", "CC0487"])).toEqual([
-      { stockNo: "CC0300", year: "2024", make: "Hyundai", model: "Staria", partCount: 1 },
-      { stockNo: "CC0487", year: "2025", make: "Kia", model: "Sorento", partCount: 2 },
+    const parts = [
+      part("CC0487"),
+      part("CC0487"),
+      part("CC0300", [VEHICLE], "HYUNDAI", "STARIA", 2024),
+    ];
+    expect(newestStockCars(parts, 10)).toEqual([
+      {
+        stockNo: "CC0487",
+        year: "2025",
+        make: "Kia",
+        model: "Sorento",
+        partCount: 2,
+        photo: VEHICLE,
+      },
+      {
+        stockNo: "CC0300",
+        year: "2024",
+        make: "Hyundai",
+        model: "Staria",
+        partCount: 1,
+        photo: VEHICLE,
+      },
     ]);
   });
 
-  it("keeps the order asked for, not the feed's", () => {
-    const parts = [part("CC0001"), part("CC0002")];
-    expect(stockCarsFrom(parts, ["CC0002", "CC0001"]).map((car) => car.stockNo)).toEqual([
-      "CC0002",
+  it("puts the newest stock numbers first and stops at the count", () => {
+    const parts = [part("CC0100"), part("CC0510"), part("CC0300")];
+    expect(newestStockCars(parts, 2).map((car) => car.stockNo)).toEqual([
+      "CC0510",
+      "CC0300",
+    ]);
+  });
+
+  it("uses the car's own photo, found on any of its parts", () => {
+    const parts = [
+      part("CC0001", [PART_PHOTO]),
+      part("CC0001", [PART_PHOTO, VEHICLE]),
+    ];
+    expect(newestStockCars(parts, 1)[0].photo).toEqual(VEHICLE);
+  });
+
+  it("leaves out cars with no photo of the car, and stray stock numbers", () => {
+    const parts = [
+      part("CC0002", [PART_PHOTO]),
+      part("GUARD"),
+      part(null),
+      part("CC0001"),
+    ];
+    expect(newestStockCars(parts, 10).map((car) => car.stockNo)).toEqual([
       "CC0001",
     ]);
   });
 
-  it("leaves out a car with nothing left for sale", () => {
-    expect(stockCarsFrom([part("CC0001")], ["CC0001", "CC0999"])).toHaveLength(1);
-  });
-
-  it("matches stock numbers whatever their case, and ignores parts with none", () => {
-    expect(stockCarsFrom([part("cc0415"), part(null)], ["CC0415"])[0].partCount).toBe(1);
-  });
-
-  it("title-cases the feed's capitals, slashes included", () => {
-    const [car] = stockCarsFrom([part("CC0437", "KIA", "CARNIVAL/GRAND CARNIVAL")], ["CC0437"]);
-    expect(car.model).toBe("Carnival/Grand Carnival");
-  });
-
   it("keeps model names that have their own spelling", () => {
-    const parts = [part("CC0486", "HYUNDAI", "ILOAD/IMAX"), part("CC0497", "TOYOTA", "HIACE")];
-    expect(stockCarsFrom(parts, ["CC0486", "CC0497"]).map((car) => car.model)).toEqual([
-      "iLoad/iMax",
+    const parts = [
+      part("CC0486", [VEHICLE], "HYUNDAI", "ILOAD/IMAX"),
+      part("CC0497", [VEHICLE], "TOYOTA", "HIACE"),
+    ];
+    expect(newestStockCars(parts, 2).map((car) => car.model)).toEqual([
       "HiAce",
+      "iLoad/iMax",
     ]);
   });
 });

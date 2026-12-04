@@ -13,12 +13,12 @@ import {
   USED_PART_BENEFITS,
   type SupplyCard,
 } from "@/lib/content/sections";
-import { stagger } from "@/components/ui/motion";
 import {
   BENEFIT_ICONS,
   REASON_ICONS,
   SUPPLY_ICONS,
 } from "@/components/ui/icons";
+import { NEW_PHOTOS } from "@/lib/content/yard-photos";
 
 /**
  * The marketing sections About, Contact and Sell your car share.
@@ -137,15 +137,11 @@ export function WhatWeSupply({
         </div>
 
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {cards.map((card, index) => {
+          {cards.map((card) => {
             const tone: CardTone = `${ground}-${card.slug ? "product" : "service"}`;
             const shell = `rounded-tile flex h-full min-h-[230px] flex-col p-6 ${CARD_SHELL[tone]}`;
             return (
-              <li
-                key={card.title}
-                className="home-reveal"
-                style={stagger(index % 4)}
-              >
+              <li key={card.title}>
                 {linked && card.slug ? (
                   <Link
                     href={`/parts/${card.slug}`}
@@ -182,13 +178,12 @@ export function WhyUsedParts({ className = "" }: { className?: string }) {
         </div>
 
         <ul className="grid gap-4 md:grid-cols-3">
-          {USED_PART_BENEFITS.map((benefit, index) => {
+          {USED_PART_BENEFITS.map((benefit) => {
             const Glyph = BENEFIT_ICONS[benefit.title] ?? CurrencyDollar;
             return (
               <li
                 key={benefit.title}
-                className="home-reveal border-night-line bg-night-raised rounded-tile border p-6"
-                style={stagger(index)}
+                className="border-night-line bg-night-raised rounded-tile border p-6"
               >
                 <span className="bg-brand/15 text-brand-text rounded-control mb-6 inline-flex h-10 w-10 items-center justify-center">
                   <Glyph size={20} weight="duotone" aria-hidden="true" />
@@ -231,8 +226,8 @@ export function WhyChooseUs({
         <div className="grid gap-4 lg:grid-cols-12">
           <div className="rounded-tile relative min-h-[260px] overflow-hidden lg:col-span-5">
             <Image
-              src="/images/2.webp"
-              alt="A Nissan Elgrand under cover at the Central Coast Auto Parts yard"
+              src={NEW_PHOTOS.staria.src}
+              alt={NEW_PHOTOS.staria.alt}
               fill
               sizes="(min-width: 1024px) 40vw, 100vw"
               className="object-cover"
@@ -245,14 +240,10 @@ export function WhyChooseUs({
             </h2>
 
             <ul className="grid gap-x-8 gap-y-8 sm:grid-cols-2">
-              {REASONS_TO_CHOOSE.map((reason, index) => {
+              {REASONS_TO_CHOOSE.map((reason) => {
                 const Glyph = REASON_ICONS[reason.title] ?? ShieldCheck;
                 return (
-                  <li
-                    key={reason.title}
-                    className="home-reveal flex gap-4"
-                    style={stagger(index)}
-                  >
+                  <li key={reason.title} className="flex gap-4">
                     <Glyph
                       size={24}
                       weight="duotone"

@@ -4,7 +4,6 @@ import { useMemo, useState } from "react";
 import VehicleCard from "./VehicleCard";
 import { site } from "@/lib/site";
 import type { GalleryMake, GalleryVehicle } from "@/lib/blog/gallery";
-import { stagger } from "@/components/ui/motion";
 
 /**
  * The vehicle gallery, filterable by make.
@@ -106,12 +105,8 @@ export default function GalleryGrid({
       </p>
 
       <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {onThisPage.map((vehicle, index) => (
-          <li
-            key={vehicle.slug}
-            className="home-reveal"
-            style={stagger(index % 3)}
-          >
+        {onThisPage.map((vehicle) => (
+          <li key={vehicle.slug}>
             <VehicleCard vehicle={vehicle} tone={tone} />
           </li>
         ))}

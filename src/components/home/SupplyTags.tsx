@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { SUPPLY_CARDS, type SupplyCard } from "@/lib/content/sections";
-import { stagger } from "@/components/ui/motion";
 import { FALLBACK_ICON, SUPPLY_ICONS } from "@/components/ui/icons";
 
 /**
@@ -68,7 +67,7 @@ export default function SupplyTags() {
         </div>
 
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {SUPPLY_CARDS.map((card, index) => {
+          {SUPPLY_CARDS.map((card) => {
             const dark = !card.slug;
             const shell = `rounded-tile flex h-full min-h-[230px] flex-col p-6 ${
               dark
@@ -76,11 +75,7 @@ export default function SupplyTags() {
                 : "bg-white border border-snow-line text-black"
             }`;
             return (
-              <li
-                key={card.title}
-                className="home-reveal"
-                style={stagger(index % 4)}
-              >
+              <li key={card.title}>
                 {card.slug ? (
                   <Link
                     href={`/parts/${card.slug}`}

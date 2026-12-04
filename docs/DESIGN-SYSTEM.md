@@ -61,12 +61,8 @@ No hex literals in components. Greys (`gray-*`) are the neutral zinc ramp.
 - Section rhythm: `py-14 md:py-20`; container is `Container` (1280px,
   `px-6 lg:px-10`) so edges line up with the header and footer. Alternate dark
   and `bg-snow` sections where a page is long enough to need it.
-- Motion: grids of cards take `className="home-reveal"` with
-  `style={stagger(index % 4)}` (scroll-driven, CSS only). The first screen may use `home-enter` once. Nothing else animates on
-  its own.
-- Never on parts: no `home-reveal` or `home-enter` on any listing of parts
-  (the /products grid, in-stock parts on category and make pages, related
-  parts). The owner wants parts to appear at once; people scan them fast.
+- Motion: none. No entrance or scroll animations and no blur anywhere (owner,
+  5 Dec 2026). Hover states (a card lifting 4px, an arrow nudging) are fine.
 
 ## Shared pieces (use these, do not copy class strings)
 
@@ -75,10 +71,9 @@ No hex literals in components. Greys (`gray-*`) are the neutral zinc ramp.
 - Buttons: `btn-primary` (the one red action) and `btn-quiet`.
 - First screen of any page: `PageHero` (photo, actions, `trust`, `footer`).
   On phones it shows the photo first.
-- Photos: `src/lib/content/yard-photos.ts` (`PAGE_PHOTOS`, `CATEGORY_PHOTOS`,
-  `MAKE_PHOTOS`). No page reuses the photo of the page before it.
+- Photos: `src/lib/content/yard-photos.ts` (`NEW_PHOTOS`, the Dec 2026 set,
+  then `PAGE_PHOTOS`, `CATEGORY_PHOTOS`, `MAKE_PHOTOS`). No page reuses the photo of the page before it.
 - Icons: `src/components/ui/icons.ts`. Rating line: `ui/TrustLine`.
-- Animation delay: `stagger(i)` from `ui/motion`.
 - Forms: `FORM_CARD`, `FIELD_LABEL`, `FIELD_INPUT`, `FIELD_ERROR`,
   `FORM_STATUS` from `ui/form`: one white card, pale fields, no second panel.
 - Hours wording: `site.hours.shortLine`.

@@ -1,13 +1,14 @@
-import type { CatalogPart } from "./types";
+import type { CatalogPart, PartImage } from "./types";
 
 /**
  * Cars on the yard, read from the parts feed.
  *
  * Pinnacle has no list of cars, only parts, but every part carries the stock
- * number of the car it came off (CC0300 and so on) with that car's year, make
- * and model. Grouping the feed by stock number gives the yard's cars and how
- * many of their parts are still for sale, refreshed with the nightly sync and
- * nothing to maintain by hand. A car whose last part sells simply drops out.
+ * number of the car it came off (CC0300 and so on), that car's year, make and
+ * model, and the car's own photos marked "Vehicle". Grouping the feed by stock
+ * number gives the yard's cars, their photo and how many of their parts are
+ * still for sale, refreshed with the nightly sync and nothing to maintain by
+ * hand. A car whose last part sells simply drops out.
  *
  * Pure, so the rule can be checked without the feed.
  */
@@ -19,7 +20,12 @@ export type StockCar = {
   model: string;
   /** Parts from this car still listed. */
   partCount: number;
+  /** The car's main photo in Pinnacle: the first one marked "Vehicle". */
+  photo: PartImage | null;
 };
+
+/** The yard's own stock numbers: "CC" and digits. Anything else is a stray. */
+const STOCK_NUMBER = /^CC\d+$/;
 
 /*
   The feed writes names in capitals. Title case reads better on a card, but a
@@ -46,40 +52,61 @@ function titleCase(text: string): string {
   return text
     .toLowerCase()
     .split(/([\s/])/)
-    .map((word) => OWN_SPELLING[word] ?? word.charAt(0).toUpperCase() + word.slice(1))
+    .map(
+      (word) =>
+        OWN_SPELLING[word] ?? word.charAt(0).toUpperCase() + word.slice(1),
+    )
     .join("");
 }
 
-/**
- * The cars with these stock numbers, in the order given, with their live part
- * counts. Numbers not in the feed (every part sold, or a typo) are left out.
- */
-export function stockCarsFrom(
-  parts: readonly CatalogPart[],
-  stockNumbers: readonly string[],
-): StockCar[] {
-  const wanted = new Set(stockNumbers.map((number) => number.toUpperCase()));
-  const found = new Map<string, StockCar>();
+function vehiclePhoto(part: CatalogPart): PartImage | null {
+  return (
+    part.images?.find(
+      (image) => image.type === "Vehicle" && (image.img || image.thumb),
+    ) ?? null
+  );
+}
+
+/** Every car in the feed, keyed by stock number. */
+function carsIn(parts: readonly CatalogPart[]): Map<string, StockCar> {
+  const cars = new Map<string, StockCar>();
 
   for (const part of parts) {
-    const stockNo = part.stockNo?.toUpperCase();
-    if (!stockNo || !wanted.has(stockNo)) continue;
+    const stockNo = part.stockNo?.trim().toUpperCase();
+    if (!stockNo || !STOCK_NUMBER.test(stockNo)) continue;
 
-    const car = found.get(stockNo);
+    const car = cars.get(stockNo);
     if (car) {
       car.partCount += 1;
+      car.photo ??= vehiclePhoto(part);
       continue;
     }
-    found.set(stockNo, {
+    cars.set(stockNo, {
       stockNo,
       year: part.year ? String(part.year) : "",
       make: titleCase(part.manufacturer ?? ""),
       model: titleCase(part.model ?? ""),
       partCount: 1,
+      photo: vehiclePhoto(part),
     });
   }
 
-  return stockNumbers
-    .map((number) => found.get(number.toUpperCase()))
-    .filter((car): car is StockCar => Boolean(car));
+  return cars;
+}
+
+/**
+ * The cars most recently brought in, newest first.
+ *
+ * Stock numbers are issued in order, so the highest are the newest arrivals.
+ * Only cars with a photo of the car itself are shown: a card without one says
+ * nothing a visitor can recognise.
+ */
+export function newestStockCars(
+  parts: readonly CatalogPart[],
+  count: number,
+): StockCar[] {
+  return [...carsIn(parts).values()]
+    .filter((car) => car.photo)
+    .sort((a, b) => Number(b.stockNo.slice(2)) - Number(a.stockNo.slice(2)))
+    .slice(0, count);
 }

@@ -19,7 +19,6 @@ import {
 import { ABOUT_SUPPLY_CARDS, SERVICE_AREAS } from "@/lib/content/sections";
 import { breadcrumbSchema } from "@/lib/schema/breadcrumbs";
 import { site } from "@/lib/site";
-import { stagger } from "@/components/ui/motion";
 import PageHero from "@/components/layout/PageHero";
 import { PAGE_PHOTOS } from "@/lib/content/yard-photos";
 
@@ -189,11 +188,10 @@ export default function AboutPage() {
           </div>
 
           <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-            {SERVICE_AREAS.map((location, index) => (
+            {SERVICE_AREAS.map((location) => (
               <li
                 key={location.area}
-                className="home-reveal border-snow-line rounded-control flex items-center gap-3 border bg-white p-3"
-                style={stagger(index % 6)}
+                className="border-snow-line rounded-control flex items-center gap-3 border bg-white p-3"
               >
                 <span className="bg-brand/10 text-brand rounded-control inline-flex h-9 w-9 shrink-0 items-center justify-center">
                   <MapPin size={18} weight="duotone" aria-hidden="true" />

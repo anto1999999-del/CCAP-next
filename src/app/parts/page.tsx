@@ -19,7 +19,6 @@ import { BUYING_STEPS, PARTS_FAQS } from "@/lib/content/parts-hub";
 import { faqSchema } from "@/lib/faqs";
 import { breadcrumbSchema } from "@/lib/schema/breadcrumbs";
 import { site } from "@/lib/site";
-import { stagger } from "@/components/ui/motion";
 import PageHero, { PARTS_HERO_ACTIONS } from "@/components/layout/PageHero";
 import { sentenceCase } from "@/lib/content/sentence-case";
 import { PAGE_PHOTOS } from "@/lib/content/yard-photos";
@@ -96,14 +95,10 @@ export default function PartsHubPage() {
           </div>
 
           <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {PART_CATEGORIES.map((category, index) => {
+            {PART_CATEGORIES.map((category) => {
               const Glyph = CATEGORY_ICONS[category.slug] ?? Wrench;
               return (
-                <li
-                  key={category.slug}
-                  className="home-reveal"
-                  style={stagger(index % 4)}
-                >
+                <li key={category.slug}>
                   <Link
                     href={`/parts/${category.slug}`}
                     className="group border-snow-line rounded-tile flex h-full flex-col border bg-white p-6 sm:min-h-[200px] transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-20px_rgb(0_0_0/0.35)]"
@@ -147,8 +142,7 @@ export default function PartsHubPage() {
               return (
                 <li
                   key={step.title}
-                  className="home-reveal border-night-line bg-night-raised rounded-tile border p-6"
-                  style={stagger(index % 4)}
+                  className="border-night-line bg-night-raised rounded-tile border p-6"
                 >
                   <span className="bg-brand/15 text-brand-text rounded-control mb-6 inline-flex h-10 w-10 items-center justify-center">
                     <Glyph size={20} weight="duotone" aria-hidden="true" />

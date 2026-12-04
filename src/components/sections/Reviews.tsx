@@ -1,7 +1,6 @@
 import { ArrowUpRight, Star } from "@phosphor-icons/react/dist/ssr";
 import Container from "@/components/layout/Container";
 import { GOOGLE_REVIEWS } from "@/lib/content/reviews";
-import { stagger } from "@/components/ui/motion";
 
 /**
  * What customers say, and the rating that says it.
@@ -73,11 +72,10 @@ export default function Reviews() {
 
         {quotes.length > 0 && (
           <ul className="columns-1 gap-4 md:columns-2 lg:columns-3">
-            {quotes.map((entry, index) => (
+            {quotes.map((entry) => (
               <li
                 key={entry.quote}
-                className="home-reveal border-snow-line rounded-tile mb-4 break-inside-avoid border bg-white p-6"
-                style={stagger(index % 3)}
+                className="border-snow-line rounded-tile mb-4 break-inside-avoid border bg-white p-6"
               >
                 <blockquote className="text-[0.95rem] leading-relaxed">
                   {entry.quote}

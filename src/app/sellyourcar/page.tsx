@@ -24,7 +24,6 @@ import { SELL_FAQS, SELL_STEPS, WE_BUY } from "@/lib/content/sell-your-car";
 import { faqSchema } from "@/lib/faqs";
 import { breadcrumbSchema } from "@/lib/schema/breadcrumbs";
 import { sellYourCarServiceSchema } from "@/lib/schema/sell-your-car";
-import { stagger } from "@/components/ui/motion";
 import PageHero from "@/components/layout/PageHero";
 import { PAGE_PHOTOS } from "@/lib/content/yard-photos";
 
@@ -121,13 +120,12 @@ export default function SellYourCarPage() {
             </p>
 
             <ul className="space-y-3">
-              {WE_BUY.map((item, index) => {
+              {WE_BUY.map((item) => {
                 const Glyph = WE_BUY_ICONS[item.title] ?? Car;
                 return (
                   <li
                     key={item.title}
-                    className="home-reveal border-snow-line rounded-tile flex gap-4 border bg-white p-5"
-                    style={stagger(index % 4)}
+                    className="border-snow-line rounded-tile flex gap-4 border bg-white p-5"
                   >
                     <span className="bg-brand/10 text-brand rounded-control inline-flex h-10 w-10 shrink-0 items-center justify-center">
                       <Glyph size={20} weight="duotone" aria-hidden="true" />
@@ -169,8 +167,7 @@ export default function SellYourCarPage() {
               return (
                 <li
                   key={step.step}
-                  className="home-reveal border-night-line bg-night-raised rounded-tile flex flex-col border p-6"
-                  style={stagger(index)}
+                  className="border-night-line bg-night-raised rounded-tile flex flex-col border p-6"
                 >
                   <div className="mb-6 flex items-center justify-between">
                     <span className="bg-brand/15 text-brand-text rounded-control inline-flex h-10 w-10 items-center justify-center">

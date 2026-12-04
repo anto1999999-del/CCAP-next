@@ -8,7 +8,6 @@ import { MAKE_PAGES } from "@/lib/content/make-pages";
 import { makeStock } from "@/lib/parts/make-stock";
 import { breadcrumbSchema } from "@/lib/schema/breadcrumbs";
 import { site } from "@/lib/site";
-import { stagger } from "@/components/ui/motion";
 import PageHero, { PARTS_HERO_ACTIONS } from "@/components/layout/PageHero";
 import { sentenceCase } from "@/lib/content/sentence-case";
 import { PAGE_PHOTOS } from "@/lib/content/yard-photos";
@@ -77,12 +76,8 @@ export default async function WreckersHubPage() {
       <section className="bg-snow py-14 text-black md:py-20">
         <Container>
           <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-            {counts.map(({ page, count }, index) => (
-              <li
-                key={page.slug}
-                className="home-reveal"
-                style={stagger(index % 5)}
-              >
+            {counts.map(({ page, count }) => (
+              <li key={page.slug}>
                 <Link
                   href={`/wreckers/${page.slug}`}
                   className="group border-snow-line rounded-tile flex h-full flex-col border bg-white p-6 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-20px_rgb(0_0_0/0.35)]"

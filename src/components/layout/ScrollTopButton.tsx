@@ -33,10 +33,17 @@ function bubbleBox(): DOMRect | null {
   if (rect.width === 0) return null;
 
   // Podium writes clip-path: path("M left top H right V bottom H left Z").
-  const numbers = (frame.style.clipPath.match(/-?\d+(\.\d+)?/g) ?? []).map(Number);
+  const numbers = (frame.style.clipPath.match(/-?\d+(\.\d+)?/g) ?? []).map(
+    Number,
+  );
   if (numbers.length < 4) return rect;
   const [left, top, right, bottom] = numbers;
-  return new DOMRect(rect.left + left, rect.top + top, right - left, bottom - top);
+  return new DOMRect(
+    rect.left + left,
+    rect.top + top,
+    right - left,
+    bottom - top,
+  );
 }
 
 function spotBeside(box: DOMRect | null): Spot {
@@ -100,7 +107,7 @@ export default function ScrollTopButton() {
       tabIndex={visible ? 0 : -1}
       style={{ right: spot.right, bottom: spot.bottom }}
       // Above Podium's own layer (2147482997), or the open chat would cover it.
-      className={`border-night-line bg-night-raised/90 fixed z-[2147483000] flex h-11 w-11 items-center justify-center rounded-full border text-white shadow-[0_10px_30px_-10px_rgb(0_0_0/0.6)] backdrop-blur-md transition-[opacity,transform,right,bottom] duration-300 hover:bg-white hover:text-black ${
+      className={`border-night-line bg-night-raised fixed z-[2147483000] flex h-11 w-11 items-center justify-center rounded-full border text-white shadow-[0_10px_30px_-10px_rgb(0_0_0/0.6)]  transition-[opacity,transform,right,bottom] duration-300 hover:bg-white hover:text-black ${
         visible ? "opacity-100" : "pointer-events-none translate-y-3 opacity-0"
       }`}
     >

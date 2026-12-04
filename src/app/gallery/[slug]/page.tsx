@@ -16,7 +16,6 @@ import {
 } from "@/lib/blog/gallery";
 import { breadcrumbSchema } from "@/lib/schema/breadcrumbs";
 import { absoluteUrl, site } from "@/lib/site";
-import { stagger } from "@/components/ui/motion";
 
 /** Every vehicle is known at build time, so every page is static. */
 export async function generateStaticParams() {
@@ -208,12 +207,8 @@ export default async function VehiclePage({
                 </Link>
               </div>
               <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {related.map((other, index) => (
-                  <li
-                    key={other.slug}
-                    className="home-reveal"
-                    style={stagger(index % 3)}
-                  >
+                {related.map((other) => (
+                  <li key={other.slug}>
                     <VehicleCard vehicle={other} />
                   </li>
                 ))}

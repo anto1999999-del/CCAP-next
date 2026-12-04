@@ -44,79 +44,72 @@ export const YARD_PHOTOS = {
 } as const satisfies Record<string, YardPhoto>;
 
 /*
-  The December 2026 set, photographed by the yard for the website and named by
-  the car's Pinnacle stock number, so a photo and the car's parts can always
-  be matched. Harout chose the angle for each (left front unless noted).
+  The December 2026 set: newer photographs the yard took for the website, which
+  replace the older ones above wherever a page shows the yard. The older set
+  stays only for makes the new set has no car of.
 */
-const stock = (stockNo: string, car: string): YardPhoto => ({
-  src: `/images/stock/${stockNo.toLowerCase()}.webp`,
-  alt: `A ${car}, stock number ${stockNo}, in the Central Coast Auto Parts yard, Berkeley Vale`,
+const fresh = (file: string, car: string): YardPhoto => ({
+  src: `/images/yard/${file}.webp`,
+  alt: `A ${car} in the Central Coast Auto Parts yard, Berkeley Vale`,
 });
 
-export const STOCK_PHOTOS = {
-  CC0300: stock("CC0300", "Hyundai Staria"),
-  CC0415: stock("CC0415", "Kia Tasman, right rear"),
-  CC0497: stock("CC0497", "Toyota HiAce van"),
-  CC0487: stock("CC0487", "Kia Sorento"),
-  CC0486: stock("CC0486", "Hyundai iLoad van"),
-  CC0481: stock("CC0481", "Hyundai i30 N, right rear"),
-  CC0436: stock("CC0436", "Hyundai Santa Fe"),
-  CC0437: stock("CC0437", "Kia Carnival"),
+export const NEW_PHOTOS = {
+  staria: fresh("staria", "Hyundai Staria"),
+  tasman: fresh("tasman", "Kia Tasman"),
+  hiace: fresh("hiace", "Toyota HiAce van"),
+  sorento: fresh("sorento", "Kia Sorento"),
+  iload: fresh("iload", "Hyundai iLoad van"),
+  i30n: fresh("i30n", "Hyundai i30 N"),
+  santaFe: fresh("santa-fe", "Hyundai Santa Fe"),
+  carnival: fresh("carnival", "Kia Carnival"),
 } as const satisfies Record<string, YardPhoto>;
-
-/**
- * The cars shown under "On the yard now", in this order. Their year, make,
- * model and part count come live from the parts feed; only the photo is ours.
- * Add a stock number here with its photo in STOCK_PHOTOS to show another car;
- * a car whose parts have all sold drops off by itself.
- */
-export const FEATURED_STOCK = Object.keys(STOCK_PHOTOS) as (keyof typeof STOCK_PHOTOS)[];
 
 /** One photo per page, none repeated between neighbouring pages. */
 export const PAGE_PHOTOS = {
-  home: STOCK_PHOTOS.CC0487,
-  homeWhyUs: STOCK_PHOTOS.CC0436,
-  helpBand: STOCK_PHOTOS.CC0486,
-  about: STOCK_PHOTOS.CC0437,
-  aboutStory: [STOCK_PHOTOS.CC0481, STOCK_PHOTOS.CC0415, STOCK_PHOTOS.CC0497],
-  contact: STOCK_PHOTOS.CC0300,
-  contactVisit: STOCK_PHOTOS.CC0415,
-  sellYourCar: STOCK_PHOTOS.CC0497,
-  gallery: STOCK_PHOTOS.CC0481,
-  partsHub: STOCK_PHOTOS.CC0436,
-  wreckersHub: STOCK_PHOTOS.CC0300,
-  signIn: STOCK_PHOTOS.CC0415,
-  forgotPassword: STOCK_PHOTOS.CC0437,
-  resetPassword: STOCK_PHOTOS.CC0486,
+  home: NEW_PHOTOS.sorento,
+  homeWhyUs: NEW_PHOTOS.santaFe,
+  helpBand: NEW_PHOTOS.iload,
+  about: NEW_PHOTOS.carnival,
+  aboutStory: [NEW_PHOTOS.i30n, NEW_PHOTOS.tasman, NEW_PHOTOS.hiace],
+  contact: NEW_PHOTOS.staria,
+  contactVisit: NEW_PHOTOS.tasman,
+  sellYourCar: NEW_PHOTOS.hiace,
+  gallery: NEW_PHOTOS.i30n,
+  partsHub: NEW_PHOTOS.santaFe,
+  wreckersHub: NEW_PHOTOS.staria,
+  signIn: NEW_PHOTOS.tasman,
+  forgotPassword: NEW_PHOTOS.carnival,
+  resetPassword: NEW_PHOTOS.iload,
 } as const;
 
-/** By part-category slug. The engine page shows an open engine bay. */
+/** By part-category slug. */
 export const CATEGORY_PHOTOS: Record<string, YardPhoto> = {
-  engines: YARD_PHOTOS.navara,
-  gearboxes: YARD_PHOTOS.wrx,
-  "body-panels": YARD_PHOTOS.lexusIsConvertible,
-  electrical: YARD_PHOTOS.lexusNx,
-  suspension: YARD_PHOTOS.tucson,
-  cooling: YARD_PHOTOS.cx5,
-  interior: YARD_PHOTOS.elgrand,
+  engines: NEW_PHOTOS.staria,
+  gearboxes: NEW_PHOTOS.i30n,
+  "body-panels": NEW_PHOTOS.santaFe,
+  electrical: NEW_PHOTOS.sorento,
+  suspension: NEW_PHOTOS.tasman,
+  cooling: NEW_PHOTOS.hiace,
+  interior: NEW_PHOTOS.carnival,
 };
 
 /**
- * By make-page slug: that make wherever the yard has one. There is no Ford in
- * the set yet, so Ford shows a van until a Ford is photographed.
+ * By make-page slug: that make wherever the yard has one, from the new set
+ * first. Makes the new set has no car of keep an older photo of that make, so
+ * a Subaru page never shows a Kia; Ford, which has neither, shows a van.
  */
 export const MAKE_PHOTOS: Record<string, YardPhoto> = {
-  hyundai: STOCK_PHOTOS.CC0300,
-  kia: STOCK_PHOTOS.CC0487,
-  toyota: STOCK_PHOTOS.CC0497,
+  hyundai: NEW_PHOTOS.staria,
+  kia: NEW_PHOTOS.sorento,
+  toyota: NEW_PHOTOS.hiace,
   subaru: YARD_PHOTOS.brz,
   mitsubishi: YARD_PHOTOS.outlanderRear,
   mazda: YARD_PHOTOS.cx5,
   lexus: YARD_PHOTOS.lexusNx,
   nissan: YARD_PHOTOS.navara,
-  ford: YARD_PHOTOS.iload,
+  ford: NEW_PHOTOS.iload,
   holden: YARD_PHOTOS.colorado,
 };
 
 /** For a slug with no entry above, so a new page still gets a real photo. */
-export const FALLBACK_PHOTO = YARD_PHOTOS.wrx;
+export const FALLBACK_PHOTO = NEW_PHOTOS.santaFe;

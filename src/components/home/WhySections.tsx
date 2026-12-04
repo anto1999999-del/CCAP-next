@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { CurrencyDollar, ShieldCheck } from "@phosphor-icons/react/dist/ssr";
 import { REASONS_TO_CHOOSE, USED_PART_BENEFITS } from "@/lib/content/sections";
-import { stagger } from "@/components/ui/motion";
 import { BENEFIT_ICONS, REASON_ICONS } from "@/components/ui/icons";
 import { PAGE_PHOTOS } from "@/lib/content/yard-photos";
 
@@ -27,13 +26,12 @@ export function WhyUsedParts() {
         </div>
 
         <ul className="grid gap-4 md:grid-cols-3">
-          {USED_PART_BENEFITS.map((benefit, index) => {
+          {USED_PART_BENEFITS.map((benefit) => {
             const Glyph = BENEFIT_ICONS[benefit.title] ?? CurrencyDollar;
             return (
               <li
                 key={benefit.title}
-                className="home-reveal border-night-line bg-night-raised rounded-tile border p-6"
-                style={stagger(index)}
+                className="border-night-line bg-night-raised rounded-tile border p-6"
               >
                 <span className="bg-brand/15 text-brand-text rounded-control mb-6 inline-flex h-10 w-10 items-center justify-center">
                   <Glyph size={20} weight="duotone" aria-hidden="true" />
@@ -74,14 +72,10 @@ export function WhyChooseUs() {
             </h2>
 
             <ul className="grid gap-x-8 gap-y-8 sm:grid-cols-2">
-              {REASONS_TO_CHOOSE.map((reason, index) => {
+              {REASONS_TO_CHOOSE.map((reason) => {
                 const Glyph = REASON_ICONS[reason.title] ?? ShieldCheck;
                 return (
-                  <li
-                    key={reason.title}
-                    className="home-reveal flex gap-4"
-                    style={stagger(index)}
-                  >
+                  <li key={reason.title} className="flex gap-4">
                     <Glyph
                       size={24}
                       weight="duotone"

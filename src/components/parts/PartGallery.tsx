@@ -109,7 +109,7 @@ export default function PartGallery({
 
             <p
               aria-live="polite"
-              className="absolute right-3 bottom-3 rounded-full bg-black/55 px-3 py-1 text-xs font-medium tabular-nums backdrop-blur-md"
+              className="absolute right-3 bottom-3 rounded-full bg-black/75 px-3 py-1 text-xs font-medium tabular-nums"
             >
               {index + 1} / {images.length}
             </p>
@@ -134,7 +134,7 @@ function Arrow({
       type="button"
       onClick={onClick}
       aria-label={label}
-      className={`absolute top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-md transition-all hover:bg-black/75 focus-visible:opacity-100 md:opacity-0 md:group-hover:opacity-100 ${
+      className={`absolute top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/75 text-white transition-all hover:bg-black/75 focus-visible:opacity-100 md:opacity-0 md:group-hover:opacity-100 ${
         side === "left" ? "left-3" : "right-3"
       }`}
     >
