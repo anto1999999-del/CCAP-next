@@ -45,11 +45,14 @@ export default function NotFound() {
             under it says more to a visitor than the code does.
           */}
           <p className="text-haze mb-4 inline-flex items-center gap-2 text-[13px] font-medium">
-            <span className="bg-brand h-1.5 w-1.5 rounded-full" aria-hidden="true" />
+            <span
+              className="bg-brand h-1.5 w-1.5 rounded-full"
+              aria-hidden="true"
+            />
             404
           </p>
 
-          <h1 className="font-display text-[clamp(2rem,3.3vw,2.8rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-balance text-white">
+          <h1 className="heading-page text-white">
             We couldn&apos;t find that page
           </h1>
 
@@ -73,10 +76,7 @@ export default function NotFound() {
           </p>
 
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link
-              href="/products"
-              className="group bg-brand hover:bg-brand-hover rounded-control inline-flex h-11 items-center gap-2 px-5 text-sm font-semibold text-white transition-colors"
-            >
+            <Link href="/products" className="group btn-primary">
               Search parts
               <ArrowRight
                 size={16}
@@ -85,16 +85,10 @@ export default function NotFound() {
                 className="transition-transform group-hover:translate-x-0.5"
               />
             </Link>
-            <Link
-              href="/"
-              className="rounded-control inline-flex h-11 items-center bg-white/[0.07] px-5 text-sm font-semibold text-white transition-colors hover:bg-white/[0.13]"
-            >
+            <Link href="/" className="btn-quiet">
               Back to home
             </Link>
-            <Link
-              href="/contact"
-              className="rounded-control inline-flex h-11 items-center bg-white/[0.07] px-5 text-sm font-semibold text-white transition-colors hover:bg-white/[0.13]"
-            >
+            <Link href="/contact" className="btn-quiet">
               Contact us
             </Link>
           </div>

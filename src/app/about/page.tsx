@@ -15,11 +15,13 @@ import {
   WhatWeSupply,
   WhyChooseUs,
   WhyUsedParts,
-  YardHero,
 } from "@/components/sections/MarketingSections";
 import { ABOUT_SUPPLY_CARDS, SERVICE_AREAS } from "@/lib/content/sections";
 import { breadcrumbSchema } from "@/lib/schema/breadcrumbs";
 import { site } from "@/lib/site";
+import { stagger } from "@/components/ui/motion";
+import PageHero from "@/components/layout/PageHero";
+import { PAGE_PHOTOS } from "@/lib/content/yard-photos";
 
 const BASE_METADATA: Metadata = {
   title: "Car Wreckers Berkeley Vale NSW | Central Coast Auto Parts",
@@ -47,19 +49,16 @@ export default function AboutPage() {
         ])}
       />
 
-      <YardHero
+      <PageHero
         eyebrow="Berkeley Vale NSW"
         title="About us"
         subtitle="A licensed auto dismantler on the Central Coast, supplying used engines, gearboxes, panels and electrical parts. Inspected before they leave the yard and shipped Australia-wide."
-        image={{
-          src: "/images/12.webp",
-          alt: "A Subaru XV in the Central Coast Auto Parts yard at Berkeley Vale",
-        }}
+        photo={PAGE_PHOTOS.about}
         actions={[
           { href: "/products", label: "Browse parts" },
           { href: "/contact", label: "Contact us" },
         ]}
-        proof={[
+        trust={[
           { icon: Certificate, label: "Licensed NSW auto dismantler" },
           { icon: Truck, label: "Freight Australia-wide" },
         ]}
@@ -75,8 +74,8 @@ export default function AboutPage() {
           <div className="order-2 grid grid-cols-2 gap-4 lg:order-1 lg:col-span-6">
             <div className="rounded-tile relative col-span-2 aspect-[16/10] overflow-hidden">
               <Image
-                src="/images/16.webp"
-                alt="The Central Coast Auto Parts yard at Berkeley Vale"
+                src={PAGE_PHOTOS.aboutStory[0].src}
+                alt={PAGE_PHOTOS.aboutStory[0].alt}
                 fill
                 sizes="(min-width: 1024px) 600px, 100vw"
                 className="object-cover"
@@ -84,8 +83,8 @@ export default function AboutPage() {
             </div>
             <div className="rounded-tile relative aspect-[4/3] overflow-hidden">
               <Image
-                src="/images/5.webp"
-                alt="A Holden Colorado 7 under cover at the yard"
+                src={PAGE_PHOTOS.aboutStory[1].src}
+                alt={PAGE_PHOTOS.aboutStory[1].alt}
                 fill
                 sizes="(min-width: 1024px) 300px, 50vw"
                 className="object-cover"
@@ -93,8 +92,8 @@ export default function AboutPage() {
             </div>
             <div className="rounded-tile relative aspect-[4/3] overflow-hidden">
               <Image
-                src="/images/3.webp"
-                alt="A Lexus IS with its stock details on the windscreen"
+                src={PAGE_PHOTOS.aboutStory[2].src}
+                alt={PAGE_PHOTOS.aboutStory[2].alt}
                 fill
                 sizes="(min-width: 1024px) 300px, 50vw"
                 className="object-cover"
@@ -103,7 +102,7 @@ export default function AboutPage() {
           </div>
 
           <div className="order-1 lg:order-2 lg:col-span-6">
-            <h2 className="font-display mb-6 text-[clamp(1.7rem,2.5vw,2.2rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-balance">
+            <h2 className="heading-section mb-6">
               Central Coast&apos;s Trusted Car Wreckers &amp; Used Auto Parts
               Supplier, Berkeley Vale NSW
             </h2>
@@ -155,10 +154,7 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <Link
-              href="/contact"
-              className="group bg-brand hover:bg-brand-hover rounded-control mt-8 inline-flex h-11 items-center gap-2 px-5 text-sm font-semibold text-white transition-colors active:translate-y-px"
-            >
+            <Link href="/contact" className="group btn-primary mt-8">
               Contact Us
               <ArrowRight
                 size={16}
@@ -184,9 +180,7 @@ export default function AboutPage() {
               <p className="text-brand mb-3 text-sm font-semibold">
                 Local and nationwide
               </p>
-              <h2 className="font-display text-[clamp(1.7rem,2.5vw,2.2rem)] leading-[1.08] font-semibold tracking-[-0.03em]">
-                Areas We Serve
-              </h2>
+              <h2 className="heading-section">Areas We Serve</h2>
             </div>
             <p className="text-graphite max-w-[46ch] text-[0.95rem] leading-relaxed">
               Based in Berkeley Vale, we supply used car parts locally and ship
@@ -199,7 +193,7 @@ export default function AboutPage() {
               <li
                 key={location.area}
                 className="home-reveal border-snow-line rounded-control flex items-center gap-3 border bg-white p-3"
-                style={{ "--i": index % 6 } as React.CSSProperties}
+                style={stagger(index % 6)}
               >
                 <span className="bg-brand/10 text-brand rounded-control inline-flex h-9 w-9 shrink-0 items-center justify-center">
                   <MapPin size={18} weight="duotone" aria-hidden="true" />

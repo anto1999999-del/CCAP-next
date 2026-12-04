@@ -1,32 +1,24 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
 import {
   ArrowRight,
-  Car,
   CurrencyDollar,
-  Engine,
-  GearSix,
-  Handshake,
-  Lightning,
-  Package,
-  Recycle,
   ShieldCheck,
-  Star,
-  SteeringWheel,
-  Timer,
-  Truck,
   Wrench,
 } from "@phosphor-icons/react/dist/ssr";
-import type { Icon } from "@phosphor-icons/react";
 import Container from "@/components/layout/Container";
-import { GOOGLE_REVIEWS } from "@/lib/content/reviews";
 import {
   REASONS_TO_CHOOSE,
   SUPPLY_CARDS,
   USED_PART_BENEFITS,
   type SupplyCard,
 } from "@/lib/content/sections";
+import { stagger } from "@/components/ui/motion";
+import {
+  BENEFIT_ICONS,
+  REASON_ICONS,
+  SUPPLY_ICONS,
+} from "@/components/ui/icons";
 
 /**
  * The marketing sections About, Contact and Sell your car share.
@@ -40,189 +32,7 @@ import {
  * phone, and the same data is shared with pages that have not moved across.
  */
 
-const SUPPLY_ICONS: Record<string, Icon> = {
-  "Used Engines": Engine,
-  "Gearboxes & Driveline": GearSix,
-  "Panels & Body Parts": Car,
-  "Electrical Components": Lightning,
-  "Suspension & Steering": SteeringWheel,
-  // About's name for the same card.
-  "Mechanical Components": SteeringWheel,
-  "Australia-Wide Delivery": Truck,
-  "Trade & Workshop Supply": Handshake,
-  "Supply & Fit Available": Wrench,
-};
-
-const BENEFIT_ICONS: Record<string, Icon> = {
-  "Save Up to 70% vs New": CurrencyDollar,
-  "Sell Your Unwanted Vehicle": Car,
-  "Faster Turnaround": Timer,
-};
-
-const REASON_ICONS: Record<string, Icon> = {
-  "Fast Dispatch & Freight Nationwide": Truck,
-  "Large Stock of Used Auto Parts": Package,
-  "Reputable Car Wreckers NSW": Recycle,
-  "Warranty on Major Components": ShieldCheck,
-};
-
-const HEADING =
-  "font-display text-[clamp(1.7rem,2.5vw,2.2rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-balance";
-
-type HeroAction = { href: string; label: string };
-type ProofItem = { icon: Icon; label: string };
-
-/**
- * The first screen of About, Contact and Sell your car, built the way the
- * home page's is: the headline straight on the page, a photograph of the yard
- * in a rounded frame beside it, and the proof as a quiet line rather than a
- * row of boxes.
- *
- * Not the shared PageHero, which is text-first and quieter, because the owner
- * wanted these three pages to open exactly as Home does. The photographs are
- * the yard's own; stock imagery of a headlight said nothing about the place.
- */
-export function YardHero({
-  eyebrow,
-  title,
-  subtitle,
-  image,
-  actions = [],
-  proof,
-  children,
-}: {
-  eyebrow: string;
-  title: string;
-  subtitle: ReactNode;
-  image: { src: string; alt: string };
-  actions?: readonly HeroAction[];
-  /** Shown after the Google rating, which leads because it is the fact a buyer weighs. */
-  proof?: readonly ProofItem[];
-  children?: ReactNode;
-}) {
-  const { ratingValue, reviewCount, profileUrl } = GOOGLE_REVIEWS;
-
-  return (
-    <section className="bg-night border-night-line font-body border-b text-white">
-      <Container className="grid items-center gap-10 pt-10 pb-12 lg:grid-cols-12 lg:gap-12 lg:pt-14 lg:pb-16">
-        <div className="lg:col-span-6">
-          <p
-            className="home-enter text-haze mb-5 inline-flex items-center gap-2 text-[13px] font-medium"
-            style={{ "--i": 0 } as React.CSSProperties}
-          >
-            <span
-              className="bg-brand h-1.5 w-1.5 rounded-full"
-              aria-hidden="true"
-            />
-            {eyebrow}
-          </p>
-
-          <h1
-            className="home-enter font-display mb-5 text-[clamp(2rem,3.3vw,2.8rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-balance"
-            style={{ "--i": 1 } as React.CSSProperties}
-          >
-            {title}
-          </h1>
-
-          <div
-            className="home-enter text-haze max-w-[54ch] text-[0.95rem] leading-relaxed"
-            style={{ "--i": 2 } as React.CSSProperties}
-          >
-            {subtitle}
-          </div>
-
-          {children}
-
-          {actions.length > 0 && (
-            /* One red action, the rest quiet: two red buttons side by side ask
-               the visitor to choose and answer neither. */
-            <div
-              className="home-enter mt-8 flex flex-wrap gap-3"
-              style={{ "--i": 3 } as React.CSSProperties}
-            >
-              {actions.map((action, index) =>
-                index === 0 ? (
-                  <Link
-                    key={action.href}
-                    href={action.href}
-                    className="group bg-brand hover:bg-brand-hover rounded-control inline-flex h-11 items-center gap-2 px-5 text-sm font-semibold transition-colors active:translate-y-px"
-                  >
-                    {action.label}
-                    <ArrowRight
-                      size={16}
-                      weight="bold"
-                      aria-hidden="true"
-                      className="transition-transform group-hover:translate-x-0.5"
-                    />
-                  </Link>
-                ) : (
-                  <Link
-                    key={action.href}
-                    href={action.href}
-                    className="rounded-control inline-flex h-11 items-center bg-white/[0.07] px-5 text-sm font-semibold transition-colors hover:bg-white/[0.13]"
-                  >
-                    {action.label}
-                  </Link>
-                ),
-              )}
-            </div>
-          )}
-
-          {proof && (
-            <ul
-              className="home-enter text-haze mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[13px]"
-              style={{ "--i": 4 } as React.CSSProperties}
-            >
-              <li>
-                <a
-                  href={profileUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 hover:text-white"
-                >
-                  <span className="text-brand-text flex" aria-hidden="true">
-                    {Array.from({ length: 5 }, (_, index) => (
-                      <Star key={index} size={13} weight="fill" />
-                    ))}
-                  </span>
-                  <span>
-                    <span className="font-semibold text-white">
-                      {ratingValue.toFixed(1)}
-                    </span>{" "}
-                    from {reviewCount} Google reviews
-                  </span>
-                </a>
-              </li>
-              {proof.map(({ icon: Glyph, label }) => (
-                <li key={label} className="inline-flex items-center gap-1.5">
-                  <Glyph size={15} weight="duotone" aria-hidden="true" />
-                  {label}
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-
-        <div
-          className="home-enter rounded-tile relative aspect-[5/4] overflow-hidden lg:col-span-6"
-          style={{ "--i": 2 } as React.CSSProperties}
-        >
-          <Image
-            src={image.src}
-            alt={image.alt}
-            fill
-            priority
-            sizes="(min-width: 1024px) 560px, 100vw"
-            className="object-cover"
-          />
-          <p className="absolute bottom-3 left-3 rounded-full bg-black/55 px-3 py-1 text-xs font-medium backdrop-blur-md">
-            On the yard in Berkeley Vale
-          </p>
-        </div>
-      </Container>
-    </section>
-  );
-}
+const HEADING = "heading-section";
 
 /** The look of one card: on light or dark ground, product or service. */
 type CardTone =
@@ -334,7 +144,7 @@ export function WhatWeSupply({
               <li
                 key={card.title}
                 className="home-reveal"
-                style={{ "--i": index % 4 } as React.CSSProperties}
+                style={stagger(index % 4)}
               >
                 {linked && card.slug ? (
                   <Link
@@ -378,7 +188,7 @@ export function WhyUsedParts({ className = "" }: { className?: string }) {
               <li
                 key={benefit.title}
                 className="home-reveal border-night-line bg-night-raised rounded-tile border p-6"
-                style={{ "--i": index } as React.CSSProperties}
+                style={stagger(index)}
               >
                 <span className="bg-brand/15 text-brand-text rounded-control mb-6 inline-flex h-10 w-10 items-center justify-center">
                   <Glyph size={20} weight="duotone" aria-hidden="true" />
@@ -441,7 +251,7 @@ export function WhyChooseUs({
                   <li
                     key={reason.title}
                     className="home-reveal flex gap-4"
-                    style={{ "--i": index } as React.CSSProperties}
+                    style={stagger(index)}
                   >
                     <Glyph
                       size={24}

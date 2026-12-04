@@ -4,11 +4,14 @@ import Link from "next/link";
 import { ArrowRight, Car } from "@phosphor-icons/react/dist/ssr";
 import Container from "@/components/layout/Container";
 import JsonLd from "@/components/JsonLd";
-import CategoryHero, { YARD_PHOTOS } from "@/components/parts/CategoryHero";
 import { MAKE_PAGES } from "@/lib/content/make-pages";
 import { makeStock } from "@/lib/parts/make-stock";
 import { breadcrumbSchema } from "@/lib/schema/breadcrumbs";
 import { site } from "@/lib/site";
+import { stagger } from "@/components/ui/motion";
+import PageHero, { PARTS_HERO_ACTIONS } from "@/components/layout/PageHero";
+import { sentenceCase } from "@/lib/content/sentence-case";
+import { PAGE_PHOTOS } from "@/lib/content/yard-photos";
 
 const BASE_METADATA: Metadata = {
   title: "Car Wreckers by Make NSW | Central Coast Auto Parts",
@@ -56,11 +59,13 @@ export default async function WreckersHubPage() {
         }}
       />
 
-      <CategoryHero
-        tagline="CAR WRECKERS, BERKELEY VALE NSW"
-        heading="Car Wreckers by Make"
-        intro="We dismantle the cars Australians actually drive, and hold their parts by the thousand. Pick your make to see what is on the shelf, inspected, warranted and ready to ship Australia-wide from Berkeley Vale."
-        photo={YARD_PHOTOS.wrx}
+      <PageHero
+        eyebrow={sentenceCase("CAR WRECKERS, BERKELEY VALE NSW")}
+        title="Car Wreckers by Make"
+        subtitle="We dismantle the cars Australians actually drive, and hold their parts by the thousand. Pick your make to see what is on the shelf, inspected, warranted and ready to ship Australia-wide from Berkeley Vale."
+        photo={PAGE_PHOTOS.wreckersHub}
+        actions={PARTS_HERO_ACTIONS}
+        trust
       />
 
       {/*
@@ -76,7 +81,7 @@ export default async function WreckersHubPage() {
               <li
                 key={page.slug}
                 className="home-reveal"
-                style={{ "--i": index % 5 } as React.CSSProperties}
+                style={stagger(index % 5)}
               >
                 <Link
                   href={`/wreckers/${page.slug}`}

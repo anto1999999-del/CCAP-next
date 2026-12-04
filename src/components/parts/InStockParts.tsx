@@ -48,10 +48,7 @@ export default async function InStockParts({
           ))}
         </div>
         <div className="mt-10 text-center">
-          <Link
-            href={viewAllHref}
-            className="group bg-brand hover:bg-brand-hover rounded-control inline-flex h-11 items-center gap-2 px-5 text-sm font-semibold text-white transition-colors active:translate-y-px"
-          >
+          <Link href={viewAllHref} className="group btn-primary">
             {viewAllLabel}
             <ArrowRight
               size={16}

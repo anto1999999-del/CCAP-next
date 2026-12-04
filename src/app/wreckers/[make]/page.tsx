@@ -14,12 +14,6 @@ import {
 } from "@phosphor-icons/react/dist/ssr";
 import type { Icon } from "@phosphor-icons/react";
 import JsonLd from "@/components/JsonLd";
-import CategoryHero, {
-  CATEGORY_ICONS,
-  YARD_PHOTOS,
-  YARD_PHOTO_ROTATION,
-  type YardPhoto,
-} from "@/components/parts/CategoryHero";
 import InStockParts from "@/components/parts/InStockParts";
 import Container from "@/components/layout/Container";
 import { MAKE_PAGES, makePageBySlug } from "@/lib/content/make-pages";
@@ -27,6 +21,11 @@ import { PART_CATEGORIES } from "@/lib/content/part-categories";
 import { makeStock } from "@/lib/parts/make-stock";
 import { breadcrumbSchema } from "@/lib/schema/breadcrumbs";
 import { site } from "@/lib/site";
+import { stagger } from "@/components/ui/motion";
+import PageHero, { PARTS_HERO_ACTIONS } from "@/components/layout/PageHero";
+import { sentenceCase } from "@/lib/content/sentence-case";
+import { MAKE_PHOTOS, FALLBACK_PHOTO } from "@/lib/content/yard-photos";
+import { CATEGORY_ICONS } from "@/components/ui/icons";
 
 type Params = Promise<{ make: string }>;
 
@@ -103,24 +102,9 @@ const REASONS: readonly {
   take a fixed photo from the rotation; its alt text names the car actually
   in the frame, so it never claims to be the make the page is about.
 */
-const MAKE_PHOTOS: Record<string, YardPhoto> = {
-  hyundai: YARD_PHOTOS.iload,
-  subaru: YARD_PHOTOS.xv,
-  holden: YARD_PHOTOS.colorado,
-  mitsubishi: YARD_PHOTOS.outlander,
-};
-
-function photoFor(slug: string): YardPhoto {
-  const index = MAKE_PAGES.findIndex((entry) => entry.slug === slug);
-  return (
-    MAKE_PHOTOS[slug] ??
-    YARD_PHOTO_ROTATION[Math.max(index, 0) % YARD_PHOTO_ROTATION.length]
-  );
-}
 
 /** The section heading size from the design system, used on light and dark. */
-const H2 =
-  "font-display text-[clamp(1.7rem,2.5vw,2.2rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-balance";
+const H2 = "heading-section";
 
 /** A row of links to sibling pages: a tile, not a pill, per the design system. */
 const LINK_TILE =
@@ -169,11 +153,13 @@ export default async function MakeWreckerPage({ params }: { params: Params }) {
         }}
       />
 
-      <CategoryHero
-        tagline={page.tagline}
-        heading={page.h1}
-        intro={page.intro}
-        photo={photoFor(page.slug)}
+      <PageHero
+        eyebrow={sentenceCase(page.tagline)}
+        title={page.h1}
+        subtitle={page.intro}
+        photo={MAKE_PHOTOS[page.slug] ?? FALLBACK_PHOTO}
+        actions={PARTS_HERO_ACTIONS}
+        trust
       />
 
       {/*
@@ -205,10 +191,7 @@ export default async function MakeWreckerPage({ params }: { params: Params }) {
               </div>
 
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link
-                  href={catalogueHref}
-                  className="group bg-brand hover:bg-brand-hover rounded-control inline-flex h-11 items-center gap-2 px-5 text-sm font-semibold text-white transition-colors"
-                >
+                <Link href={catalogueHref} className="group btn-primary">
                   Browse {page.label} stock
                   <ArrowRight
                     size={16}
@@ -324,7 +307,7 @@ export default async function MakeWreckerPage({ params }: { params: Params }) {
                 <li
                   key={reason.title}
                   className="home-reveal border-snow-line rounded-tile border bg-white p-6"
-                  style={{ "--i": index % 4 } as React.CSSProperties}
+                  style={stagger(index % 4)}
                 >
                   <span className="bg-brand/10 text-brand rounded-control mb-6 inline-flex h-10 w-10 items-center justify-center">
                     <Glyph size={20} weight="duotone" aria-hidden="true" />

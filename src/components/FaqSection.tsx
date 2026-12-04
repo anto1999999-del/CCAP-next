@@ -37,9 +37,7 @@ export default function FaqSection({
     <div className="bg-night font-body py-14 text-white md:py-20">
       <Container className="grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <h2 className="font-display mb-3 text-[clamp(1.7rem,2.5vw,2.2rem)] leading-[1.08] font-semibold tracking-[-0.03em]">
-            Frequently Asked Questions
-          </h2>
+          <h2 className="heading-section mb-3">Frequently Asked Questions</h2>
           <p className="text-haze max-w-[36ch] text-[0.95rem] leading-relaxed">
             {intro}
           </p>

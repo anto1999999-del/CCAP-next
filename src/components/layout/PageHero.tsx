@@ -1,108 +1,157 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import Container from "./Container";
+import TrustLine, {
+  DEFAULT_TRUST,
+  type TrustItem,
+} from "@/components/ui/TrustLine";
+import { stagger } from "@/components/ui/motion";
+import type { YardPhoto } from "@/lib/content/yard-photos";
 
 /**
- * The banner at the top of an interior page.
+ * The first screen of every page, home included.
  *
- * One component, so every page opens the same way: a modest sentence-case
- * heading on the dark ground, and, where the page has a photograph that means
- * something, that photograph beside it in a rounded frame, the way the home
- * page does. The December 2026 redesign moved away from full-width photo
- * banners with a scrim and huge capitals, which read as dated.
+ * One component because there were four (home, the "yard" pages, the category
+ * and make pages, and the plain pages), each a copy of the last with small
+ * drift. They share the layout the owner approved on the home page: the
+ * headline straight on the dark ground, a yard photograph in a rounded frame
+ * beside it, and the proof as one quiet line rather than a row of boxes.
+ *
+ * On a phone the photograph comes first, at a wide crop, and the headline,
+ * buttons and proof follow it in reading order. With the photo below, a phone
+ * showed the stars and then a large picture after the buttons, which read as
+ * the page starting twice.
+ *
+ * The photograph does not animate in. It is usually the largest thing on the
+ * screen, and holding it back would hold back the moment the page looks loaded.
  */
 
-type HeroAction = { href: string; label: string };
+export type HeroAction = { href: string; label: string };
 
-/**
- * The ground behind headings on pages that do not use this component (the
- * part-category landing pages). It was a red wash; since the redesign it is
- * the plain dark ground, kept as a named export so those pages need no edit.
- */
-export const BRAND_GRADIENT = {
-  backgroundColor: "var(--color-night)",
-} as const;
+/** The two ways on from a category or make page's first screen. */
+export const PARTS_HERO_ACTIONS: readonly HeroAction[] = [
+  { href: "/products", label: "Browse all parts" },
+  { href: "/contact", label: "Request a part" },
+];
 
 export default function PageHero({
-  title,
   eyebrow,
+  title,
   subtitle,
-  image,
+  photo,
   actions = [],
+  trust,
   children,
+  footer,
 }: {
-  title: string;
-  /** Short line above the title. */
+  /** Short line above the title, in sentence case. */
   eyebrow?: string;
-  subtitle?: string;
-  /** Path under /images. Omit for a text-only banner. */
-  image?: string;
+  title: ReactNode;
+  subtitle?: ReactNode;
+  photo?: YardPhoto;
+  /** The first is the red action; the rest are quiet. */
   actions?: readonly HeroAction[];
+  /** `true` for the rating plus the usual claims, or the claims to show. */
+  trust?: boolean | readonly TrustItem[];
+  /** Anything that belongs under the subtitle, such as a search box. */
   children?: ReactNode;
+  /** Full-width content under the hero, such as the home category row. */
+  footer?: ReactNode;
 }) {
+  const trustItems = trust === true ? DEFAULT_TRUST : trust || null;
+
   return (
-    <div className="bg-night border-night-line border-b">
+    <section className="bg-night border-night-line font-body border-b text-white">
       <Container
-        className={`grid items-center gap-10 py-12 lg:py-16 ${image ? "lg:grid-cols-12" : ""}`}
+        className={`grid items-center gap-7 pt-5 pb-10 sm:pt-8 lg:gap-12 lg:pt-14 lg:pb-14 ${photo ? "lg:grid-cols-12" : ""}`}
       >
-        <div className={image ? "lg:col-span-7" : "max-w-3xl"}>
+        <div className={photo ? "lg:col-span-6" : "max-w-3xl lg:py-2"}>
           {eyebrow && (
-            <p className="text-haze mb-4 inline-flex items-center gap-2 text-[13px] font-medium">
-              <span className="bg-brand h-1.5 w-1.5 rounded-full" aria-hidden="true" />
+            <p
+              className="home-enter text-haze mb-4 inline-flex items-center gap-2 text-[13px] font-medium"
+              style={stagger(0)}
+            >
+              <span
+                className="bg-brand h-1.5 w-1.5 rounded-full"
+                aria-hidden="true"
+              />
               {eyebrow}
             </p>
           )}
 
-          <h1 className="font-display text-[clamp(2rem,3.3vw,2.8rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-balance text-white">
+          <h1 className="home-enter heading-page mb-4" style={stagger(1)}>
             {title}
           </h1>
 
           {subtitle && (
-            <p className="text-haze mt-4 max-w-[58ch] text-[0.95rem] leading-relaxed">
+            <div
+              className="home-enter text-haze max-w-[56ch] text-[0.95rem] leading-relaxed"
+              style={stagger(2)}
+            >
               {subtitle}
-            </p>
+            </div>
           )}
 
           {children}
 
           {actions.length > 0 && (
-            /*
-              The first action is red and the rest are quiet. Red means "do
-              this" everywhere on this site, so two red buttons side by side
-              ask the visitor to choose between them and answer neither.
-            */
-            <div className="mt-7 flex flex-wrap gap-3">
-              {actions.map((action, index) => (
-                <Link
-                  key={action.href}
-                  href={action.href}
-                  className={
-                    index === 0
-                      ? "bg-brand hover:bg-brand-hover rounded-control inline-flex h-11 items-center px-5 text-sm font-semibold text-white transition-colors"
-                      : "rounded-control inline-flex h-11 items-center bg-white/[0.07] px-5 text-sm font-semibold text-white transition-colors hover:bg-white/[0.13]"
-                  }
-                >
-                  {action.label}
-                </Link>
-              ))}
+            <div
+              className="home-enter mt-7 flex flex-wrap gap-3"
+              style={stagger(3)}
+            >
+              {actions.map((action, index) =>
+                index === 0 ? (
+                  <Link
+                    key={action.href}
+                    href={action.href}
+                    className="group btn-primary"
+                  >
+                    {action.label}
+                    <ArrowRight
+                      size={16}
+                      weight="bold"
+                      aria-hidden="true"
+                      className="transition-transform group-hover:translate-x-0.5"
+                    />
+                  </Link>
+                ) : (
+                  <Link
+                    key={action.href}
+                    href={action.href}
+                    className="btn-quiet"
+                  >
+                    {action.label}
+                  </Link>
+                ),
+              )}
             </div>
+          )}
+
+          {trustItems && (
+            <TrustLine items={trustItems} className="home-enter mt-7" />
           )}
         </div>
 
-        {image && (
-          <div className="rounded-tile relative aspect-[16/10] overflow-hidden lg:col-span-5">
+        {photo && (
+          <div className="rounded-tile relative order-first aspect-[16/10] overflow-hidden lg:order-none lg:col-span-6 lg:aspect-[5/4]">
             <Image
-              src={image}
-              alt=""
+              src={photo.src}
+              alt={photo.alt}
               fill
-              priority
-              sizes="(min-width: 1024px) 480px, 100vw"
+              preload
+              sizes="(min-width: 1280px) 560px, (min-width: 1024px) 45vw, 100vw"
               className="object-cover"
             />
+            <p className="absolute bottom-3 left-3 rounded-full bg-black/55 px-3 py-1 text-xs font-medium backdrop-blur-md">
+              On the yard in Berkeley Vale
+            </p>
           </div>
         )}
       </Container>
-    </div>
+
+      {footer}
+    </section>
   );
 }

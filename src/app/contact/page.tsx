@@ -13,10 +13,12 @@ import JsonLd from "@/components/JsonLd";
 import FaqSection from "@/components/FaqSection";
 import ContactForm from "@/components/ContactForm";
 import Container from "@/components/layout/Container";
-import { YardHero } from "@/components/sections/MarketingSections";
+
 import { CONTACT_FAQS, faqSchema } from "@/lib/faqs";
 import { breadcrumbSchema } from "@/lib/schema/breadcrumbs";
 import { site } from "@/lib/site";
+import PageHero from "@/components/layout/PageHero";
+import { PAGE_PHOTOS } from "@/lib/content/yard-photos";
 
 const BASE_METADATA: Metadata = {
   title: "Contact Us | Central Coast Auto Parts Berkeley Vale",
@@ -60,14 +62,13 @@ const STORE_DETAILS: readonly StoreDetail[] = [
   },
   {
     label: "Hours",
-    value: "Mon to Fri 8 am to 5 pm, Sat 9 am to 2 pm",
+    value: site.hours.shortLine,
     href: null,
     icon: Clock,
   },
 ];
 
-const HEADING =
-  "font-display text-[clamp(1.7rem,2.5vw,2.2rem)] leading-[1.08] font-semibold tracking-[-0.03em]";
+const HEADING = "heading-section";
 
 export default function ContactPage() {
   return (
@@ -80,15 +81,12 @@ export default function ContactPage() {
         ])}
       />
 
-      <YardHero
+      <PageHero
         eyebrow="Berkeley Vale NSW"
         title="Contact Central Coast Auto Parts"
         subtitle="Call the yard, send an email, or come and see us. We answer the phone during trading hours and reply to email the same day."
-        image={{
-          src: "/images/16.webp",
-          alt: "The Central Coast Auto Parts yard at Berkeley Vale",
-        }}
-        proof={[{ icon: Certificate, label: "Licensed NSW auto dismantler" }]}
+        photo={PAGE_PHOTOS.contact}
+        trust={[{ icon: Certificate, label: "Licensed NSW auto dismantler" }]}
       />
 
       {/*
@@ -141,8 +139,8 @@ export default function ContactPage() {
             {/* What a visitor is coming to see, for "come and see us". */}
             <div className="rounded-tile relative mt-8 hidden aspect-[16/10] overflow-hidden lg:block">
               <Image
-                src="/images/5.webp"
-                alt="A Holden Colorado 7 under cover at the Berkeley Vale yard"
+                src={PAGE_PHOTOS.contactVisit.src}
+                alt={PAGE_PHOTOS.contactVisit.alt}
                 fill
                 sizes="480px"
                 className="object-cover"
@@ -150,13 +148,13 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <div className="bg-night rounded-tile p-4 text-white sm:p-6 lg:col-span-7">
-            <div className="px-1 pt-1 pb-6 sm:px-2">
-              <p className="text-brand-text mb-3 text-sm font-semibold">
+          <div className="lg:col-span-7">
+            <div className="pb-6">
+              <p className="text-brand mb-3 text-sm font-semibold">
                 Central Coast NSW
               </p>
               <h2 className={`${HEADING} mb-3`}>Contact Us</h2>
-              <p className="text-haze max-w-[52ch] text-[0.95rem] leading-relaxed">
+              <p className="text-graphite max-w-[52ch] text-[0.95rem] leading-relaxed">
                 Have a question or need assistance? Our team is here to help.
                 Fill in the form below and we&apos;ll get back to you as soon as
                 possible.

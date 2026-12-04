@@ -16,6 +16,7 @@ import {
 } from "@/lib/blog/gallery";
 import { breadcrumbSchema } from "@/lib/schema/breadcrumbs";
 import { absoluteUrl, site } from "@/lib/site";
+import { stagger } from "@/components/ui/motion";
 
 /** Every vehicle is known at build time, so every page is static. */
 export async function generateStaticParams() {
@@ -144,7 +145,7 @@ export default async function VehiclePage({
                   {vehicle.make && vehicle.model && (
                     <Link
                       href={`/products?make=${encodeURIComponent(vehicle.make)}&model=${encodeURIComponent(vehicle.model)}`}
-                      className="group bg-brand hover:bg-brand-hover rounded-control inline-flex h-11 items-center gap-2 px-5 text-sm font-semibold text-white transition-colors"
+                      className="group btn-primary"
                     >
                       {vehicle.make} {vehicle.model} parts in stock
                       <ArrowRight
@@ -158,7 +159,7 @@ export default async function VehiclePage({
                   {vehicle.make && (
                     <Link
                       href={`/products?make=${encodeURIComponent(vehicle.make)}`}
-                      className="rounded-control inline-flex h-11 items-center bg-white/[0.07] px-5 text-sm font-semibold text-white transition-colors hover:bg-white/[0.13]"
+                      className="btn-quiet"
                     >
                       All {vehicle.make} parts
                     </Link>
@@ -192,9 +193,7 @@ export default async function VehiclePage({
           {related.length > 0 && (
             <div className="mt-16 md:mt-20">
               <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-                <h2 className="font-display text-[clamp(1.7rem,2.5vw,2.2rem)] leading-[1.08] font-semibold tracking-[-0.03em]">
-                  More from the gallery
-                </h2>
+                <h2 className="heading-section">More from the gallery</h2>
                 <Link
                   href="/gallery"
                   className="group text-brand-text inline-flex items-center gap-1.5 text-sm font-semibold"
@@ -213,7 +212,7 @@ export default async function VehiclePage({
                   <li
                     key={other.slug}
                     className="home-reveal"
-                    style={{ "--i": index % 3 } as React.CSSProperties}
+                    style={stagger(index % 3)}
                   >
                     <VehicleCard vehicle={other} />
                   </li>

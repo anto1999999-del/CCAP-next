@@ -167,9 +167,7 @@ export default async function BlogPostPage({ params }: Props) {
                   {post.tags[0].name}
                 </p>
               )}
-              <h1 className="font-display mb-5 text-[clamp(2rem,3.3vw,2.8rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-balance">
-                {post.title}
-              </h1>
+              <h1 className="heading-page mb-5">{post.title}</h1>
               <p className="text-haze inline-flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px]">
                 <span className="inline-flex items-center gap-1.5">
                   <CalendarBlank
@@ -194,7 +192,7 @@ export default async function BlogPostPage({ params }: Props) {
                   src={post.featuredImage.url}
                   alt={post.featuredImage.alt || post.title}
                   fill
-                  priority
+                  preload
                   sizes="(min-width: 1024px) 600px, 100vw"
                   className="object-cover"
                 />
@@ -278,9 +276,7 @@ export default async function BlogPostPage({ params }: Props) {
         {related.length > 0 && (
           <div className="bg-night py-14 text-white md:py-20">
             <Container>
-              <h2 className="font-display mb-8 text-[clamp(1.7rem,2.5vw,2.2rem)] leading-[1.08] font-semibold tracking-[-0.03em]">
-                Keep reading
-              </h2>
+              <h2 className="heading-section mb-8">Keep reading</h2>
               <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {related.map((other) => (
                   <li key={other.slug}>

@@ -19,8 +19,18 @@ export default function AccountDetailsForm({ account }: { account: Account }) {
 
   return (
     <form action={action} className="space-y-4">
-      <Field name="name" label="Full name" defaultValue={account.name} error={state.errors?.name} />
-      <Field name="phone" label="Phone" defaultValue={account.phone} autoComplete="tel" />
+      <Field
+        name="name"
+        label="Full name"
+        defaultValue={account.name}
+        error={state.errors?.name}
+      />
+      <Field
+        name="phone"
+        label="Phone"
+        defaultValue={account.phone}
+        autoComplete="tel"
+      />
       <Field
         name="address"
         label="Street address"
@@ -98,7 +108,7 @@ function Save() {
     <button
       type="submit"
       disabled={pending}
-      className="bg-brand hover:bg-brand-hover rounded-control inline-flex h-11 items-center px-5 text-sm font-semibold text-white transition-colors disabled:opacity-60"
+      className="btn-primary disabled:opacity-60"
     >
       {pending ? "Saving..." : "Save details"}
     </button>

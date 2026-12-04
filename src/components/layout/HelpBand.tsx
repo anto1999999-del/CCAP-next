@@ -6,6 +6,7 @@ import { ArrowRight, Phone } from "@phosphor-icons/react/dist/ssr";
 import { usePathname } from "next/navigation";
 import Container from "./Container";
 import { site } from "@/lib/site";
+import { PAGE_PHOTOS } from "@/lib/content/yard-photos";
 
 /**
  * The band above the footer.
@@ -37,37 +38,40 @@ export default function HelpBand() {
      who has not found their part sees, with the phone first and a real photo
      of the yard beside it. */
   return (
-    <div className="bg-night font-body py-12 md:py-16">
+    <div className="bg-night font-body py-10 md:py-16">
       <Container>
         <div className="border-night-line bg-night-raised rounded-tile grid overflow-hidden border md:grid-cols-12">
-          <div className="flex flex-col justify-center p-7 sm:p-10 md:col-span-7">
-            <h3 className="font-display text-[clamp(1.6rem,2.4vw,2.1rem)] leading-tight font-semibold tracking-[-0.02em] text-white">
+          <div className="flex flex-col justify-center p-5 sm:p-10 md:col-span-7">
+            <h3 className="font-display text-[clamp(1.35rem,2.4vw,2.1rem)] leading-tight font-semibold tracking-[-0.02em] text-white">
               Can&rsquo;t find the part you need?
             </h3>
-            <p className="text-haze mt-3 max-w-[46ch] text-[0.95rem] leading-relaxed">
+            <p className="text-haze mt-2 max-w-[46ch] text-[0.9rem] leading-relaxed sm:mt-3 sm:text-[0.95rem]">
               We hold thousands more than are listed, and we can source what we
               do not have. Tell us the car and the part.
             </p>
 
-            <div className="mt-7 flex flex-wrap gap-3">
+            {/* Side by side even on a phone: stacked, the two buttons made the
+                box taller than the question it asks. On a narrow screen the
+                phone icon stands in for the word "Call". */}
+            <div className="mt-5 grid grid-cols-2 gap-2 sm:mt-7 sm:flex sm:flex-wrap sm:gap-3">
               <a
                 href={`tel:${site.contact.phoneE164}`}
                 data-phone-location="help_band"
-                className="bg-brand hover:bg-brand-hover rounded-control inline-flex h-11 items-center gap-2 px-5 text-sm font-semibold text-white transition-colors"
+                className="btn-primary px-3 sm:px-5"
               >
                 <Phone size={16} weight="fill" aria-hidden="true" />
-                Call {site.contact.phone}
+                <span>
+                  <span className="hidden sm:inline">Call </span>
+                  {site.contact.phone}
+                </span>
               </a>
-              <Link
-                href="/contact"
-                className="group rounded-control inline-flex h-11 items-center gap-2 bg-white/[0.06] px-5 text-sm font-semibold text-white transition-colors hover:bg-white/[0.12]"
-              >
+              <Link href="/contact" className="group btn-quiet px-3 sm:px-5">
                 Send an enquiry
                 <ArrowRight
                   size={15}
                   weight="bold"
                   aria-hidden="true"
-                  className="transition-transform group-hover:translate-x-0.5"
+                  className="hidden transition-transform group-hover:translate-x-0.5 sm:block"
                 />
               </Link>
             </div>
@@ -75,7 +79,7 @@ export default function HelpBand() {
 
           <div className="relative hidden min-h-[240px] md:col-span-5 md:block">
             <Image
-              src="/images/9.webp"
+              src={PAGE_PHOTOS.helpBand.src}
               alt=""
               fill
               sizes="40vw"

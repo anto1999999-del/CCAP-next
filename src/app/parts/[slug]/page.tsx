@@ -14,10 +14,6 @@ import {
 } from "@phosphor-icons/react/dist/ssr";
 import type { Icon } from "@phosphor-icons/react";
 import JsonLd from "@/components/JsonLd";
-import CategoryHero, {
-  CATEGORY_ICONS,
-  YARD_PHOTO_ROTATION,
-} from "@/components/parts/CategoryHero";
 import InStockParts from "@/components/parts/InStockParts";
 import Container from "@/components/layout/Container";
 import {
@@ -27,6 +23,11 @@ import {
 } from "@/lib/content/part-categories";
 import { breadcrumbSchema } from "@/lib/schema/breadcrumbs";
 import { site } from "@/lib/site";
+import { stagger } from "@/components/ui/motion";
+import PageHero, { PARTS_HERO_ACTIONS } from "@/components/layout/PageHero";
+import { sentenceCase } from "@/lib/content/sentence-case";
+import { CATEGORY_PHOTOS, FALLBACK_PHOTO } from "@/lib/content/yard-photos";
+import { CATEGORY_ICONS } from "@/components/ui/icons";
 
 type Params = Promise<{ slug: string }>;
 
@@ -107,8 +108,7 @@ const REASONS: readonly {
 ];
 
 /** The section heading size from the design system, used on light and dark. */
-const H2 =
-  "font-display text-[clamp(1.7rem,2.5vw,2.2rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-balance";
+const H2 = "heading-section";
 
 export default async function PartCategoryPage({ params }: { params: Params }) {
   const { slug } = await params;
@@ -122,7 +122,9 @@ export default async function PartCategoryPage({ params }: { params: Params }) {
   */
   if (!category) notFound();
 
-  const others = PART_CATEGORIES.filter((other) => other.slug !== category.slug);
+  const others = PART_CATEGORIES.filter(
+    (other) => other.slug !== category.slug,
+  );
 
   return (
     <>
@@ -149,16 +151,13 @@ export default async function PartCategoryPage({ params }: { params: Params }) {
         }}
       />
 
-      <CategoryHero
-        tagline={category.tagline}
-        heading={category.h1}
-        intro={category.intro}
-        photo={
-          YARD_PHOTO_ROTATION[
-            PART_CATEGORIES.findIndex((entry) => entry.slug === category.slug) %
-              YARD_PHOTO_ROTATION.length
-          ]
-        }
+      <PageHero
+        eyebrow={sentenceCase(category.tagline)}
+        title={category.h1}
+        subtitle={category.intro}
+        photo={CATEGORY_PHOTOS[category.slug] ?? FALLBACK_PHOTO}
+        actions={PARTS_HERO_ACTIONS}
+        trust
       />
 
       {/*
@@ -239,7 +238,7 @@ export default async function PartCategoryPage({ params }: { params: Params }) {
                 <li
                   key={reason.title}
                   className="home-reveal border-night-line bg-night-raised rounded-tile border p-6"
-                  style={{ "--i": index % 4 } as React.CSSProperties}
+                  style={stagger(index % 4)}
                 >
                   <span className="bg-brand/15 text-brand-text rounded-control mb-6 inline-flex h-10 w-10 items-center justify-center">
                     <Glyph size={20} weight="duotone" aria-hidden="true" />
@@ -343,11 +342,10 @@ function StockLink({ category }: { category: PartCategory }) {
     : "/products";
 
   return (
-    <Link
-      href={href}
-      className="group bg-brand hover:bg-brand-hover rounded-control inline-flex h-11 items-center gap-2 px-5 text-sm font-semibold text-white transition-colors"
-    >
-      {category.partType ? `Browse our ${category.label.toLowerCase()}` : "Browse our stock"}
+    <Link href={href} className="group btn-primary">
+      {category.partType
+        ? `Browse our ${category.label.toLowerCase()}`
+        : "Browse our stock"}
       <ArrowRight
         size={16}
         weight="bold"

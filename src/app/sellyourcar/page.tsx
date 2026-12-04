@@ -19,11 +19,14 @@ import JsonLd from "@/components/JsonLd";
 import FaqSection from "@/components/FaqSection";
 import Container from "@/components/layout/Container";
 import SellYourCarForm from "@/components/SellYourCarForm";
-import { YardHero } from "@/components/sections/MarketingSections";
+
 import { SELL_FAQS, SELL_STEPS, WE_BUY } from "@/lib/content/sell-your-car";
 import { faqSchema } from "@/lib/faqs";
 import { breadcrumbSchema } from "@/lib/schema/breadcrumbs";
 import { sellYourCarServiceSchema } from "@/lib/schema/sell-your-car";
+import { stagger } from "@/components/ui/motion";
+import PageHero from "@/components/layout/PageHero";
+import { PAGE_PHOTOS } from "@/lib/content/yard-photos";
 
 const BASE_METADATA: Metadata = {
   title: "Sell Your Car for Cash NSW | Central Coast Auto Parts",
@@ -32,8 +35,7 @@ const BASE_METADATA: Metadata = {
   alternates: { canonical: "/sellyourcar" },
 };
 
-const HEADING =
-  "font-display text-[clamp(1.7rem,2.5vw,2.2rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-balance";
+const HEADING = "heading-section";
 
 /** By title, so the copy in sell-your-car.ts stays words only. */
 const WE_BUY_ICONS: Record<string, Icon> = {
@@ -69,19 +71,16 @@ export default function SellYourCarPage() {
         The hero carries the message. It used to say "SELL A CAR" and then the
         section below it said "SELL YOUR CAR" again, one on top of the other.
       */}
-      <YardHero
+      <PageHero
         eyebrow="Berkeley Vale NSW"
         title="Sell your car"
         subtitle="Ready to sell your car hassle-free? Turn to our trusted team in Berkeley Vale. We buy cars in any condition, running or not, and pay on the spot."
-        image={{
-          src: "/images/3.webp",
-          alt: "A Lexus IS bought in and waiting at the Central Coast Auto Parts yard",
-        }}
+        photo={PAGE_PHOTOS.sellYourCar}
         actions={[
           { href: "#sell-form", label: "Get a price" },
           { href: "/products", label: "Browse parts" },
         ]}
-        proof={[{ icon: Certificate, label: "Licensed NSW auto dismantler" }]}
+        trust={[{ icon: Certificate, label: "Licensed NSW auto dismantler" }]}
       />
 
       {/*
@@ -106,7 +105,7 @@ export default function SellYourCarPage() {
               come back to you the same day wherever we can.
             </p>
 
-            <div className="bg-night rounded-tile p-4 sm:p-6">
+            <div>
               <SellYourCarForm />
             </div>
           </div>
@@ -128,7 +127,7 @@ export default function SellYourCarPage() {
                   <li
                     key={item.title}
                     className="home-reveal border-snow-line rounded-tile flex gap-4 border bg-white p-5"
-                    style={{ "--i": index % 4 } as React.CSSProperties}
+                    style={stagger(index % 4)}
                   >
                     <span className="bg-brand/10 text-brand rounded-control inline-flex h-10 w-10 shrink-0 items-center justify-center">
                       <Glyph size={20} weight="duotone" aria-hidden="true" />
@@ -171,7 +170,7 @@ export default function SellYourCarPage() {
                 <li
                   key={step.step}
                   className="home-reveal border-night-line bg-night-raised rounded-tile flex flex-col border p-6"
-                  style={{ "--i": index } as React.CSSProperties}
+                  style={stagger(index)}
                 >
                   <div className="mb-6 flex items-center justify-between">
                     <span className="bg-brand/15 text-brand-text rounded-control inline-flex h-10 w-10 items-center justify-center">

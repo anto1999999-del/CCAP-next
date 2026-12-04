@@ -5,10 +5,12 @@ import { Certificate, Truck } from "@phosphor-icons/react/dist/ssr";
 import Container from "@/components/layout/Container";
 import ContactFormSection from "@/components/ContactFormSection";
 import GalleryGrid from "@/components/gallery/GalleryGrid";
-import { YardHero } from "@/components/sections/MarketingSections";
+
 import { listMakes, listVehicles } from "@/lib/blog/gallery";
 import { breadcrumbSchema } from "@/lib/schema/breadcrumbs";
 import { site } from "@/lib/site";
+import PageHero from "@/components/layout/PageHero";
+import { PAGE_PHOTOS } from "@/lib/content/yard-photos";
 
 const BASE_METADATA: Metadata = {
   title: "Vehicle Gallery | Central Coast Auto Parts Berkeley Vale NSW",
@@ -52,19 +54,16 @@ export default async function GalleryPage() {
         The old hero image had "EXPLORE OUR SALVAGE VEHICLES" burnt into it,
         which is why this page went without a photograph for a while.
       */}
-      <YardHero
+      <PageHero
         eyebrow="Vehicle gallery"
         title="Gallery"
         subtitle={`A showcase of cars we have dismantled at Berkeley Vale. We hold far more stock than we photograph, so call us on ${site.contact.phone} and we will check the part you need.`}
-        image={{
-          src: "/images/2.webp",
-          alt: "A Nissan Elgrand in the Central Coast Auto Parts yard",
-        }}
+        photo={PAGE_PHOTOS.gallery}
         actions={[
           { href: "/products", label: "Browse parts" },
           { href: "/contact", label: "Ask about a part" },
         ]}
-        proof={[
+        trust={[
           { icon: Certificate, label: "Licensed NSW auto dismantler" },
           { icon: Truck, label: "Freight Australia-wide" },
         ]}

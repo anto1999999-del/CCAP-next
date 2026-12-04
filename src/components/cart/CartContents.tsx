@@ -40,17 +40,12 @@ export default function CartContents() {
   if (lines.length === 0) {
     return (
       <div className="bg-night flex min-h-[60vh] flex-col items-center justify-center px-6 py-14 text-center text-white">
-        <h1 className="font-display mb-3 text-[clamp(2rem,3.3vw,2.8rem)] leading-[1.08] font-semibold tracking-[-0.03em]">
-          Your cart is empty
-        </h1>
+        <h1 className="heading-page mb-3">Your cart is empty</h1>
         <p className="text-haze mb-8 max-w-md text-[0.95rem] leading-relaxed">
           Nothing put aside yet. We hold about 32,000 parts, so there is a fair
           chance we have what you are after.
         </p>
-        <Link
-          href="/products"
-          className="group bg-brand hover:bg-brand-hover rounded-control inline-flex h-11 items-center gap-2 px-5 text-sm font-semibold text-white transition-colors"
-        >
+        <Link href="/products" className="group btn-primary">
           Browse parts
           <ArrowRight
             size={16}
@@ -69,9 +64,7 @@ export default function CartContents() {
         <header className="mb-8">
           <CheckoutSteps current={1} />
           {/* One colour, like every other heading on the site. */}
-          <h1 className="font-display text-[clamp(2rem,3.3vw,2.8rem)] leading-[1.08] font-semibold tracking-[-0.03em]">
-            Your cart
-          </h1>
+          <h1 className="heading-page">Your cart</h1>
           <p className="text-haze mt-3 text-[0.95rem] leading-relaxed">
             {count} {count === 1 ? "item" : "items"}. Delivery is priced at
             checkout, once we know where it is going.
@@ -165,7 +158,8 @@ export default function CartContents() {
               <button
                 type="button"
                 onClick={() => {
-                  if (confirm("Empty your cart? This cannot be undone.")) clear();
+                  if (confirm("Empty your cart? This cannot be undone."))
+                    clear();
                 }}
                 className="font-semibold text-gray-500 transition-colors hover:text-gray-300"
               >
@@ -206,7 +200,7 @@ export default function CartContents() {
 
               <Link
                 href="/place-order"
-                className="group bg-brand hover:bg-brand-hover rounded-control mt-5 flex h-12 w-full items-center justify-center gap-2 px-5 text-sm font-semibold text-white transition-colors"
+                className="group btn-primary mt-5 h-12 w-full"
               >
                 Proceed to checkout
                 <ArrowRight

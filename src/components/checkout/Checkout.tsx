@@ -1,7 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, CaretDown, LockSimple } from "@phosphor-icons/react/dist/ssr";
+import {
+  ArrowRight,
+  CaretDown,
+  LockSimple,
+} from "@phosphor-icons/react/dist/ssr";
 import Container from "@/components/layout/Container";
 import PartThumbnail from "@/components/parts/PartThumbnail";
 import { useEffect, useRef, useState, useTransition } from "react";
@@ -306,16 +310,11 @@ export default function Checkout({
   if (lines.length === 0) {
     return (
       <div className="bg-night flex min-h-[60vh] flex-col items-center justify-center px-6 py-14 text-center text-white">
-        <h1 className="font-display text-[clamp(2rem,3.3vw,2.8rem)] leading-[1.08] font-semibold tracking-[-0.03em] mb-3">
-          There is nothing to check out
-        </h1>
+        <h1 className="heading-page mb-3">There is nothing to check out</h1>
         <p className="text-haze mb-8 max-w-md text-[0.95rem] leading-relaxed">
           Your cart is empty, so there is nothing to pay for yet.
         </p>
-        <Link
-          href="/products"
-          className="group bg-brand hover:bg-brand-hover rounded-control inline-flex h-11 items-center gap-2 px-5 text-sm font-semibold text-white transition-colors"
-        >
+        <Link href="/products" className="group btn-primary">
           Browse parts
           <ArrowRight
             size={16}
@@ -340,9 +339,7 @@ export default function Checkout({
       <Container>
         <header className="mb-8">
           <CheckoutSteps current={payment ? 3 : 2} />
-          <h1 className="font-display text-[clamp(2rem,3.3vw,2.8rem)] leading-[1.08] font-semibold tracking-[-0.03em]">
-            {payment ? "Payment" : "Checkout"}
-          </h1>
+          <h1 className="heading-page">{payment ? "Payment" : "Checkout"}</h1>
           <p className="text-haze mt-3 text-[0.95rem] leading-relaxed">
             {payment
               ? "Check your order and pay by card."
@@ -833,9 +830,7 @@ function OrderLines({
   return (
     <ul className="border-line mb-5 space-y-3 border-b pb-5">
       {lines.map((line) => {
-        const priced = quoted?.find((candidate) =>
-          isSameLine(candidate, line),
-        );
+        const priced = quoted?.find((candidate) => isSameLine(candidate, line));
         // Sold since it went in the cart. The problems list says so.
         if (quoted && !priced) return null;
 
@@ -921,9 +916,7 @@ function Detail({
 }) {
   return (
     <div className="min-w-0">
-      <p className="text-haze mb-1 text-sm font-semibold">
-        {label}
-      </p>
+      <p className="text-haze mb-1 text-sm font-semibold">{label}</p>
       <div className="text-sm leading-relaxed break-words whitespace-pre-line text-gray-200">
         {children}
       </div>
@@ -1008,7 +1001,7 @@ function PaymentStep({
         type="button"
         onClick={onPay}
         disabled={!ready || starting}
-        className="bg-brand hover:bg-brand-hover rounded-control h-12 w-full px-5 text-sm font-semibold text-white transition-colors disabled:opacity-50"
+        className="btn-primary h-12 w-full disabled:opacity-50"
       >
         {starting ? "Preparing..." : "Continue to payment"}
       </button>

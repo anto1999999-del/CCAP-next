@@ -45,8 +45,10 @@ export const site = {
     /** Structured-data form, 24-hour. */
     opens: "08:00",
     closes: "17:00",
-    /** Exactly as the footer prints it. */
+    /** The old footer's wording, kept for anything that still prints it. */
     displayLine: "MON-FRI 8:00 AM - 5:00 PM AND SAT 9:00 AM TO 2:00 PM",
+    /** How the redesign prints the hours, in sentence case. */
+    shortLine: "Mon to Fri 8 am to 5 pm, Sat 9 am to 2 pm",
   },
 
   /**

@@ -16,6 +16,7 @@ import GoogleSignIn from "./GoogleSignIn";
 import Container from "@/components/layout/Container";
 import { MIN_PASSWORD_LENGTH } from "@/lib/auth/credentials";
 import { site } from "@/lib/site";
+import { PAGE_PHOTOS } from "@/lib/content/yard-photos";
 
 /**
  * Sign in, or create an account.
@@ -35,7 +36,10 @@ const EMPTY: AuthState = {};
 const REASONS: { Glyph: Icon; text: string }[] = [
   { Glyph: Package, text: "Your orders and their status, in one place" },
   { Glyph: Truck, text: "Delivery details filled in for you at checkout" },
-  { Glyph: ClipboardText, text: "A record of every part you have bought from us" },
+  {
+    Glyph: ClipboardText,
+    text: "A record of every part you have bought from us",
+  },
 ];
 
 /**
@@ -74,7 +78,7 @@ export function AuthShell({
               src={image}
               alt=""
               fill
-              priority
+              preload
               sizes="(min-width: 1280px) 700px, (min-width: 1024px) 50vw, 100vw"
               className="object-cover"
             />
@@ -100,10 +104,10 @@ export function AuthHeading({
 }) {
   return (
     <>
-      <h1 className="font-display mb-3 text-[clamp(2rem,3.3vw,2.8rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-balance">
-        {title}
-      </h1>
-      <p className="text-graphite mb-8 text-[0.95rem] leading-relaxed">{intro}</p>
+      <h1 className="heading-page mb-3">{title}</h1>
+      <p className="text-graphite mb-8 text-[0.95rem] leading-relaxed">
+        {intro}
+      </p>
     </>
   );
 }
@@ -142,7 +146,12 @@ export default function AuthForms({
       </ul>
 
       <p className="text-graphite border-snow-line mt-5 flex items-center gap-2 border-t pt-5 text-sm">
-        <Phone size={16} weight="fill" className="text-brand" aria-hidden="true" />
+        <Phone
+          size={16}
+          weight="fill"
+          className="text-brand"
+          aria-hidden="true"
+        />
         Prefer to talk to somebody?{" "}
         <a
           href={`tel:${site.contact.phoneE164}`}
@@ -155,7 +164,7 @@ export default function AuthForms({
   );
 
   return (
-    <AuthShell image="/images/1.webp" aside={why}>
+    <AuthShell image={PAGE_PHOTOS.signIn.src} aside={why}>
       <AuthHeading
         title={mode === "signin" ? "Sign in" : "Create an account"}
         intro={
@@ -184,9 +193,7 @@ export default function AuthForms({
         {mode === "signin" ? "No account yet? " : "Already have one? "}
         <button
           type="button"
-          onClick={() =>
-            setMode(mode === "signin" ? "register" : "signin")
-          }
+          onClick={() => setMode(mode === "signin" ? "register" : "signin")}
           className="text-brand font-semibold hover:underline"
         >
           {mode === "signin" ? "Create one" : "Sign in"}

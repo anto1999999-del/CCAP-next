@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import VehicleCard from "./VehicleCard";
 import { site } from "@/lib/site";
 import type { GalleryMake, GalleryVehicle } from "@/lib/blog/gallery";
+import { stagger } from "@/components/ui/motion";
 
 /**
  * The vehicle gallery, filterable by make.
@@ -68,9 +69,7 @@ export default function GalleryGrid({
   return (
     <>
       <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-        <h2 className="font-display text-[clamp(1.7rem,2.5vw,2.2rem)] leading-[1.08] font-semibold tracking-[-0.03em]">
-          Cars we have parted out
-        </h2>
+        <h2 className="heading-section">Cars we have parted out</h2>
         <p className={`${muted} max-w-[46ch] text-[0.95rem] leading-relaxed`}>
           Pick a make to narrow it down. This is a sample of our work, not the
           full list of what we can supply.
@@ -111,7 +110,7 @@ export default function GalleryGrid({
           <li
             key={vehicle.slug}
             className="home-reveal"
-            style={{ "--i": index % 3 } as React.CSSProperties}
+            style={stagger(index % 3)}
           >
             <VehicleCard vehicle={vehicle} tone={tone} />
           </li>

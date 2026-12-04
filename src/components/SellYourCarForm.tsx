@@ -9,6 +9,13 @@ import {
 } from "@/app/actions/sell-your-car";
 import { useRecaptcha } from "@/lib/useRecaptcha";
 import { useLeadOnSuccess } from "@/lib/analytics/useLeadOnSuccess";
+import {
+  FIELD_ERROR,
+  FIELD_INPUT,
+  FIELD_LABEL,
+  FORM_CARD,
+  FORM_STATUS,
+} from "@/components/ui/form";
 
 /**
  * "Sell your car" offer form.
@@ -21,19 +28,12 @@ import { useLeadOnSuccess } from "@/lib/analytics/useLeadOnSuccess";
  * request is in flight, with abuse handled server-side.
  */
 
-/* Matches the contact form, so the two forms on the site read as one design:
-   plain-case labels, 14px fields on the darker field ground. */
-const LABEL = "text-haze mb-2 block text-[13px] font-medium";
-
-const FIELD =
-  "rounded-control bg-field border-night-line w-full border px-4 py-3 text-[0.95rem] text-white placeholder-gray-600 transition-colors focus:border-brand focus:outline-none";
-
 const INITIAL_STATE: SaleOfferState = { status: "idle" };
 
 function FieldError({ message }: { message?: string }) {
   if (!message) return null;
   return (
-    <p className="text-brand-text mt-1.5 text-xs font-semibold" role="alert">
+    <p className={FIELD_ERROR} role="alert">
       {message}
     </p>
   );
@@ -52,14 +52,14 @@ function Field({
 } & React.InputHTMLAttributes<HTMLInputElement>) {
   return (
     <div>
-      <label htmlFor={name} className={LABEL}>
+      <label htmlFor={name} className={FIELD_LABEL}>
         {label}
       </label>
       <input
         id={name}
         name={name}
         aria-invalid={Boolean(error)}
-        className={FIELD}
+        className={FIELD_INPUT}
         {...input}
       />
       <FieldError message={error} />
@@ -73,7 +73,7 @@ function SubmitButton() {
     <button
       type="submit"
       disabled={pending}
-      className="group bg-brand hover:bg-brand-hover focus-visible:ring-brand focus-visible:ring-offset-night-raised rounded-control inline-flex h-12 w-full items-center justify-center gap-2 px-6 text-[0.95rem] font-semibold text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
+      className="group btn-primary h-12 w-full focus-visible:ring-brand/40 focus:outline-none focus-visible:ring-4 disabled:cursor-not-allowed disabled:opacity-60"
     >
       {pending ? (
         <span className="flex items-center justify-center gap-2">
@@ -138,147 +138,143 @@ export default function SellYourCarForm() {
 
   return (
     <form action={handleAction} noValidate>
-      <div className="border-night-line bg-night-raised rounded-tile border text-white">
-        <div className="p-5 sm:p-7">
-          {state.status !== "idle" && state.message && (
-            <div
-              role="status"
-              aria-live="polite"
-              className={`rounded-control mb-6 border px-4 py-3 text-sm font-semibold ${
-                state.status === "success"
-                  ? "border-green-500/40 bg-green-500/10 text-green-200"
-                  : "border-brand/40 bg-brand/10 text-gray-100"
-              }`}
-            >
-              {state.message}
-            </div>
-          )}
-
-          <div className="space-y-5">
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-              <Field
-                name="fullName"
-                defaultValue={values.fullName ?? ""}
-                label="Full Name"
-                type="text"
-                required
-                autoComplete="name"
-                placeholder="Enter your full name"
-                error={errors.fullName}
-              />
-              <Field
-                name="location"
-                defaultValue={values.location ?? ""}
-                label="Location"
-                type="text"
-                required
-                placeholder="Your location"
-                error={errors.location}
-              />
-              <Field
-                name="phone"
-                defaultValue={values.phone ?? ""}
-                label="Phone"
-                type="tel"
-                required
-                autoComplete="tel"
-                placeholder="Your phone number"
-                error={errors.phone}
-              />
-              <Field
-                name="vehicleModel"
-                defaultValue={values.vehicleModel ?? ""}
-                label="Vehicle Model"
-                type="text"
-                required
-                placeholder="e.g., Toyota Camry"
-                error={errors.vehicleModel}
-              />
-              <Field
-                name="email"
-                defaultValue={values.email ?? ""}
-                label="Email"
-                type="email"
-                required
-                autoComplete="email"
-                placeholder="your.email@example.com"
-                error={errors.email}
-              />
-              <Field
-                name="vehicleYear"
-                defaultValue={values.vehicleYear ?? ""}
-                label="Vehicle Year"
-                type="number"
-                required
-                placeholder="e.g., 2020"
-                error={errors.vehicleYear}
-              />
-              <Field
-                name="bodyCondition"
-                defaultValue={values.bodyCondition ?? ""}
-                label="Condition of Vehicle Body"
-                type="text"
-                required
-                placeholder="e.g., Excellent, Good, Fair"
-                error={errors.bodyCondition}
-              />
-              <Field
-                name="mechanicalCondition"
-                defaultValue={values.mechanicalCondition ?? ""}
-                label="Condition of Vehicle Mechanically"
-                type="text"
-                required
-                placeholder="e.g., Excellent, Good, Fair"
-                error={errors.mechanicalCondition}
-              />
-            </div>
-
-            <fieldset>
-              <legend className={LABEL}>Drivable</legend>
-              <div className="flex items-center gap-3">
-                {(["yes", "no"] as const).map((value) => (
-                  <label
-                    key={value}
-                    className="rounded-control border-night-line bg-field has-[:checked]:border-brand flex h-11 cursor-pointer items-center gap-2.5 border px-4 text-[0.95rem] text-white transition-colors"
-                  >
-                    <input
-                      type="radio"
-                      name="drivable"
-                      value={value}
-                      defaultChecked={values.drivable === value}
-                      required
-                      className="accent-brand h-4 w-4"
-                    />
-                    <span className="capitalize">{value}</span>
-                  </label>
-                ))}
-              </div>
-              <FieldError message={errors.drivable} />
-            </fieldset>
-
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-              <Field
-                name="odometer"
-                defaultValue={values.odometer ?? ""}
-                label="Odometer"
-                type="number"
-                required
-                placeholder="e.g., 50000"
-                error={errors.odometer}
-              />
-              <Field
-                name="askingPrice"
-                defaultValue={values.askingPrice ?? ""}
-                label="Asking Price"
-                type="text"
-                required
-                placeholder="e.g., $5,000"
-                error={errors.askingPrice}
-              />
-            </div>
-
-            <SubmitButton />
+      <div className={FORM_CARD}>
+        {state.status !== "idle" && state.message && (
+          <div
+            role="status"
+            aria-live="polite"
+            className={
+              FORM_STATUS[state.status === "success" ? "success" : "error"]
+            }
+          >
+            {state.message}
           </div>
+        )}
+
+        <div className="space-y-5">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            <Field
+              name="fullName"
+              defaultValue={values.fullName ?? ""}
+              label="Full Name"
+              type="text"
+              required
+              autoComplete="name"
+              placeholder="Enter your full name"
+              error={errors.fullName}
+            />
+            <Field
+              name="location"
+              defaultValue={values.location ?? ""}
+              label="Location"
+              type="text"
+              required
+              placeholder="Your location"
+              error={errors.location}
+            />
+            <Field
+              name="phone"
+              defaultValue={values.phone ?? ""}
+              label="Phone"
+              type="tel"
+              required
+              autoComplete="tel"
+              placeholder="Your phone number"
+              error={errors.phone}
+            />
+            <Field
+              name="vehicleModel"
+              defaultValue={values.vehicleModel ?? ""}
+              label="Vehicle Model"
+              type="text"
+              required
+              placeholder="e.g., Toyota Camry"
+              error={errors.vehicleModel}
+            />
+            <Field
+              name="email"
+              defaultValue={values.email ?? ""}
+              label="Email"
+              type="email"
+              required
+              autoComplete="email"
+              placeholder="your.email@example.com"
+              error={errors.email}
+            />
+            <Field
+              name="vehicleYear"
+              defaultValue={values.vehicleYear ?? ""}
+              label="Vehicle Year"
+              type="number"
+              required
+              placeholder="e.g., 2020"
+              error={errors.vehicleYear}
+            />
+            <Field
+              name="bodyCondition"
+              defaultValue={values.bodyCondition ?? ""}
+              label="Condition of Vehicle Body"
+              type="text"
+              required
+              placeholder="e.g., Excellent, Good, Fair"
+              error={errors.bodyCondition}
+            />
+            <Field
+              name="mechanicalCondition"
+              defaultValue={values.mechanicalCondition ?? ""}
+              label="Condition of Vehicle Mechanically"
+              type="text"
+              required
+              placeholder="e.g., Excellent, Good, Fair"
+              error={errors.mechanicalCondition}
+            />
+          </div>
+
+          <fieldset>
+            <legend className={FIELD_LABEL}>Drivable</legend>
+            <div className="flex items-center gap-3">
+              {(["yes", "no"] as const).map((value) => (
+                <label
+                  key={value}
+                  className="rounded-control border-snow-line bg-snow has-[:checked]:border-brand has-[:checked]:bg-white flex h-11 cursor-pointer items-center gap-2.5 border px-4 text-[0.95rem] text-black transition-colors"
+                >
+                  <input
+                    type="radio"
+                    name="drivable"
+                    value={value}
+                    defaultChecked={values.drivable === value}
+                    required
+                    className="accent-brand h-4 w-4"
+                  />
+                  <span className="capitalize">{value}</span>
+                </label>
+              ))}
+            </div>
+            <FieldError message={errors.drivable} />
+          </fieldset>
+
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            <Field
+              name="odometer"
+              defaultValue={values.odometer ?? ""}
+              label="Odometer"
+              type="number"
+              required
+              placeholder="e.g., 50000"
+              error={errors.odometer}
+            />
+            <Field
+              name="askingPrice"
+              defaultValue={values.askingPrice ?? ""}
+              label="Asking Price"
+              type="text"
+              required
+              placeholder="e.g., $5,000"
+              error={errors.askingPrice}
+            />
+          </div>
+
+          <SubmitButton />
         </div>
       </div>
     </form>

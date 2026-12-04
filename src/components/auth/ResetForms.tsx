@@ -11,6 +11,7 @@ import {
 import { MIN_PASSWORD_LENGTH } from "@/lib/auth/credentials";
 import { site } from "@/lib/site";
 import { AuthHeading, AuthShell } from "./AuthForms";
+import { PAGE_PHOTOS } from "@/lib/content/yard-photos";
 
 /**
  * Asking for a reset link, and using one.
@@ -50,7 +51,7 @@ export function ForgotPasswordForm() {
     <Shell
       title="Forgotten your password"
       intro="Tell us your email address and we will send you a link to set a new one."
-      image="/images/12.webp"
+      image={PAGE_PHOTOS.forgotPassword.src}
     >
       {state.done ? (
         <>
@@ -87,7 +88,10 @@ export function ForgotPasswordForm() {
 
       <p className="border-snow-line text-graphite mt-8 border-t pt-6 text-sm">
         Remembered it?{" "}
-        <Link href="/login" className="text-brand font-semibold hover:underline">
+        <Link
+          href="/login"
+          className="text-brand font-semibold hover:underline"
+        >
           Sign in
         </Link>
       </p>
@@ -103,12 +107,9 @@ export function ResetPasswordForm({ token }: { token: string }) {
       <Shell
         title="Password changed"
         intro="You can sign in with it now."
-        image="/images/5.webp"
+        image={PAGE_PHOTOS.resetPassword.src}
       >
-        <Link
-          href="/login"
-          className="bg-brand hover:bg-brand-hover rounded-control flex h-12 w-full items-center justify-center px-5 text-sm font-semibold text-white transition-colors"
-        >
+        <Link href="/login" className="btn-primary h-12 w-full">
           Sign in
         </Link>
       </Shell>
@@ -119,7 +120,7 @@ export function ResetPasswordForm({ token }: { token: string }) {
     <Shell
       title="Set a new password"
       intro="Choose something you have not used elsewhere."
-      image="/images/5.webp"
+      image={PAGE_PHOTOS.resetPassword.src}
     >
       <form action={action} className="space-y-5">
         <input type="hidden" name="token" value={token} />
@@ -203,7 +204,7 @@ function Submit({ children }: { children: React.ReactNode }) {
     <button
       type="submit"
       disabled={pending}
-      className="bg-brand hover:bg-brand-hover rounded-control h-12 w-full px-5 text-sm font-semibold text-white transition-colors disabled:opacity-60"
+      className="btn-primary h-12 w-full disabled:opacity-60"
     >
       {pending ? "Please wait..." : children}
     </button>

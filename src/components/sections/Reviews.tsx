@@ -1,6 +1,7 @@
 import { ArrowUpRight, Star } from "@phosphor-icons/react/dist/ssr";
 import Container from "@/components/layout/Container";
 import { GOOGLE_REVIEWS } from "@/lib/content/reviews";
+import { stagger } from "@/components/ui/motion";
 
 /**
  * What customers say, and the rating that says it.
@@ -27,9 +28,7 @@ export default function Reviews() {
         <div className="mb-9 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="text-brand mb-3 text-sm font-semibold">Reviews</p>
-            <h2 className="font-display text-[clamp(1.7rem,2.5vw,2.2rem)] leading-[1.08] font-semibold tracking-[-0.03em]">
-              What our customers say
-            </h2>
+            <h2 className="heading-section">What our customers say</h2>
             <p className="text-graphite mt-3 max-w-[52ch] text-[0.95rem] leading-relaxed">
               Every review is on our Google Business Profile, written by the
               people who bought the parts.
@@ -78,7 +77,7 @@ export default function Reviews() {
               <li
                 key={entry.quote}
                 className="home-reveal border-snow-line rounded-tile mb-4 break-inside-avoid border bg-white p-6"
-                style={{ "--i": index % 3 } as React.CSSProperties}
+                style={stagger(index % 3)}
               >
                 <blockquote className="text-[0.95rem] leading-relaxed">
                   {entry.quote}

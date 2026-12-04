@@ -14,9 +14,7 @@ export default function HomeFaq({ faqs }: { faqs: readonly Faq[] }) {
     <section className="bg-night font-body py-14 text-white md:py-20">
       <div className="mx-auto grid w-full max-w-[1280px] gap-10 px-6 lg:grid-cols-12 lg:px-10">
         <div className="lg:col-span-4">
-          <h2 className="font-display mb-3 text-[clamp(1.7rem,2.5vw,2.2rem)] leading-[1.05] font-semibold tracking-[-0.03em]">
-            Frequently Asked Questions
-          </h2>
+          <h2 className="heading-section mb-3">Frequently Asked Questions</h2>
           <p className="text-haze max-w-[36ch] text-[0.95rem] leading-relaxed">
             Everything you need to know about Central Coast Auto Parts
           </p>

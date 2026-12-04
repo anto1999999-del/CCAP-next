@@ -151,10 +151,7 @@ export default async function MyAccountPage() {
             <p className="text-haze mb-5 text-[0.9rem] leading-relaxed">
               Questions about an order, a return, or a part you cannot find.
             </p>
-            <a
-              href={`tel:${site.contact.phoneE164}`}
-              className="bg-brand hover:bg-brand-hover rounded-control inline-flex h-11 items-center gap-2 px-5 text-sm font-semibold text-white transition-colors"
-            >
+            <a href={`tel:${site.contact.phoneE164}`} className="btn-primary">
               <Phone size={16} weight="fill" aria-hidden="true" />
               Call {site.contact.phone}
             </a>

@@ -135,19 +135,14 @@ export default async function BlogIndexPage({
               />
               Guides &amp; advice
             </p>
-            <h1 className="font-display mb-5 text-[clamp(2rem,3.3vw,2.8rem)] leading-[1.08] font-semibold tracking-[-0.03em]">
-              Blog
-            </h1>
+            <h1 className="heading-page mb-5">Blog</h1>
             <p className="text-haze max-w-[50ch] text-[0.95rem] leading-relaxed">
               Common faults by make and model, what to check before buying a
               used part, and how to get more life out of the car you have.
               Written by the workshop team.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href="/products"
-                className="group bg-brand hover:bg-brand-hover rounded-control inline-flex h-11 items-center gap-2 px-5 text-sm font-semibold transition-colors active:translate-y-px"
-              >
+              <Link href="/products" className="group btn-primary">
                 Browse parts
                 <ArrowRight
                   size={16}
@@ -156,10 +151,7 @@ export default async function BlogIndexPage({
                   className="transition-transform group-hover:translate-x-0.5"
                 />
               </Link>
-              <Link
-                href="/gallery"
-                className="rounded-control inline-flex h-11 items-center bg-white/[0.07] px-5 text-sm font-semibold transition-colors hover:bg-white/[0.13]"
-              >
+              <Link href="/gallery" className="btn-quiet">
                 Vehicle gallery
               </Link>
             </div>
@@ -181,7 +173,7 @@ export default async function BlogIndexPage({
                     src={latest.featuredImage.url}
                     alt={latest.featuredImage.alt || latest.title}
                     fill
-                    priority
+                    preload
                     sizes="(min-width: 1024px) 680px, 100vw"
                     className="object-cover"
                   />
@@ -219,7 +211,7 @@ export default async function BlogIndexPage({
 
       <section className="bg-snow font-body py-14 text-black md:py-20">
         <Container>
-          <h2 className="font-display mb-8 text-[clamp(1.7rem,2.5vw,2.2rem)] leading-[1.08] font-semibold tracking-[-0.03em]">
+          <h2 className="heading-section mb-8">
             {page === 1 ? "More from the workshop" : `Articles, page ${page}`}
           </h2>
 

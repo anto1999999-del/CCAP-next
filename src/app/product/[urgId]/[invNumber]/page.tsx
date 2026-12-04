@@ -292,9 +292,7 @@ export default async function ProductPage({ params }: { params: Params }) {
             </p>
           )}
 
-          <h1 className="font-display mb-6 text-[clamp(2rem,3.3vw,2.8rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-balance break-words">
-            {name}
-          </h1>
+          <h1 className="heading-page mb-6 break-words">{name}</h1>
 
           <div className="border-night-line bg-night-raised rounded-tile border p-6">
             {/*
@@ -486,7 +484,7 @@ export default async function ProductPage({ params }: { params: Params }) {
               the home page sets a section over a row of cards.
             */}
             <div className="mb-9 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-              <h2 className="font-display text-[clamp(1.7rem,2.5vw,2.2rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-white">
+              <h2 className="heading-section text-white">
                 More from the same vehicle
               </h2>
               <Link

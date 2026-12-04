@@ -87,17 +87,10 @@ export default function CookieConsent() {
         </p>
 
         <div className="flex flex-shrink-0 items-center gap-3">
-          <Link
-            href="/privacy"
-            className="rounded-control inline-flex h-11 items-center bg-white/[0.07] px-5 text-sm font-semibold text-white transition-colors hover:bg-white/[0.13]"
-          >
+          <Link href="/privacy" className="btn-quiet">
             Learn more
           </Link>
-          <button
-            type="button"
-            onClick={accept}
-            className="bg-brand hover:bg-brand-hover rounded-control inline-flex h-11 items-center px-5 text-sm font-semibold text-white transition-colors"
-          >
+          <button type="button" onClick={accept} className="btn-primary">
             Accept
           </button>
         </div>

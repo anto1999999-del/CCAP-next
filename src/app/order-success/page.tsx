@@ -54,9 +54,7 @@ export default async function OrderSuccessPage({
         <span className="bg-brand/15 text-brand-text rounded-control mb-5 inline-flex h-12 w-12 items-center justify-center">
           <CheckCircle size={26} weight="duotone" aria-hidden="true" />
         </span>
-        <h1 className="font-display mb-3 text-[clamp(2rem,3.3vw,2.8rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-balance">
-          Thank you, we have your order
-        </h1>
+        <h1 className="heading-page mb-3">Thank you, we have your order</h1>
 
         {order ? (
           <>
@@ -110,16 +108,10 @@ export default async function OrderSuccessPage({
         )}
 
         <div className="flex flex-wrap justify-center gap-3">
-          <Link
-            href="/orders"
-            className="bg-brand hover:bg-brand-hover rounded-control inline-flex h-11 items-center px-5 text-sm font-semibold text-white transition-colors"
-          >
+          <Link href="/orders" className="btn-primary">
             See your orders
           </Link>
-          <Link
-            href="/products"
-            className="rounded-control inline-flex h-11 items-center bg-white/[0.07] px-5 text-sm font-semibold text-white transition-colors hover:bg-white/[0.13]"
-          >
+          <Link href="/products" className="btn-quiet">
             Keep browsing
           </Link>
         </div>

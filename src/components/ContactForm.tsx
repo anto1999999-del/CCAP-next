@@ -6,6 +6,13 @@ import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { submitContactForm, type ContactState } from "@/app/actions/contact";
 import { useRecaptcha } from "@/lib/useRecaptcha";
 import { useLeadOnSuccess } from "@/lib/analytics/useLeadOnSuccess";
+import {
+  FIELD_ERROR,
+  FIELD_INPUT,
+  FIELD_LABEL,
+  FORM_CARD,
+  FORM_STATUS,
+} from "@/components/ui/form";
 
 /**
  * Contact form.
@@ -20,19 +27,12 @@ import { useLeadOnSuccess } from "@/lib/analytics/useLeadOnSuccess";
  * request is in flight, and abuse is handled server-side by a real rate limit.
  */
 
-/* Labels are written as the words, not shouted in tracked capitals: the
-   December 2026 design system drops uppercase labels everywhere. */
-const LABEL_CLASS = "text-haze mb-2 block text-[13px] font-medium";
-
-const INPUT_CLASS =
-  "rounded-control bg-field border-night-line w-full border px-4 py-3 text-[0.95rem] text-white placeholder-gray-600 transition-colors focus:border-brand focus:outline-none";
-
 const INITIAL_STATE: ContactState = { status: "idle" };
 
 function FieldError({ message }: { message?: string }) {
   if (!message) return null;
   return (
-    <p className="text-brand-text mt-1.5 text-xs font-semibold" role="alert">
+    <p className={FIELD_ERROR} role="alert">
       {message}
     </p>
   );
@@ -44,7 +44,7 @@ function SubmitButton() {
     <button
       type="submit"
       disabled={pending}
-      className="group bg-brand hover:bg-brand-hover focus-visible:ring-brand focus-visible:ring-offset-night-raised rounded-control inline-flex h-11 min-w-[180px] items-center justify-center gap-2 px-6 text-sm font-semibold text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
+      className="group btn-primary h-12 w-full focus-visible:ring-brand/40 focus:outline-none focus-visible:ring-4 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:min-w-[200px]"
     >
       {pending ? (
         <>
@@ -115,129 +115,119 @@ export default function ContactForm() {
   const errors = state.errors ?? {};
 
   return (
-    <div className="mx-auto w-full">
-      <div className="border-night-line bg-night-raised rounded-tile overflow-hidden border">
-        <div className="p-5 sm:p-7">
-          {state.status !== "idle" && state.message && (
-            <div
-              role="status"
-              aria-live="polite"
-              className={`rounded-control mb-6 border px-4 py-3 text-sm font-semibold ${
-                /*
-                  Dark, like the page it sits on. This was a light-theme box:
-                  a pale red panel with dark red text, on black.
-                */
-                state.status === "success"
-                  ? "border-green-500/40 bg-green-500/10 text-green-200"
-                  : "border-brand/40 bg-brand/10 text-gray-100"
-              }`}
-            >
-              {state.message}
-            </div>
-          )}
-
-          <form ref={formRef} id="contact" action={handleAction} noValidate>
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-              <div>
-                <label htmlFor="name" className={LABEL_CLASS}>
-                  Full Name
-                </label>
-                <input
-                  id="name"
-                  name="name"
-                  defaultValue={values.name ?? ""}
-                  type="text"
-                  required
-                  autoComplete="name"
-                  maxLength={100}
-                  aria-invalid={Boolean(errors.name)}
-                  className={INPUT_CLASS}
-                  placeholder="Enter your full name"
-                />
-                <FieldError message={errors.name} />
-              </div>
-
-              <div>
-                <label htmlFor="subject" className={LABEL_CLASS}>
-                  Subject
-                </label>
-                <input
-                  id="subject"
-                  name="subject"
-                  defaultValue={values.subject ?? ""}
-                  type="text"
-                  required
-                  maxLength={150}
-                  aria-invalid={Boolean(errors.subject)}
-                  className={INPUT_CLASS}
-                  placeholder="What can we help you with?"
-                />
-                <FieldError message={errors.subject} />
-              </div>
-
-              <div>
-                <label htmlFor="email" className={LABEL_CLASS}>
-                  Email Address
-                </label>
-                <input
-                  id="email"
-                  name="email"
-                  defaultValue={values.email ?? ""}
-                  type="email"
-                  required
-                  autoComplete="email"
-                  maxLength={254}
-                  aria-invalid={Boolean(errors.email)}
-                  className={INPUT_CLASS}
-                  placeholder="Enter your email address"
-                />
-                <FieldError message={errors.email} />
-              </div>
-
-              <div>
-                <label htmlFor="phone" className={LABEL_CLASS}>
-                  Phone Number
-                </label>
-                <input
-                  id="phone"
-                  name="phone"
-                  defaultValue={values.phone ?? ""}
-                  type="tel"
-                  required
-                  autoComplete="tel"
-                  maxLength={30}
-                  aria-invalid={Boolean(errors.phone)}
-                  className={INPUT_CLASS}
-                  placeholder="Enter your phone number"
-                />
-                <FieldError message={errors.phone} />
-              </div>
-            </div>
-
-            <div className="mt-5">
-              <label htmlFor="message" className={LABEL_CLASS}>
-                Message Details
-              </label>
-              <textarea
-                id="message"
-                name="message"
-                defaultValue={values.message ?? ""}
-                rows={6}
-                required
-                maxLength={4000}
-                aria-invalid={Boolean(errors.message)}
-                className={`${INPUT_CLASS} min-h-[140px] resize-y`}
-                placeholder="Tell us how we can assist you..."
-              />
-              <FieldError message={errors.message} />
-            </div>
-
-            <div className="mt-6 flex">
-              <SubmitButton />
-            </div>
-          </form>
+    <div className={FORM_CARD}>
+      {state.status !== "idle" && state.message && (
+        <div
+          role="status"
+          aria-live="polite"
+          className={
+            FORM_STATUS[state.status === "success" ? "success" : "error"]
+          }
+        >
+          {state.message}
         </div>
-      </div>
+      )}
+
+      <form ref={formRef} id="contact" action={handleAction} noValidate>
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+          <div>
+            <label htmlFor="name" className={FIELD_LABEL}>
+              Full Name
+            </label>
+            <input
+              id="name"
+              name="name"
+              defaultValue={values.name ?? ""}
+              type="text"
+              required
+              autoComplete="name"
+              maxLength={100}
+              aria-invalid={Boolean(errors.name)}
+              className={FIELD_INPUT}
+              placeholder="Enter your full name"
+            />
+            <FieldError message={errors.name} />
+          </div>
+
+          <div>
+            <label htmlFor="subject" className={FIELD_LABEL}>
+              Subject
+            </label>
+            <input
+              id="subject"
+              name="subject"
+              defaultValue={values.subject ?? ""}
+              type="text"
+              required
+              maxLength={150}
+              aria-invalid={Boolean(errors.subject)}
+              className={FIELD_INPUT}
+              placeholder="What can we help you with?"
+            />
+            <FieldError message={errors.subject} />
+          </div>
+
+          <div>
+            <label htmlFor="email" className={FIELD_LABEL}>
+              Email Address
+            </label>
+            <input
+              id="email"
+              name="email"
+              defaultValue={values.email ?? ""}
+              type="email"
+              required
+              autoComplete="email"
+              maxLength={254}
+              aria-invalid={Boolean(errors.email)}
+              className={FIELD_INPUT}
+              placeholder="Enter your email address"
+            />
+            <FieldError message={errors.email} />
+          </div>
+
+          <div>
+            <label htmlFor="phone" className={FIELD_LABEL}>
+              Phone Number
+            </label>
+            <input
+              id="phone"
+              name="phone"
+              defaultValue={values.phone ?? ""}
+              type="tel"
+              required
+              autoComplete="tel"
+              maxLength={30}
+              aria-invalid={Boolean(errors.phone)}
+              className={FIELD_INPUT}
+              placeholder="Enter your phone number"
+            />
+            <FieldError message={errors.phone} />
+          </div>
+        </div>
+
+        <div className="mt-5">
+          <label htmlFor="message" className={FIELD_LABEL}>
+            Message Details
+          </label>
+          <textarea
+            id="message"
+            name="message"
+            defaultValue={values.message ?? ""}
+            rows={6}
+            required
+            maxLength={4000}
+            aria-invalid={Boolean(errors.message)}
+            className={`${FIELD_INPUT} min-h-[140px] resize-y`}
+            placeholder="Tell us how we can assist you..."
+          />
+          <FieldError message={errors.message} />
+        </div>
+
+        <div className="mt-6 flex">
+          <SubmitButton />
+        </div>
+      </form>
     </div>
   );
 }

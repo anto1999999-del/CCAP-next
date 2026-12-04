@@ -218,6 +218,67 @@ html:has(dialog.nav-sheet[open]) {
   --font-sans: var(--ff-body), Arial, Helvetica, sans-serif;
 }
 
+/* The redesign's repeated pieces, named once.
+
+   These were copied as long class strings into twenty-odd files, which is how
+   a heading ends up 2.2rem on one page and 2.25rem on the next. A page uses the
+   name; a change here reaches every page. Spacing (margins) stays with the
+   page, because only the page knows what sits next to it. */
+@utility heading-page {
+  font-family: var(--ff-display), Arial, sans-serif;
+  font-size: clamp(2rem, 3.3vw, 2.8rem);
+  line-height: 1.08;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+@utility heading-section {
+  font-family: var(--ff-display), Arial, sans-serif;
+  font-size: clamp(1.7rem, 2.5vw, 2.2rem);
+  line-height: 1.08;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+/* Buttons: one red action per view, everything else quiet. */
+@utility btn-primary {
+  display: inline-flex;
+  height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-control);
+  background-color: var(--color-brand);
+  padding-inline: 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #fff;
+  transition: background-color 150ms, transform 150ms;
+  &:hover {
+    background-color: var(--color-brand-hover);
+  }
+  &:active {
+    transform: translateY(1px);
+  }
+}
+@utility btn-quiet {
+  display: inline-flex;
+  height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-control);
+  background-color: rgb(255 255 255 / 0.07);
+  padding-inline: 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #fff;
+  transition: background-color 150ms;
+  &:hover {
+    background-color: rgb(255 255 255 / 0.13);
+  }
+}
+
 /* Cards come into focus as they scroll into view: a short rise out of a soft
    blur, each a beat after the one before. Scroll-driven, so it costs no
    JavaScript; a browser without it shows the cards as they are. */
@@ -364,6 +425,47 @@ html:has(dialog.nav-sheet[open]) {
   border-radius: 0.25rem;
   font-size: 0.9em;
   padding: 0.15em 0.4em;
+}
+
+/* The same article on the light reading band (blog posts since the
+   December 2026 redesign). Only the colours change; the rhythm above holds. */
+.blog-body-light {
+  color: var(--color-gray-800);
+}
+.blog-body-light :is(h2, h3, h4) {
+  color: #000000;
+  font-family: var(--ff-display), Arial, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.blog-body-light a {
+  /* The lighter red is for dark grounds; on white it fails contrast. */
+  color: var(--color-brand);
+}
+.blog-body-light a:hover,
+.blog-body-light strong,
+.blog-body-light blockquote {
+  color: #000000;
+}
+.blog-body-light li::marker {
+  color: var(--color-brand);
+}
+.blog-body-light hr,
+.blog-body-light :is(th, td) {
+  border-color: var(--color-snow-line);
+}
+.blog-body-light th {
+  background: var(--color-snow);
+  color: #000000;
+}
+.blog-body-light code {
+  background: rgb(0 0 0 / 0.05);
+}
+.blog-body-light figcaption {
+  color: var(--color-graphite);
+}
+.blog-body-light img {
+  border-radius: var(--radius-control);
 }
 
 /* ---------------------------------------------------------------------------

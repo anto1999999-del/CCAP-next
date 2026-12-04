@@ -14,12 +14,16 @@ import Container from "@/components/layout/Container";
 import SectionHeading from "@/components/layout/SectionHeading";
 import JsonLd from "@/components/JsonLd";
 import FaqSection from "@/components/FaqSection";
-import CategoryHero, { CATEGORY_ICONS, YARD_PHOTOS } from "@/components/parts/CategoryHero";
 import { PART_CATEGORIES } from "@/lib/content/part-categories";
 import { BUYING_STEPS, PARTS_FAQS } from "@/lib/content/parts-hub";
 import { faqSchema } from "@/lib/faqs";
 import { breadcrumbSchema } from "@/lib/schema/breadcrumbs";
 import { site } from "@/lib/site";
+import { stagger } from "@/components/ui/motion";
+import PageHero, { PARTS_HERO_ACTIONS } from "@/components/layout/PageHero";
+import { sentenceCase } from "@/lib/content/sentence-case";
+import { PAGE_PHOTOS } from "@/lib/content/yard-photos";
+import { CATEGORY_ICONS } from "@/components/ui/icons";
 
 const BASE_METADATA: Metadata = {
   title: "Used Car Parts by Category NSW | Central Coast Auto Parts",
@@ -33,7 +37,12 @@ const BASE_METADATA: Metadata = {
  * inspect it, it ships. By position because the steps have no key of their
  * own, and the content module is shared copy rather than presentation.
  */
-const STEP_ICONS: readonly Icon[] = [MagnifyingGlass, ListChecks, ShieldCheck, Truck];
+const STEP_ICONS: readonly Icon[] = [
+  MagnifyingGlass,
+  ListChecks,
+  ShieldCheck,
+  Truck,
+];
 
 export default function PartsHubPage() {
   return (
@@ -61,11 +70,13 @@ export default function PartsHubPage() {
 
       <JsonLd data={faqSchema(PARTS_FAQS)} />
 
-      <CategoryHero
-        tagline="USED AUTO PARTS, BERKELEY VALE NSW"
-        heading="Used Car Parts by Category"
-        intro="Central Coast Auto Parts stocks second-hand car parts across all major categories, all inspected, warranted and available for nationwide delivery from Berkeley Vale NSW."
-        photo={YARD_PHOTOS.xv}
+      <PageHero
+        eyebrow={sentenceCase("USED AUTO PARTS, BERKELEY VALE NSW")}
+        title="Used Car Parts by Category"
+        subtitle="Central Coast Auto Parts stocks second-hand car parts across all major categories, all inspected, warranted and available for nationwide delivery from Berkeley Vale NSW."
+        photo={PAGE_PHOTOS.partsHub}
+        actions={PARTS_HERO_ACTIONS}
+        trust
       />
 
       {/*
@@ -76,9 +87,7 @@ export default function PartsHubPage() {
       <section className="bg-snow py-14 text-black md:py-20">
         <Container>
           <div className="mb-9 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-            <h2 className="font-display text-[clamp(1.7rem,2.5vw,2.2rem)] leading-[1.08] font-semibold tracking-[-0.03em]">
-              Browse by Category
-            </h2>
+            <h2 className="heading-section">Browse by Category</h2>
             <p className="text-graphite max-w-[52ch] text-[0.95rem] leading-relaxed">
               Seven categories covering what comes off the cars in the yard.
               Every part is inspected, and the major components carry a
@@ -93,7 +102,7 @@ export default function PartsHubPage() {
                 <li
                   key={category.slug}
                   className="home-reveal"
-                  style={{ "--i": index % 4 } as React.CSSProperties}
+                  style={stagger(index % 4)}
                 >
                   <Link
                     href={`/parts/${category.slug}`}
@@ -139,7 +148,7 @@ export default function PartsHubPage() {
                 <li
                   key={step.title}
                   className="home-reveal border-night-line bg-night-raised rounded-tile border p-6"
-                  style={{ "--i": index % 4 } as React.CSSProperties}
+                  style={stagger(index % 4)}
                 >
                   <span className="bg-brand/15 text-brand-text rounded-control mb-6 inline-flex h-10 w-10 items-center justify-center">
                     <Glyph size={20} weight="duotone" aria-hidden="true" />

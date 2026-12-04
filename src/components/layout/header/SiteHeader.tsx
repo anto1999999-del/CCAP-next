@@ -252,7 +252,7 @@ export default function SiteHeader({ parts }: { parts: PartsMenu }) {
               alt="Central Coast Auto Parts, home"
               width={180}
               height={64}
-              priority
+              loading="eager"
               className="h-10 w-auto min-[360px]:h-11 sm:h-12"
             />
           </Link>
@@ -299,7 +299,9 @@ export default function SiteHeader({ parts }: { parts: PartsMenu }) {
                   aria-controls="parts-menu"
                   onClick={toggle("parts")}
                   className={`rounded-control flex items-center self-center px-1.5 py-2 transition-colors hover:text-white focus-visible:ring-brand focus-visible:ring-2 focus-visible:outline-none ${
-                    partsActive || menu === "parts" ? "text-white" : "text-gray-300"
+                    partsActive || menu === "parts"
+                      ? "text-white"
+                      : "text-gray-300"
                   }`}
                 >
                   <CaretDown
@@ -551,11 +553,7 @@ type Status = { open: boolean; label: string } | null;
 function YardState({ status }: { status: Status }) {
   if (!status) {
     // Before the browser knows the time: the hours, which are never wrong.
-    return (
-      <span className="truncate">
-        Mon to Fri 8 am to 5 pm, Sat 9 am to 2 pm
-      </span>
-    );
+    return <span className="truncate">{site.hours.shortLine}</span>;
   }
   return (
     <span className="flex min-w-0 items-center gap-2">
@@ -571,11 +569,7 @@ function YardState({ status }: { status: Status }) {
 }
 
 /** A top-level item in the bar. The red rule under it marks where you are. */
-const barItem = (
-  active: boolean,
-  open = false,
-  pad = "px-3 after:inset-x-3",
-) =>
+const barItem = (active: boolean, open = false, pad = "px-3 after:inset-x-3") =>
   `relative flex h-full items-center gap-1 ${pad} text-[15px] font-semibold transition-colors hover:text-white after:absolute after:-bottom-px after:h-0.5 after:origin-left after:bg-brand after:transition-transform after:duration-200 hover:after:scale-x-100 focus-visible:outline-none focus-visible:after:scale-x-100 ${
     active || open
       ? "text-white after:scale-x-100"
@@ -673,9 +667,7 @@ function IconButton({
 }
 
 function PanelHeading({ children }: { children: ReactNode }) {
-  return (
-    <h2 className="text-haze mb-3 text-sm font-semibold">{children}</h2>
-  );
+  return <h2 className="text-haze mb-3 text-sm font-semibold">{children}</h2>;
 }
 
 function PanelLink({

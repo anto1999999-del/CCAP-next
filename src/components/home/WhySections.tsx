@@ -1,15 +1,9 @@
 import Image from "next/image";
-import {
-  Car,
-  CurrencyDollar,
-  Package,
-  Recycle,
-  ShieldCheck,
-  Timer,
-  Truck,
-} from "@phosphor-icons/react/dist/ssr";
-import type { Icon } from "@phosphor-icons/react";
+import { CurrencyDollar, ShieldCheck } from "@phosphor-icons/react/dist/ssr";
 import { REASONS_TO_CHOOSE, USED_PART_BENEFITS } from "@/lib/content/sections";
+import { stagger } from "@/components/ui/motion";
+import { BENEFIT_ICONS, REASON_ICONS } from "@/components/ui/icons";
+import { PAGE_PHOTOS } from "@/lib/content/yard-photos";
 
 /**
  * The two "why" sections, with the wording the page has always carried.
@@ -18,21 +12,7 @@ import { REASONS_TO_CHOOSE, USED_PART_BENEFITS } from "@/lib/content/sections";
  * then the case for this yard, set beside a photograph of it.
  */
 
-const BENEFIT_ICONS: Record<string, Icon> = {
-  "Save Up to 70% vs New": CurrencyDollar,
-  "Sell Your Unwanted Vehicle": Car,
-  "Faster Turnaround": Timer,
-};
-
-const REASON_ICONS: Record<string, Icon> = {
-  "Fast Dispatch & Freight Nationwide": Truck,
-  "Large Stock of Used Auto Parts": Package,
-  "Reputable Car Wreckers NSW": Recycle,
-  "Warranty on Major Components": ShieldCheck,
-};
-
-const HEADING =
-  "font-display text-[clamp(1.7rem,2.5vw,2.2rem)] leading-[1.05] font-semibold tracking-[-0.03em]";
+const HEADING = "heading-section";
 
 export function WhyUsedParts() {
   return (
@@ -53,7 +33,7 @@ export function WhyUsedParts() {
               <li
                 key={benefit.title}
                 className="home-reveal border-night-line bg-night-raised rounded-tile border p-6"
-                style={{ "--i": index } as React.CSSProperties}
+                style={stagger(index)}
               >
                 <span className="bg-brand/15 text-brand-text rounded-control mb-6 inline-flex h-10 w-10 items-center justify-center">
                   <Glyph size={20} weight="duotone" aria-hidden="true" />
@@ -80,8 +60,8 @@ export function WhyChooseUs() {
         <div className="grid gap-4 lg:grid-cols-12">
           <div className="rounded-tile relative min-h-[260px] overflow-hidden lg:col-span-5">
             <Image
-              src="/images/5.webp"
-              alt="A Holden Colorado 7 under cover at the Central Coast Auto Parts yard"
+              src={PAGE_PHOTOS.homeWhyUs.src}
+              alt={PAGE_PHOTOS.homeWhyUs.alt}
               fill
               sizes="(min-width: 1024px) 40vw, 100vw"
               className="object-cover"
@@ -100,7 +80,7 @@ export function WhyChooseUs() {
                   <li
                     key={reason.title}
                     className="home-reveal flex gap-4"
-                    style={{ "--i": index } as React.CSSProperties}
+                    style={stagger(index)}
                   >
                     <Glyph
                       size={24}

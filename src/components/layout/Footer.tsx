@@ -178,9 +178,7 @@ function BrandBlock() {
 
       <ul className="space-y-3 text-gray-300">
         <ContactRow Glyph={MapPin}>{address.displayLine}</ContactRow>
-        <ContactRow Glyph={Clock}>
-          Mon to Fri 8 am to 5 pm, Sat 9 am to 2 pm
-        </ContactRow>
+        <ContactRow Glyph={Clock}>{site.hours.shortLine}</ContactRow>
         <ContactRow Glyph={Phone}>
           <a
             href={`tel:${contact.phoneE164}`}
@@ -191,7 +189,10 @@ function BrandBlock() {
           </a>
         </ContactRow>
         <ContactRow Glyph={EnvelopeSimple}>
-          <a href={`mailto:${contact.email}`} className="break-all hover:text-white">
+          <a
+            href={`mailto:${contact.email}`}
+            className="break-all hover:text-white"
+          >
             {contact.email}
           </a>
         </ContactRow>

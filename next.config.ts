@@ -8,7 +8,19 @@ const nextConfig: NextConfig = {
      * is loaded from the WordPress host any more, which is the point of the
      * move: the site does not depend on WordPress being up.
      */
-    formats: ["image/avif", "image/webp"],
+    /**
+     * WebP only. AVIF is a little smaller but took the droplet's two CPUs
+     * about 1.5 seconds to encode per photo and size (measured 4 Dec 2026),
+     * so a visitor who arrived before the cache was warm watched the hero
+     * photo load late. WebP encodes in a fraction of that.
+     */
+    formats: ["image/webp"],
+    /**
+     * Keep a resized photo for 31 days instead of the default 4 hours, after
+     * which it was re-encoded on the next visit. The deploy deletes .next, and
+     * the cache with it, so a changed photo still shows after the next deploy.
+     */
+    minimumCacheTTL: 2678400,
   },
 
   /**

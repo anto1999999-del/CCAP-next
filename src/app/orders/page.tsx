@@ -72,10 +72,7 @@ export default async function OrdersPage() {
           <p className="mb-6 text-[0.95rem] text-gray-300">
             You have not ordered anything yet.
           </p>
-          <Link
-            href="/products"
-            className="group bg-brand hover:bg-brand-hover rounded-control inline-flex h-11 items-center gap-2 px-5 text-sm font-semibold text-white transition-colors"
-          >
+          <Link href="/products" className="group btn-primary">
             Browse parts
             <ArrowRight
               size={16}

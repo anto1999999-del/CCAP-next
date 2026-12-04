@@ -5,6 +5,7 @@ import { ResetPasswordForm } from "@/components/auth/ResetForms";
 import { isResetTokenValid } from "@/lib/auth/reset";
 import { isConfigured } from "@/lib/db/mongo";
 import { site } from "@/lib/site";
+import { PAGE_PHOTOS } from "@/lib/content/yard-photos";
 
 export const metadata: Metadata = {
   title: "Set A New Password | Central Coast Auto Parts",
@@ -30,15 +31,12 @@ export default async function ResetPasswordPage({
 
   if (!usable) {
     return (
-      <AuthShell image="/images/5.webp">
+      <AuthShell image={PAGE_PHOTOS.resetPassword.src}>
         <AuthHeading
           title="That link has expired"
           intro={`Reset links last an hour and work once. Ask for a fresh one, or call us on ${site.contact.phone} and we will help.`}
         />
-        <Link
-          href="/forgot-password"
-          className="bg-brand hover:bg-brand-hover rounded-control flex h-12 w-full items-center justify-center px-5 text-sm font-semibold text-white transition-colors"
-        >
+        <Link href="/forgot-password" className="btn-primary h-12 w-full">
           Send me a new link
         </Link>
       </AuthShell>

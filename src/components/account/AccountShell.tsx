@@ -79,9 +79,7 @@ export default function AccountShell({
       <div className="mx-auto flex w-full max-w-[1280px] flex-col lg:flex-row">
         <aside className="border-night-line w-full flex-shrink-0 border-b p-6 lg:w-72 lg:border-r lg:border-b-0 lg:p-8">
           <div className="lg:sticky lg:top-24">
-            <p className="text-haze mb-1 text-sm">
-              Signed in as
-            </p>
+            <p className="text-haze mb-1 text-sm">Signed in as</p>
             <p className="font-display mb-8 truncate text-xl font-semibold tracking-[-0.02em]">
               {account.name}
             </p>
@@ -118,7 +116,10 @@ export default function AccountShell({
               ))}
             </nav>
 
-            <form action={signOut} className="border-night-line mt-6 border-t pt-6">
+            <form
+              action={signOut}
+              className="border-night-line mt-6 border-t pt-6"
+            >
               <button
                 type="submit"
                 className="rounded-control flex h-11 w-full items-center justify-center gap-2 bg-white/[0.07] px-5 text-sm font-semibold text-white transition-colors hover:bg-white/[0.13]"
@@ -132,9 +133,7 @@ export default function AccountShell({
 
         <main className="min-w-0 flex-1 p-6 lg:p-10">
           <header className="mb-8 flex flex-wrap items-center justify-between gap-4">
-            <h1 className="font-display text-[clamp(2rem,3.3vw,2.8rem)] leading-[1.08] font-semibold tracking-[-0.03em]">
-              {title}
-            </h1>
+            <h1 className="heading-page">{title}</h1>
             {action}
           </header>
 
@@ -166,9 +165,7 @@ export function StatCard({
 
   return (
     <div className="border-night-line bg-night-raised rounded-tile border p-5 md:p-6">
-      <p className="text-haze text-sm font-medium">
-        {label}
-      </p>
+      <p className="text-haze text-sm font-medium">{label}</p>
       <p
         className={`font-display mt-2 text-2xl font-semibold tracking-[-0.02em] tabular-nums ${valueColour}`}
       >

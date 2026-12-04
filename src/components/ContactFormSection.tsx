@@ -30,9 +30,7 @@ export default function ContactFormSection({
           <p className="text-brand mb-3 text-sm font-semibold">
             Central Coast NSW
           </p>
-          <h2 className="font-display mb-4 text-[clamp(1.7rem,2.5vw,2.2rem)] leading-[1.08] font-semibold tracking-[-0.03em]">
-            Contact Us
-          </h2>
+          <h2 className="heading-section mb-4">Contact Us</h2>
           <p className="text-graphite max-w-[46ch] text-[0.95rem] leading-relaxed">
             Have a question or need assistance? Our team is here to help. Fill
             in the form below and we&apos;ll get back to you as soon as
@@ -40,7 +38,7 @@ export default function ContactFormSection({
           </p>
         </div>
 
-        <div className="bg-night rounded-tile p-4 text-white sm:p-6 lg:col-span-7">
+        <div className="lg:col-span-7">
           <ContactForm />
         </div>
       </Container>

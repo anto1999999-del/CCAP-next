@@ -1,6 +1,11 @@
 "use client";
 
-import { Elements, PaymentElement, useElements, useStripe } from "@stripe/react-stripe-js";
+import {
+  Elements,
+  PaymentElement,
+  useElements,
+  useStripe,
+} from "@stripe/react-stripe-js";
 import { loadStripe } from "@stripe/stripe-js";
 import { LockSimple } from "@phosphor-icons/react/dist/ssr";
 import { useState } from "react";
@@ -167,13 +172,18 @@ function PayForm({
       <button
         type="submit"
         disabled={!stripe || paying}
-        className="bg-brand hover:bg-brand-hover rounded-control h-12 w-full px-5 text-sm font-semibold text-white transition-colors disabled:opacity-60"
+        className="btn-primary h-12 w-full disabled:opacity-60"
       >
         {paying ? "Paying..." : `Pay ${amount}`}
       </button>
 
       <p className="flex items-center justify-center gap-1.5 text-center text-xs text-gray-500">
-        <LockSimple size={14} weight="bold" className="shrink-0" aria-hidden="true" />
+        <LockSimple
+          size={14}
+          weight="bold"
+          className="shrink-0"
+          aria-hidden="true"
+        />
         Your card details go straight to Stripe, never to our site
       </p>
     </form>

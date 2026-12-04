@@ -36,7 +36,7 @@ export default function VehiclePhotos({
             alt={photo.alt || `${title} - photo ${index + 1}`}
             fill
             // Only the shot that loads first is worth prioritising.
-            priority={index === 0}
+            preload={index === 0}
             sizes="(min-width: 1024px) 60vw, 100vw"
             className={`object-cover transition-opacity duration-300 ${
               index === selected ? "opacity-100" : "opacity-0"

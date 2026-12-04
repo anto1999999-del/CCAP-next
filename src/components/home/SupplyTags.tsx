@@ -1,17 +1,8 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  Car,
-  Engine,
-  GearSix,
-  Handshake,
-  Lightning,
-  SteeringWheel,
-  Truck,
-  Wrench,
-} from "@phosphor-icons/react/dist/ssr";
-import type { Icon } from "@phosphor-icons/react";
+import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { SUPPLY_CARDS, type SupplyCard } from "@/lib/content/sections";
+import { stagger } from "@/components/ui/motion";
+import { FALLBACK_ICON, SUPPLY_ICONS } from "@/components/ui/icons";
 
 /**
  * "What We Supply", on the light ground.
@@ -24,20 +15,8 @@ import { SUPPLY_CARDS, type SupplyCard } from "@/lib/content/sections";
  * differently on every phone, and none of them is a gearbox.
  */
 
-/** By title, because the shared card data is also used, unchanged, by About. */
-const ICONS: Record<string, Icon> = {
-  "Used Engines": Engine,
-  "Gearboxes & Driveline": GearSix,
-  "Panels & Body Parts": Car,
-  "Electrical Components": Lightning,
-  "Suspension & Steering": SteeringWheel,
-  "Australia-Wide Delivery": Truck,
-  "Trade & Workshop Supply": Handshake,
-  "Supply & Fit Available": Wrench,
-};
-
 function CardBody({ card, dark }: { card: SupplyCard; dark: boolean }) {
-  const Glyph = ICONS[card.title] ?? Wrench;
+  const Glyph = SUPPLY_ICONS[card.title] ?? FALLBACK_ICON;
   return (
     <>
       <span
@@ -79,9 +58,7 @@ export default function SupplyTags() {
             <p className="text-brand mb-3 text-sm font-semibold">
               Used auto parts NSW
             </p>
-            <h2 className="font-display text-[clamp(1.7rem,2.5vw,2.2rem)] leading-[1.05] font-semibold tracking-[-0.03em]">
-              What We Supply
-            </h2>
+            <h2 className="heading-section">What We Supply</h2>
           </div>
           <p className="text-graphite max-w-[46ch] text-[0.95rem] leading-relaxed">
             Engines, gearboxes, panels, electrical and mechanical parts for
@@ -102,7 +79,7 @@ export default function SupplyTags() {
               <li
                 key={card.title}
                 className="home-reveal"
-                style={{ "--i": index % 4 } as React.CSSProperties}
+                style={stagger(index % 4)}
               >
                 {card.slug ? (
                   <Link
