@@ -85,6 +85,7 @@ No hex literals in components. Greys (`gray-*`) are the neutral zinc ramp.
 
 ## Banned
 
-Yellow, cut corners, red gradient washes behind headings, full-width photo
+Yellow, cut corners, blur effects on scroll or entrance (owner, 5 Dec 2026),
+red gradient washes behind headings, full-width photo
 banners with a scrim, uppercase tracked labels, pill buttons, emoji icons,
 anything over ~3rem except the home H1.

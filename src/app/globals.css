@@ -279,14 +279,14 @@ html:has(dialog.nav-sheet[open]) {
   }
 }
 
-/* Cards come into focus as they scroll into view: a short rise out of a soft
-   blur, each a beat after the one before. Scroll-driven, so it costs no
-   JavaScript; a browser without it shows the cards as they are. */
+/* Cards rise into place as they scroll into view, each a beat after the one
+   before. Scroll-driven, so it costs no JavaScript; a browser without it shows
+   the cards as they are. There was a blur on the way in as well; the owner
+   asked for it gone (5 Dec 2026), so the cards fade and rise only. */
 @keyframes home-focus {
   from {
     opacity: 0;
     transform: translateY(56px) scale(0.95);
-    filter: blur(12px);
   }
 }
 .home-enter {
