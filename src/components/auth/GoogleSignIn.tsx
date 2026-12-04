@@ -88,10 +88,17 @@ export default function GoogleSignIn({ next }: { next: string }) {
 
   return (
     <div>
+      {/*
+        onReady, not onLoad. onLoad fires once, when the script first
+        downloads; arriving at this page a second time by a client-side
+        navigation finds the script already there, onLoad never fires, and the
+        button never draws. That was the "sometimes it loads, sometimes it
+        doesn't" the owner saw. onReady fires on every mount.
+      */}
       <Script
         src="https://accounts.google.com/gsi/client"
         strategy="afterInteractive"
-        onLoad={() => setReady(true)}
+        onReady={() => setReady(true)}
       />
 
       <div ref={holder} className="flex min-h-[44px] justify-center" />
