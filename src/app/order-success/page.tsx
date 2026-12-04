@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CheckCircle } from "@phosphor-icons/react/dist/ssr";
 import ClearCartOnOrder from "@/components/cart/ClearCartOnOrder";
 import PurchaseTracker from "@/components/analytics/PurchaseTracker";
 import { findByPayment } from "@/lib/orders/repository";
@@ -48,9 +49,12 @@ export default async function OrderSuccessPage({
       String(order.status) !== "Awaiting payment");
 
   return (
-    <div className="bg-admin flex min-h-[70vh] items-center justify-center px-4 py-16 text-white">
+    <div className="bg-night flex min-h-[70vh] items-center justify-center px-6 py-14 text-white md:py-20">
       <div className="w-full max-w-lg text-center">
-        <h1 className="mb-3 text-3xl font-extrabold tracking-tight md:text-4xl">
+        <span className="bg-brand/15 text-brand-text rounded-control mb-5 inline-flex h-12 w-12 items-center justify-center">
+          <CheckCircle size={26} weight="duotone" aria-hidden="true" />
+        </span>
+        <h1 className="font-display mb-3 text-[clamp(2rem,3.3vw,2.8rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-balance">
           Thank you, we have your order
         </h1>
 
@@ -77,7 +81,7 @@ export default async function OrderSuccessPage({
                 }}
               />
             )}
-            <p className="mb-6 text-gray-300">
+            <p className="mb-6 text-[0.95rem] leading-relaxed text-gray-300">
               {formatCents(order.amountCents)} for {order.items.length}{" "}
               {order.items.length === 1 ? "part" : "parts"}.
               {order.pickup
@@ -85,13 +89,13 @@ export default async function OrderSuccessPage({
                 : " We will be in touch about delivery."}
             </p>
 
-            <ul className="bg-card border-line mb-8 space-y-1 rounded-2xl border p-6 text-left text-sm text-gray-300">
+            <ul className="border-night-line bg-night-raised rounded-tile mb-8 space-y-1 border p-6 text-left text-sm text-gray-300">
               {order.items.map((item, index) => (
                 <li key={index} className="flex justify-between gap-4">
                   <span className="truncate">
                     {item.quantity} &times; {item.name}
                   </span>
-                  <span className="shrink-0 text-gray-500">
+                  <span className="text-haze shrink-0 tabular-nums">
                     {formatCents(item.priceCents * item.quantity)}
                   </span>
                 </li>
@@ -99,7 +103,7 @@ export default async function OrderSuccessPage({
             </ul>
           </>
         ) : (
-          <p className="mb-8 text-gray-300">
+          <p className="mb-8 text-[0.95rem] leading-relaxed text-gray-300">
             A confirmation is on its way to your email. If anything looks wrong,
             call us on {site.contact.phone} and we will sort it out.
           </p>
@@ -108,13 +112,13 @@ export default async function OrderSuccessPage({
         <div className="flex flex-wrap justify-center gap-3">
           <Link
             href="/orders"
-            className="bg-brand hover:bg-brand-hover rounded-full px-6 py-3 text-sm font-semibold text-white transition-colors"
+            className="bg-brand hover:bg-brand-hover rounded-control inline-flex h-11 items-center px-5 text-sm font-semibold text-white transition-colors"
           >
             See your orders
           </Link>
           <Link
             href="/products"
-            className="rounded-full border-line border px-6 py-3 text-sm font-semibold text-gray-200 transition-colors hover:bg-white/5"
+            className="rounded-control inline-flex h-11 items-center bg-white/[0.07] px-5 text-sm font-semibold text-white transition-colors hover:bg-white/[0.13]"
           >
             Keep browsing
           </Link>

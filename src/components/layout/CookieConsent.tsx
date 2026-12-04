@@ -73,7 +73,7 @@ export default function CookieConsent() {
       aria-label="Cookie notice"
       className="fixed inset-x-0 bottom-0 z-50 px-3 pb-3 sm:px-4 sm:pb-4"
     >
-      <div className="border-line bg-card mx-auto flex max-w-4xl flex-col gap-4 rounded-2xl border p-5 shadow-2xl shadow-black/40 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+      <div className="border-night-line bg-night-raised rounded-tile mx-auto flex max-w-4xl flex-col gap-4 border p-5 shadow-2xl shadow-black/40 sm:flex-row sm:items-center sm:justify-between sm:p-6">
         <p className="text-sm leading-relaxed text-gray-300">
           We use cookies to keep the site working, keep it secure and understand
           how it is used, so we can make it better. See our{" "}
@@ -89,14 +89,14 @@ export default function CookieConsent() {
         <div className="flex flex-shrink-0 items-center gap-3">
           <Link
             href="/privacy"
-            className="border-line hover:border-white/30 rounded-full border px-5 py-2.5 text-center text-xs font-bold tracking-[0.12em] text-white uppercase transition-colors"
+            className="rounded-control inline-flex h-11 items-center bg-white/[0.07] px-5 text-sm font-semibold text-white transition-colors hover:bg-white/[0.13]"
           >
             Learn more
           </Link>
           <button
             type="button"
             onClick={accept}
-            className="bg-brand hover:bg-brand-hover rounded-full px-6 py-2.5 text-xs font-bold tracking-[0.12em] text-white uppercase transition-colors"
+            className="bg-brand hover:bg-brand-hover rounded-control inline-flex h-11 items-center px-5 text-sm font-semibold text-white transition-colors"
           >
             Accept
           </button>

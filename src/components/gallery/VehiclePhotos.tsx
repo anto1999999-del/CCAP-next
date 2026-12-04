@@ -28,7 +28,7 @@ export default function VehiclePhotos({
 
   return (
     <div>
-      <div className="bg-tile-well relative aspect-[4/3] overflow-hidden rounded-2xl border-line border">
+      <div className="bg-tile-well rounded-tile relative aspect-[4/3] overflow-hidden">
         {photos.map((photo, index) => (
           <Image
             key={photo.url}
@@ -59,10 +59,10 @@ export default function VehiclePhotos({
               onClick={() => setSelected(index)}
               aria-label={`Show photo ${index + 1} of ${photos.length}`}
               aria-pressed={index === selected}
-              className={`relative aspect-[4/3] overflow-hidden rounded-lg border transition-colors ${
+              className={`rounded-control relative aspect-[4/3] overflow-hidden border-2 transition-colors ${
                 index === selected
                   ? "border-brand"
-                  : "border-line hover:border-white/35"
+                  : "border-transparent hover:border-white/30"
               }`}
             >
               <Image
@@ -71,7 +71,9 @@ export default function VehiclePhotos({
                 fill
                 sizes="20vw"
                 className={`object-cover transition-opacity ${
-                  index === selected ? "opacity-100" : "opacity-70 hover:opacity-100"
+                  index === selected
+                    ? "opacity-100"
+                    : "opacity-70 hover:opacity-100"
                 }`}
               />
             </button>

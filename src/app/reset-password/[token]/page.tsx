@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AuthHeading, AuthShell } from "@/components/auth/AuthForms";
 import { ResetPasswordForm } from "@/components/auth/ResetForms";
 import { isResetTokenValid } from "@/lib/auth/reset";
 import { isConfigured } from "@/lib/db/mongo";
@@ -29,23 +30,18 @@ export default async function ResetPasswordPage({
 
   if (!usable) {
     return (
-      <div className="bg-canvas px-4 py-14 text-white md:py-20">
-        <div className="border-line bg-card mx-auto w-full max-w-md rounded-3xl border p-8 text-center sm:p-10">
-          <h1 className="mb-3 text-2xl font-extrabold tracking-tight">
-            That link has expired
-          </h1>
-          <p className="mb-8 text-sm text-gray-400">
-            Reset links last an hour and work once. Ask for a fresh one, or call
-            us on {site.contact.phone} and we will help.
-          </p>
-          <Link
-            href="/forgot-password"
-            className="bg-brand hover:bg-brand-hover block w-full rounded-xl px-4 py-3.5 font-bold text-white transition-colors"
-          >
-            Send me a new link
-          </Link>
-        </div>
-      </div>
+      <AuthShell image="/images/5.webp">
+        <AuthHeading
+          title="That link has expired"
+          intro={`Reset links last an hour and work once. Ask for a fresh one, or call us on ${site.contact.phone} and we will help.`}
+        />
+        <Link
+          href="/forgot-password"
+          className="bg-brand hover:bg-brand-hover rounded-control flex h-12 w-full items-center justify-center px-5 text-sm font-semibold text-white transition-colors"
+        >
+          Send me a new link
+        </Link>
+      </AuthShell>
     );
   }
 

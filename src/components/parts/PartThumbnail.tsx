@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Camera } from "@phosphor-icons/react/dist/ssr";
 import { PART_IMAGE_PLACEHOLDER } from "@/lib/parts/images";
 
 /**
@@ -42,8 +43,9 @@ export default function PartThumbnail({
   if (failed || current === PART_IMAGE_PLACEHOLDER) {
     return (
       <div
-        className={`bg-tile-well flex items-center justify-center text-xs tracking-wider text-gray-500 uppercase ${className}`}
+        className={`bg-tile-well flex flex-col items-center justify-center gap-1.5 overflow-hidden text-center text-xs leading-tight font-medium text-gray-500 ${className}`}
       >
+        <Camera size={22} weight="duotone" aria-hidden="true" />
         No photo
       </div>
     );

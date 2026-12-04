@@ -37,18 +37,18 @@ export default function SectionHeading({
       className={`${centred ? "mx-auto max-w-3xl text-center" : "max-w-3xl"} ${className}`}
     >
       {eyebrow && (
-        <p className="text-brand-text mb-3 text-[11px] font-semibold tracking-[0.28em] uppercase">
+        <p className="text-brand-text mb-3 text-sm font-semibold">
           {eyebrow}
         </p>
       )}
 
-      <h2 className="text-2xl leading-tight font-extrabold tracking-tight text-balance text-white md:text-3xl">
+      <h2 className="font-display text-[clamp(1.7rem,2.5vw,2.2rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-balance text-white">
         {title}
       </h2>
 
       {intro && (
         <p
-          className={`mt-3 text-sm leading-relaxed text-gray-400 md:text-base ${centred ? "mx-auto" : ""}`}
+          className={`text-haze mt-3 text-[0.95rem] leading-relaxed ${centred ? "mx-auto" : ""}`}
         >
           {intro}
         </p>

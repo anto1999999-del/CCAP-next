@@ -1,4 +1,4 @@
-import { CheckIcon } from "@heroicons/react/24/outline";
+import { Check } from "@phosphor-icons/react/dist/ssr";
 
 const STEPS = ["Cart", "Your details", "Payment"];
 
@@ -23,16 +23,16 @@ export default function CheckoutSteps({ current }: { current: 1 | 2 | 3 }) {
             className="flex items-center gap-2 sm:gap-3"
           >
             {index > 0 && (
-              <span className="bg-line h-px w-4 sm:w-8" aria-hidden="true" />
+              <span className="bg-night-line h-px w-4 sm:w-8" aria-hidden="true" />
             )}
             <span
               className={`flex h-6 w-6 items-center justify-center rounded-full ${
                 active || done
                   ? "bg-brand text-white"
-                  : "border-line border text-gray-500"
+                  : "border-night-line border text-gray-500"
               }`}
             >
-              {done ? <CheckIcon className="h-3.5 w-3.5" /> : number}
+              {done ? <Check size={13} weight="bold" aria-hidden="true" /> : number}
             </span>
             <span className={active ? "text-white" : "text-gray-500"}>
               {label}

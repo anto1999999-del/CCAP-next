@@ -3,15 +3,18 @@ import { withSeoOverride } from "@/lib/seo/override-store";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import {
+  ArrowLeft,
+  ArrowRight,
+  CalendarBlank,
+  Clock,
+} from "@phosphor-icons/react/dist/ssr";
 import JsonLd from "@/components/JsonLd";
 import Container from "@/components/layout/Container";
 import ContactFormSection from "@/components/ContactFormSection";
+import ArticleBody from "@/components/gallery/ArticleBody";
 import { breadcrumbSchema } from "@/lib/schema/breadcrumbs";
-import {
-  getPost,
-  getRelatedPosts,
-  listPostSlugs,
-} from "@/lib/blog/repository";
+import { getPost, getRelatedPosts, listPostSlugs } from "@/lib/blog/repository";
 import { readingTimeMinutes } from "@/lib/blog/html";
 import { catalogueLinksForTags } from "@/lib/blog/catalogue-links";
 import { absoluteUrl, site } from "@/lib/site";
@@ -123,142 +126,202 @@ export default async function BlogPostPage({ params }: Props) {
         }}
       />
 
-      <article className="bg-admin text-white">
-        <Container width="prose" className="py-12 md:py-16">
-          <nav className="mb-6 text-sm text-gray-500">
-            <Link href="/blog" className="hover:text-brand-text transition-colors">
-              ← All articles
-            </Link>
-          </nav>
+      <article className="font-body">
+        {/*
+          Editorial opening, as the home page opens: the headline on the dark
+          ground with the article's photograph in a rounded frame beside it.
+        */}
+        <header className="bg-night border-night-line border-b text-white">
+          <Container
+            className={`grid items-center gap-10 pt-8 pb-12 lg:gap-12 lg:pt-10 lg:pb-14 ${
+              post.featuredImage ? "lg:grid-cols-12" : ""
+            }`}
+          >
+            <div className={post.featuredImage ? "lg:col-span-6" : "max-w-3xl"}>
+              <nav className="mb-6">
+                <Link
+                  href="/blog"
+                  className="group text-haze rounded-control -ml-3 inline-flex h-10 items-center gap-2 px-3 text-sm font-medium transition-colors hover:bg-white/[0.06] hover:text-white"
+                >
+                  <ArrowLeft
+                    size={15}
+                    weight="bold"
+                    aria-hidden="true"
+                    className="transition-transform group-hover:-translate-x-0.5"
+                  />
+                  All articles
+                </Link>
+              </nav>
 
-          <header className="mb-8">
-            {/*
-              The first tag, where there is one. This used to print the
-              category, which said "Blog" on all 87 articles and told the reader
-              nothing they could not see from the address bar.
-            */}
-            {post.tags[0] && (
-              <p className="text-brand-text mb-3 text-[11px] font-semibold tracking-[0.28em] uppercase">
-                {post.tags[0].name}
+              {/*
+                The first tag, where there is one. This used to print the
+                category, which said "Blog" on all 87 articles and told the
+                reader nothing they could not see from the address bar.
+              */}
+              {post.tags[0] && (
+                <p className="text-haze mb-4 inline-flex items-center gap-2 text-[13px] font-medium">
+                  <span
+                    className="bg-brand h-1.5 w-1.5 rounded-full"
+                    aria-hidden="true"
+                  />
+                  {post.tags[0].name}
+                </p>
+              )}
+              <h1 className="font-display mb-5 text-[clamp(2rem,3.3vw,2.8rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-balance">
+                {post.title}
+              </h1>
+              <p className="text-haze inline-flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px]">
+                <span className="inline-flex items-center gap-1.5">
+                  <CalendarBlank
+                    size={15}
+                    weight="duotone"
+                    aria-hidden="true"
+                  />
+                  <time dateTime={post.publishedAt ?? undefined}>
+                    {formatDate(post.publishedAt)}
+                  </time>
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Clock size={15} weight="duotone" aria-hidden="true" />
+                  {minutes} min read
+                </span>
               </p>
-            )}
-            <h1 className="mb-4 text-3xl leading-tight font-extrabold tracking-tight md:text-4xl lg:text-5xl">
-              {post.title}
-            </h1>
-            <p className="text-sm text-gray-500">
-              <time dateTime={post.publishedAt ?? undefined}>
-                {formatDate(post.publishedAt)}
-              </time>
-              {" · "}
-              {minutes} min read
-            </p>
-          </header>
-
-          {post.featuredImage && (
-            <div className="relative mb-10 aspect-[16/9] overflow-hidden rounded-2xl">
-              <Image
-                src={post.featuredImage.url}
-                alt={post.featuredImage.alt || post.title}
-                fill
-                priority
-                sizes="(min-width: 768px) 768px, 100vw"
-                className="object-cover"
-              />
             </div>
-          )}
 
-          {/*
-            The body is sanitised in cleanPostHtml before it reaches here:
-            anything executable is stripped, attributes are allowlisted, and
-            links to the old blog subdomain are rewritten to in-app paths.
-          */}
-          <div
-            className="blog-body"
-            dangerouslySetInnerHTML={{ __html: html }}
-          />
+            {post.featuredImage && (
+              <div className="bg-night-raised rounded-tile relative aspect-[16/10] overflow-hidden lg:col-span-6">
+                <Image
+                  src={post.featuredImage.url}
+                  alt={post.featuredImage.alt || post.title}
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 600px, 100vw"
+                  className="object-cover"
+                />
+              </div>
+            )}
+          </Container>
+        </header>
 
-          {/*
-            A way from the article to the parts it is about.
+        {/*
+          The reading band. Light, because these are the pages people sit and
+          read for several minutes, and a column of about seventy characters a
+          line: the full prose container ran to eighty-four, long enough that
+          the eye loses its place returning to the next line.
+        */}
+        <div className="bg-snow py-12 text-black md:py-16">
+          <Container>
+            <div className="mx-auto max-w-[38rem]">
+              {/*
+                The body is sanitised in cleanPostHtml before it reaches here:
+                anything executable is stripped, attributes are allowlisted,
+                and links to the old blog subdomain are rewritten to in-app
+                paths.
+              */}
+              <ArticleBody html={html} />
 
-            These pages rank and this one runs to four thousand words on what
-            goes wrong with a Kia, and until now the only route out of it was
-            the navigation. That is a dead end for a reader who has just been
-            convinced they need a part, and it wastes the link equity of the
-            pages that actually rank.
-          */}
-          {catalogueLinks.length > 0 && (
-            <aside className="border-line bg-card mt-12 rounded-2xl border p-6">
-              <h2 className="mb-1 text-base font-bold text-white">
-                Parts for the cars in this article
-              </h2>
-              <p className="mb-4 text-sm text-gray-400">
-                Second-hand, inspected, and shipped Australia-wide from Berkeley
-                Vale.
-              </p>
-              <ul className="flex flex-wrap gap-2">
-                {catalogueLinks.map((link) => (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      className="border-line hover:border-brand/60 hover:text-brand-text inline-block rounded-full border px-4 py-2 text-sm font-semibold text-gray-200 transition-colors"
+              {/*
+                A way from the article to the parts it is about.
+
+                These pages rank and this one runs to four thousand words on
+                what goes wrong with a Kia, and until now the only route out of
+                it was the navigation. That is a dead end for a reader who has
+                just been convinced they need a part, and it wastes the link
+                equity of the pages that actually rank.
+              */}
+              {catalogueLinks.length > 0 && (
+                <aside className="bg-night rounded-tile mt-12 p-6 text-white sm:p-7">
+                  <h2 className="font-display mb-1 text-lg font-semibold tracking-tight">
+                    Parts for the cars in this article
+                  </h2>
+                  <p className="text-haze mb-5 text-[0.9rem]">
+                    Second-hand, inspected, and shipped Australia-wide from
+                    Berkeley Vale.
+                  </p>
+                  <ul className="flex flex-wrap gap-2">
+                    {catalogueLinks.map((link) => (
+                      <li key={link.href}>
+                        <Link
+                          href={link.href}
+                          className="group bg-brand hover:bg-brand-hover rounded-control inline-flex h-10 items-center gap-2 px-4 text-sm font-semibold text-white transition-colors"
+                        >
+                          {link.label}
+                          <ArrowRight
+                            size={14}
+                            weight="bold"
+                            aria-hidden="true"
+                            className="transition-transform group-hover:translate-x-0.5"
+                          />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </aside>
+              )}
+
+              {post.tags.length > 0 && (
+                <div className="border-snow-line mt-12 flex flex-wrap gap-2 border-t pt-8">
+                  {post.tags.map((tag) => (
+                    <span
+                      key={tag.slug}
+                      className="rounded-control border-snow-line text-graphite border bg-white px-3 py-1.5 text-xs"
                     >
-                      {link.label}
+                      {tag.name}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+          </Container>
+        </div>
+
+        {related.length > 0 && (
+          <div className="bg-night py-14 text-white md:py-20">
+            <Container>
+              <h2 className="font-display mb-8 text-[clamp(1.7rem,2.5vw,2.2rem)] leading-[1.08] font-semibold tracking-[-0.03em]">
+                Keep reading
+              </h2>
+              <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {related.map((other) => (
+                  <li key={other.slug}>
+                    <Link
+                      href={`/blog/${other.slug}`}
+                      className="group border-night-line bg-night-raised rounded-tile flex h-full flex-col overflow-hidden border transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-white/20"
+                    >
+                      {other.featuredImage && (
+                        <div className="bg-tile-well relative aspect-[16/10]">
+                          <Image
+                            src={other.featuredImage.url}
+                            alt={other.featuredImage.alt || other.title}
+                            fill
+                            sizes="(min-width: 1024px) 33vw, 50vw"
+                            className="object-cover"
+                          />
+                        </div>
+                      )}
+                      <div className="flex flex-1 flex-col p-6">
+                        <h3 className="font-display line-clamp-2 text-lg leading-snug font-semibold tracking-tight">
+                          {other.title}
+                        </h3>
+                        <p className="mt-auto flex items-center justify-between gap-4 pt-5 text-[13px]">
+                          <span className="text-haze">
+                            {formatDate(other.publishedAt)}
+                          </span>
+                          <span className="text-brand-text inline-flex items-center gap-1.5 font-semibold">
+                            Read more
+                            <ArrowRight
+                              size={14}
+                              weight="bold"
+                              aria-hidden="true"
+                              className="transition-transform group-hover:translate-x-1"
+                            />
+                          </span>
+                        </p>
+                      </div>
                     </Link>
                   </li>
                 ))}
               </ul>
-            </aside>
-          )}
-
-          {post.tags.length > 0 && (
-            <div className="mt-12 flex flex-wrap gap-2 border-line border-t pt-8">
-              {post.tags.map((tag) => (
-                <span
-                  key={tag.slug}
-                  className="rounded-full border-line border bg-white/5 px-3 py-1 text-xs text-gray-500"
-                >
-                  {tag.name}
-                </span>
-              ))}
-            </div>
-          )}
-        </Container>
-
-        {related.length > 0 && (
-          <div className="border-line border-t py-14 md:py-20">
-            <Container>
-              <h2 className="mb-8 text-2xl font-extrabold tracking-tight md:text-3xl">
-                Keep reading
-              </h2>
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {related.map((other) => (
-                  <Link
-                    key={other.slug}
-                    href={`/blog/${other.slug}`}
-                    className="group bg-card hover:border-brand/40 flex flex-col overflow-hidden rounded-2xl border-line border transition-colors"
-                  >
-                    {other.featuredImage && (
-                      <div className="relative aspect-[16/10]">
-                        <Image
-                          src={other.featuredImage.url}
-                          alt={other.featuredImage.alt || other.title}
-                          fill
-                          sizes="(min-width: 1024px) 33vw, 50vw"
-                          className="object-cover"
-                        />
-                      </div>
-                    )}
-                    <div className="flex flex-1 flex-col p-6">
-                      <h3 className="group-hover:text-brand-text line-clamp-2 text-base leading-snug font-bold transition-colors">
-                        {other.title}
-                      </h3>
-                      <p className="mt-auto pt-4 text-xs text-gray-500">
-                        {formatDate(other.publishedAt)}
-                      </p>
-                    </div>
-                  </Link>
-                ))}
-              </div>
             </Container>
           </div>
         )}

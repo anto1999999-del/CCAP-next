@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { homeFontVariables } from "@/components/home/fonts";
 import { site, absoluteUrl } from "@/lib/site";
 import { CartProvider } from "@/lib/cart/CartProvider";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import ScrollTopButton from "@/components/layout/ScrollTopButton";
 import CookieConsent from "@/components/layout/CookieConsent";
 import ThirdPartyGate from "@/components/layout/ThirdPartyGate";
 import "./globals.css";
@@ -144,7 +146,9 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-AU">
+    /* The redesign's faces, available to every page; only pages that ask
+       for font-display or font-body use them. */
+    <html lang="en-AU" className={homeFontVariables}>
       <body>
         <CartProvider>
           <Header />
@@ -153,6 +157,7 @@ export default function RootLayout({
             {children}
           </div>
           <Footer />
+          <ScrollTopButton />
         </CartProvider>
         <ThirdPartyGate />
         <CookieConsent />

@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from "react";
 import VehicleCard from "./VehicleCard";
-import SectionHeading from "@/components/layout/SectionHeading";
 import { site } from "@/lib/site";
 import type { GalleryMake, GalleryVehicle } from "@/lib/blog/gallery";
 
@@ -27,10 +26,18 @@ const PER_PAGE = 12;
 export default function GalleryGrid({
   vehicles,
   makes,
+  tone = "dark",
 }: {
   vehicles: readonly GalleryVehicle[];
   makes: readonly GalleryMake[];
+  /** The ground the grid sits on; the gallery page puts it on the light band. */
+  tone?: "dark" | "light";
 }) {
+  const light = tone === "light";
+  const muted = light ? "text-graphite" : "text-haze";
+  const idle = light
+    ? "border border-snow-line bg-white text-graphite hover:border-black/30 hover:text-black"
+    : "bg-white/[0.07] text-gray-300 hover:bg-white/[0.13] hover:text-white";
   const [activeMake, setActiveMake] = useState<string | null>(null);
   const [page, setPage] = useState(1);
 
@@ -60,21 +67,26 @@ export default function GalleryGrid({
 
   return (
     <>
-      <SectionHeading
-        className="mb-10"
-        title="Cars we have parted out"
-        intro="Pick a make to narrow it down. This is a sample of our work, not the full list of what we can supply."
-      />
+      <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <h2 className="font-display text-[clamp(1.7rem,2.5vw,2.2rem)] leading-[1.08] font-semibold tracking-[-0.03em]">
+          Cars we have parted out
+        </h2>
+        <p className={`${muted} max-w-[46ch] text-[0.95rem] leading-relaxed`}>
+          Pick a make to narrow it down. This is a sample of our work, not the
+          full list of what we can supply.
+        </p>
+      </div>
 
       <div
         role="group"
         aria-label="Filter vehicles by make"
-        className="mb-10 flex flex-wrap justify-center gap-2"
+        className="mb-8 flex flex-wrap gap-2"
       >
         <FilterChip
           label="All makes"
           count={vehicles.length}
           active={activeMake === null}
+          idle={idle}
           onClick={() => chooseMake(null)}
         />
         {makes.map((make) => (
@@ -83,6 +95,7 @@ export default function GalleryGrid({
             label={make.name}
             count={make.count}
             active={activeMake === make.slug}
+            idle={idle}
             onClick={() => chooseMake(make.slug)}
           />
         ))}
@@ -93,22 +106,28 @@ export default function GalleryGrid({
         {activeMake ? " for that make" : ""}
       </p>
 
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-8 lg:grid-cols-3">
-        {onThisPage.map((vehicle) => (
-          <VehicleCard key={vehicle.slug} vehicle={vehicle} />
+      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {onThisPage.map((vehicle, index) => (
+          <li
+            key={vehicle.slug}
+            className="home-reveal"
+            style={{ "--i": index % 3 } as React.CSSProperties}
+          >
+            <VehicleCard vehicle={vehicle} tone={tone} />
+          </li>
         ))}
-      </div>
+      </ul>
 
       {pageCount > 1 && (
         <nav
           aria-label="Gallery pages"
           className="mt-10 flex flex-col items-center gap-4"
         >
-          <p className="text-sm text-gray-400">
+          <p className={`${muted} text-[13px]`}>
             Showing {first} to {first + onThisPage.length - 1} of {shown.length}{" "}
             vehicles
           </p>
-          <ul className="flex flex-wrap items-center justify-center gap-2">
+          <ul className="flex flex-wrap items-center justify-center gap-1.5">
             {Array.from({ length: pageCount }, (_, index) => index + 1).map(
               (number) => (
                 <li key={number}>
@@ -118,8 +137,8 @@ export default function GalleryGrid({
                     aria-current={number === current ? "true" : undefined}
                     className={
                       number === current
-                        ? "bg-brand block min-w-10 rounded-xl px-3 py-2 text-center text-sm font-semibold text-white"
-                        : "border-line block min-w-10 rounded-xl border px-3 py-2 text-center text-sm font-semibold text-gray-300 transition-colors hover:border-white/25 hover:text-white"
+                        ? "bg-brand rounded-control flex h-10 min-w-10 items-center justify-center px-3 text-sm font-semibold text-white"
+                        : `rounded-control flex h-10 min-w-10 items-center justify-center px-3 text-sm font-semibold transition-colors ${idle}`
                     }
                   >
                     {number}
@@ -132,10 +151,12 @@ export default function GalleryGrid({
       )}
 
       {shown.length === 0 && (
-        <p className="py-12 text-center text-gray-400">
+        <p className={`${muted} py-12 text-center`}>
           No photos of that make here yet. We part out far more than we
           photograph, so call us on{" "}
-          <span className="text-brand-text font-semibold">
+          <span
+            className={`font-semibold ${light ? "text-brand" : "text-brand-text"}`}
+          >
             {site.contact.phone}
           </span>{" "}
           and we will check for you.
@@ -149,11 +170,14 @@ function FilterChip({
   label,
   count,
   active,
+  idle,
   onClick,
 }: {
   label: string;
   count: number;
   active: boolean;
+  /** Classes for an unselected chip on this ground. */
+  idle: string;
   onClick: () => void;
 }) {
   return (
@@ -161,14 +185,12 @@ function FilterChip({
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors ${
-        active
-          ? "border-brand bg-brand text-white"
-          : "border-white/15 bg-white/5 text-gray-400 hover:border-white/30 hover:text-white"
+      className={`rounded-control inline-flex h-10 items-center px-4 text-sm font-semibold transition-colors ${
+        active ? "bg-brand text-white" : idle
       }`}
     >
       {label}
-      <span className={active ? "ml-1.5 opacity-80" : "ml-1.5 text-gray-500"}>
+      <span className={active ? "ml-2 opacity-80" : "ml-2 text-gray-500"}>
         {count}
       </span>
     </button>

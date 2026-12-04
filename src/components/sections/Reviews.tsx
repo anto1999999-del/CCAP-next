@@ -1,5 +1,5 @@
+import { ArrowUpRight, Star } from "@phosphor-icons/react/dist/ssr";
 import Container from "@/components/layout/Container";
-import SectionHeading from "@/components/layout/SectionHeading";
 import { GOOGLE_REVIEWS } from "@/lib/content/reviews";
 
 /**
@@ -10,73 +10,94 @@ import { GOOGLE_REVIEWS } from "@/lib/content/reviews";
  * something on the page; this is that something.
  *
  * It renders quotes when there are quotes and the rating on its own when there
- * are not, which is the state it ships in. An empty testimonial section with
- * placeholder text would be worse than no section, and invented quotes would be
- * worse than both.
+ * are not. An empty testimonial section with placeholder text would be worse
+ * than no section, and invented quotes would be worse than both.
+ *
+ * Drawn the same way as the home page's reviews (light ground, the rating as
+ * a card that links out) so a page that adds it does not look like a
+ * different site.
  */
-
-function Stars({ rating }: { rating: number }) {
-  return (
-    <span
-      className="text-brand-text text-xl tracking-[0.15em]"
-      aria-label={`${rating} out of 5`}
-    >
-      {"★".repeat(Math.round(rating))}
-      <span className="text-gray-700">{"★".repeat(5 - Math.round(rating))}</span>
-    </span>
-  );
-}
-
 export default function Reviews() {
   const { ratingValue, reviewCount, profileUrl, quotes } = GOOGLE_REVIEWS;
+  const filled = Math.round(ratingValue);
 
   return (
-    <section className="bg-admin py-14 text-white md:py-20">
+    <section className="bg-snow font-body py-14 text-black md:py-20">
       <Container>
-        <SectionHeading
-          className="mb-10 md:mb-12"
-          eyebrow="Reviews"
-          title="What our customers say"
-          intro="Every review is on our Google Business Profile, written by the people who bought the parts."
-        />
-
-        <div className="border-line bg-card mx-auto flex max-w-2xl flex-col items-center gap-3 rounded-2xl border p-8 text-center">
-          <Stars rating={ratingValue} />
-
-          <p className="text-3xl font-extrabold tabular-nums">
-            {ratingValue.toFixed(1)}
-            <span className="ml-2 text-base font-semibold text-gray-500">
-              out of 5
-            </span>
-          </p>
-
-          <p className="text-sm text-gray-400">
-            from {reviewCount.toLocaleString()} Google reviews
-          </p>
+        <div className="mb-9 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <p className="text-brand mb-3 text-sm font-semibold">Reviews</p>
+            <h2 className="font-display text-[clamp(1.7rem,2.5vw,2.2rem)] leading-[1.08] font-semibold tracking-[-0.03em]">
+              What our customers say
+            </h2>
+            <p className="text-graphite mt-3 max-w-[52ch] text-[0.95rem] leading-relaxed">
+              Every review is on our Google Business Profile, written by the
+              people who bought the parts.
+            </p>
+          </div>
 
           <a
             href={profileUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="border-line hover:border-brand/60 mt-3 rounded-xl border px-5 py-2.5 text-sm font-semibold text-gray-200 transition-colors"
+            className="border-snow-line rounded-tile group flex items-center gap-5 border bg-white py-4 pr-5 pl-6 transition-shadow hover:shadow-[0_18px_40px_-24px_rgb(0_0_0/0.4)]"
           >
-            Read the reviews on Google
+            <span className="font-display text-3xl font-semibold tracking-tight tabular-nums">
+              {ratingValue.toFixed(1)}
+            </span>
+            <span>
+              <span
+                className="text-brand flex gap-0.5"
+                aria-label={`${ratingValue} out of 5`}
+              >
+                {Array.from({ length: 5 }, (_, index) => (
+                  <Star
+                    key={index}
+                    size={16}
+                    weight={index < filled ? "fill" : "regular"}
+                    aria-hidden="true"
+                  />
+                ))}
+              </span>
+              <span className="text-graphite mt-1 block text-sm">
+                from {reviewCount.toLocaleString()} Google reviews
+              </span>
+            </span>
+            <ArrowUpRight
+              size={18}
+              aria-hidden="true"
+              className="text-graphite transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            />
+            <span className="sr-only">Read the reviews on Google</span>
           </a>
         </div>
 
         {quotes.length > 0 && (
-          <ul className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
-            {quotes.map((entry) => (
+          <ul className="columns-1 gap-4 md:columns-2 lg:columns-3">
+            {quotes.map((entry, index) => (
               <li
                 key={entry.quote}
-                className="border-line bg-card rounded-2xl border p-6"
+                className="home-reveal border-snow-line rounded-tile mb-4 break-inside-avoid border bg-white p-6"
+                style={{ "--i": index % 3 } as React.CSSProperties}
               >
-                <blockquote className="text-sm leading-relaxed text-gray-300">
+                <blockquote className="text-[0.95rem] leading-relaxed">
                   {entry.quote}
                 </blockquote>
-                <p className="mt-4 text-xs font-semibold text-gray-500">
-                  {entry.name}
-                  {entry.location && `, ${entry.location}`}
+                <p className="mt-6 flex items-center gap-3 text-sm font-semibold">
+                  <span
+                    aria-hidden="true"
+                    className="bg-brand/10 text-brand flex h-9 w-9 items-center justify-center rounded-full text-sm"
+                  >
+                    {entry.name.charAt(0).toUpperCase()}
+                  </span>
+                  <span>
+                    {entry.name}
+                    {entry.location && (
+                      <span className="text-graphite font-normal">
+                        , {entry.location}
+                      </span>
+                    )}
+                  </span>
                 </p>
               </li>
             ))}

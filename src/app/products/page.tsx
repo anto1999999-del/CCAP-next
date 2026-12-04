@@ -7,6 +7,8 @@ import PartsFilters from "@/components/parts/PartsFilters";
 import Pagination from "@/components/layout/Pagination";
 import PartsSearch from "@/components/parts/PartsSearch";
 import Container from "@/components/layout/Container";
+import PageHero from "@/components/layout/PageHero";
+import { MagnifyingGlass } from "@phosphor-icons/react/dist/ssr";
 import { getCatalogPage } from "@/lib/parts/repository";
 import { partKey } from "@/lib/parts/identity";
 import { productsListSchema } from "@/lib/schema/products";
@@ -15,8 +17,7 @@ import { HOMEPAGE_FAQS } from "@/lib/faqs";
 import type { PartFilters } from "@/lib/parts/types";
 
 const BASE_METADATA: Metadata = {
-  title:
-    "Used Car Parts for Sale NSW | Central Coast Auto Parts",
+  title: "Used Car Parts for Sale NSW | Central Coast Auto Parts",
   description:
     "Browse used car parts from Central Coast Auto Parts, Berkeley Vale NSW. Engines, gearboxes, panels and electrical, all tested and warranted.",
   alternates: { canonical: "/products" },
@@ -132,8 +133,16 @@ export default async function ProductsPage({
     page: Number(one(params, "page")) || 1,
   });
 
+  const stockDate = syncedAt
+    ? new Date(syncedAt).toLocaleDateString("en-AU", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      })
+    : null;
+
   return (
-    <div className="bg-admin min-h-screen text-white">
+    <div className="bg-night font-body min-h-screen text-white">
       <JsonLd data={productsListSchema} />
       <JsonLd
         data={breadcrumbSchema([
@@ -142,27 +151,19 @@ export default async function ProductsPage({
         ])}
       />
 
-      <div className="border-line bg-card/80 border-b backdrop-blur-sm">
-        <Container className="flex flex-col gap-4 py-6 lg:flex-row lg:items-start lg:justify-between">
-          <div>
-            <h1 className="text-2xl font-bold text-white md:text-3xl">
-              Explore Our <span className="text-brand-text">Parts</span>
-            </h1>
-            <p className="mt-1 text-sm text-gray-400">
-              Filter by year, make, model and part type
-              {syncedAt
-                ? `. Stock as at ${new Date(syncedAt).toLocaleDateString(
-                    "en-AU",
-                    {
-                      day: "numeric",
-                      month: "long",
-                      year: "numeric",
-                    },
-                  )}.`
-                : "."}
-            </p>
-          </div>
-
+      {/*
+        The same banner every interior page opens with, so the catalogue reads
+        as part of the site rather than a separate shop bolted onto it. The
+        search sits under the heading, where the eye already is, instead of
+        floating at the far right of the bar.
+      */}
+      <PageHero
+        title="Explore Our Parts"
+        subtitle={`Filter by year, make, model and part type${
+          stockDate ? `. Stock as at ${stockDate}.` : "."
+        }`}
+      >
+        <div className="mt-7">
           <PartsSearch
             query={query}
             filters={filters}
@@ -170,12 +171,17 @@ export default async function ProductsPage({
             correctedQuery={search.correctedQuery}
             suggestions={search.suggestions}
           />
-        </Container>
-      </div>
+        </div>
+      </PageHero>
 
-      <Container className="flex flex-col gap-8 py-8 md:flex-row">
-        <aside className="border-line bg-card w-full flex-shrink-0 rounded-2xl border p-6 md:max-w-[260px]">
-          <div className="md:sticky md:top-24">
+      <Container className="flex flex-col gap-6 py-10 md:flex-row md:gap-8 lg:py-12">
+        {/*
+          The panel is only as tall as the filters and travels with the page.
+          Stretched to the height of the results, as it was, it became a long
+          empty box beside twenty cards.
+        */}
+        <aside className="w-full shrink-0 md:max-w-[272px] md:self-start md:sticky md:top-24">
+          <div className="border-night-line bg-night-raised rounded-tile border p-6">
             <PartsFilters filters={filters} options={options} query={query} />
           </div>
         </aside>
@@ -193,7 +199,7 @@ export default async function ProductsPage({
             />
           ) : (
             <>
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {page.parts.map((part) => (
                   <PartCard key={partKey(part) ?? part.stockNo} part={part} />
                 ))}
@@ -220,9 +226,16 @@ export default async function ProductsPage({
 
 function Empty({ heading, body }: { heading: string; body: string }) {
   return (
-    <div className="flex min-h-[320px] flex-col items-center justify-center px-4 text-center">
-      <p className="text-lg font-semibold text-white">{heading}</p>
-      <p className="mt-2 max-w-md text-sm text-gray-400">{body}</p>
+    <div className="border-night-line bg-night-raised rounded-tile flex min-h-[320px] flex-col items-center justify-center border px-6 py-12 text-center">
+      <span className="bg-brand/15 text-brand-text rounded-control mb-5 inline-flex h-10 w-10 items-center justify-center">
+        <MagnifyingGlass size={20} weight="duotone" aria-hidden="true" />
+      </span>
+      <p className="font-display text-lg font-semibold tracking-tight text-white">
+        {heading}
+      </p>
+      <p className="text-haze mt-2 max-w-md text-[0.9rem] leading-relaxed">
+        {body}
+      </p>
     </div>
   );
 }

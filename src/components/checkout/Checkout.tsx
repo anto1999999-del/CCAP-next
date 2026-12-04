@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronDownIcon, LockClosedIcon } from "@heroicons/react/24/outline";
+import { ArrowRight, CaretDown, LockSimple } from "@phosphor-icons/react/dist/ssr";
 import Container from "@/components/layout/Container";
 import PartThumbnail from "@/components/parts/PartThumbnail";
 import { useEffect, useRef, useState, useTransition } from "react";
@@ -305,18 +305,24 @@ export default function Checkout({
 
   if (lines.length === 0) {
     return (
-      <div className="bg-admin flex min-h-[60vh] flex-col items-center justify-center px-6 text-center text-white">
-        <h1 className="mb-3 text-3xl font-bold">
+      <div className="bg-night flex min-h-[60vh] flex-col items-center justify-center px-6 py-14 text-center text-white">
+        <h1 className="font-display text-[clamp(2rem,3.3vw,2.8rem)] leading-[1.08] font-semibold tracking-[-0.03em] mb-3">
           There is nothing to check out
         </h1>
-        <p className="mb-8 max-w-md text-sm text-gray-400">
+        <p className="text-haze mb-8 max-w-md text-[0.95rem] leading-relaxed">
           Your cart is empty, so there is nothing to pay for yet.
         </p>
         <Link
           href="/products"
-          className="bg-brand hover:bg-brand-hover rounded-md px-6 py-3 font-semibold text-white transition-colors"
+          className="group bg-brand hover:bg-brand-hover rounded-control inline-flex h-11 items-center gap-2 px-5 text-sm font-semibold text-white transition-colors"
         >
           Browse parts
+          <ArrowRight
+            size={16}
+            weight="bold"
+            aria-hidden="true"
+            className="transition-transform group-hover:translate-x-0.5"
+          />
         </Link>
       </div>
     );
@@ -330,14 +336,14 @@ export default function Checkout({
   );
 
   return (
-    <div className="bg-admin py-10 pb-16 text-white md:pb-24">
+    <div className="bg-night py-10 pb-16 text-white md:pb-20">
       <Container>
         <header className="mb-8">
           <CheckoutSteps current={payment ? 3 : 2} />
-          <h1 className="text-2xl font-extrabold tracking-tight md:text-3xl">
+          <h1 className="font-display text-[clamp(2rem,3.3vw,2.8rem)] leading-[1.08] font-semibold tracking-[-0.03em]">
             {payment ? "Payment" : "Checkout"}
           </h1>
-          <p className="mt-2 text-sm text-gray-400 md:text-base">
+          <p className="text-haze mt-3 text-[0.95rem] leading-relaxed">
             {payment
               ? "Check your order and pay by card."
               : "Fill in your details and we will price the freight before you pay."}
@@ -380,7 +386,7 @@ export default function Checkout({
                       onChange={(event) =>
                         setField("state", event.target.value)
                       }
-                      className={`focus:border-brand border-line bg-field box-border w-full min-w-0 appearance-none rounded-xl border p-3 pr-9 text-base transition-colors focus:outline-none ${
+                      className={`focus:border-brand border-line bg-field box-border w-full min-w-0 appearance-none rounded-control border p-3 pr-9 text-base transition-colors focus:outline-none ${
                         details.state ? "text-white" : "text-gray-500"
                       }`}
                     >
@@ -391,8 +397,10 @@ export default function Checkout({
                         </option>
                       ))}
                     </select>
-                    <ChevronDownIcon
-                      className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-gray-500"
+                    <CaretDown
+                      size={14}
+                      weight="bold"
+                      className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-gray-500"
                       aria-hidden="true"
                     />
                   </div>
@@ -417,7 +425,7 @@ export default function Checkout({
                     value={details.notes}
                     onChange={(event) => setField("notes", event.target.value)}
                     placeholder="Notes about your order, e.g. special notes for delivery"
-                    className="focus:border-brand border-line bg-field box-border w-full min-w-0 resize-none rounded-xl border p-3 text-base text-white placeholder-gray-600 transition-colors focus:outline-none"
+                    className="focus:border-brand border-line bg-field box-border w-full min-w-0 resize-none rounded-control border p-3 text-base text-white placeholder-gray-600 transition-colors focus:outline-none"
                   />
                 </div>
               </div>
@@ -500,12 +508,12 @@ export default function Checkout({
                 <div className="border-line mt-2 flex items-center justify-between gap-4 border-t pt-3">
                   <span className="text-base font-semibold">Total</span>
                   {quote?.ok && !quote.freightUnavailable ? (
-                    <span className="text-2xl font-extrabold tabular-nums">
+                    <span className="font-display text-2xl font-semibold tracking-[-0.02em] tabular-nums">
                       {quote.total}
                     </span>
                   ) : quote?.ok && quote.freightUnavailable ? (
                     <span className="text-right">
-                      <span className="block text-2xl font-extrabold tabular-nums text-gray-500">
+                      <span className="font-display block text-2xl font-semibold tracking-[-0.02em] text-gray-500 tabular-nums">
                         {quote.total}
                       </span>
                       <span className="block text-xs font-medium text-amber-400">
@@ -514,7 +522,7 @@ export default function Checkout({
                     </span>
                   ) : (
                     <span className="text-right">
-                      <span className="block text-2xl font-extrabold tabular-nums text-gray-500">
+                      <span className="font-display block text-2xl font-semibold tracking-[-0.02em] text-gray-500 tabular-nums">
                         {formatCents(indicativeSubtotal)}
                       </span>
                       <span className="block text-xs font-medium text-gray-500">
@@ -533,7 +541,7 @@ export default function Checkout({
               )}
 
               {quote?.ok && quote.problems.length > 0 && (
-                <ul className="mb-4 space-y-2 rounded-lg border border-yellow-700/40 bg-yellow-900/10 p-4 text-sm text-yellow-200">
+                <ul className="mb-4 space-y-2 rounded-control border border-amber-400/30 bg-amber-400/5 p-4 text-sm text-amber-200">
                   {quote.problems.map((problem) => (
                     <li key={`${problem.urgId}-${problem.invNumber}`}>
                       {problem.message}
@@ -545,7 +553,7 @@ export default function Checkout({
               {quote?.ok &&
                 quote.freightEstimated &&
                 !quote.freightUnavailable && (
-                  <p className="mb-4 rounded-xl border-line border bg-field p-4 text-sm text-gray-300">
+                  <p className="mb-4 rounded-control border-night-line border bg-field p-4 text-sm text-gray-300">
                     One of these parts has not been weighed yet, so the delivery
                     price above is an estimate. We will confirm it before it
                     ships and let you know if it changes.
@@ -553,7 +561,7 @@ export default function Checkout({
                 )}
 
               {quote?.ok && quote.freightUnavailable && (
-                <p className="mb-4 rounded-xl border-line border bg-field p-4 text-sm text-gray-300">
+                <p className="mb-4 rounded-control border-night-line border bg-field p-4 text-sm text-gray-300">
                   {quote.freightAddressRejected ? (
                     <>
                       The carrier does not recognise that suburb and postcode
@@ -578,7 +586,7 @@ export default function Checkout({
               )}
 
               {quote && !quote.ok && (
-                <p className="mb-4 rounded-xl border-line border bg-field p-4 text-sm text-gray-300">
+                <p className="mb-4 rounded-control border-night-line border bg-field p-4 text-sm text-gray-300">
                   {quote.message}
                 </p>
               )}
@@ -632,9 +640,9 @@ function PaymentStage({
 
   return (
     <>
-      <section className="border-line bg-card rounded-2xl border p-6 md:p-7">
+      <section className="border-night-line bg-night-raised rounded-tile border p-6 md:p-7">
         <div className="mb-5 flex items-center justify-between gap-4">
-          <h2 className="text-sm font-bold tracking-wide text-white uppercase">
+          <h2 className="font-display text-lg font-semibold tracking-[-0.01em] text-white">
             Your details
           </h2>
           <button
@@ -704,7 +712,7 @@ function PaymentStage({
             />
             <div className="border-line mt-2 flex items-center justify-between gap-4 border-t pt-3">
               <span className="text-base font-semibold">Total</span>
-              <span className="text-2xl font-extrabold tabular-nums">
+              <span className="font-display text-2xl font-semibold tracking-[-0.02em] tabular-nums">
                 {formatCents(payment.totalCents)}
               </span>
             </div>
@@ -747,9 +755,9 @@ function Panel({
 }) {
   return (
     <section
-      className={`border-line bg-card min-w-0 rounded-2xl border p-6 md:p-7 ${className}`}
+      className={`border-night-line bg-night-raised rounded-tile min-w-0 border p-6 md:p-7 ${className}`}
     >
-      <h2 className="mb-5 text-sm font-bold tracking-wide text-white uppercase">
+      <h2 className="font-display mb-5 text-lg font-semibold tracking-[-0.01em] text-white">
         {title}
       </h2>
       {children}
@@ -807,7 +815,7 @@ function Field({
         autoComplete={field.autoComplete}
         value={value}
         onChange={(event) => onChange(field.name, event.target.value)}
-        className="focus:border-brand border-line bg-field box-border w-full min-w-0 rounded-xl border p-3 text-base text-white placeholder-gray-600 transition-colors focus:outline-none"
+        className="focus:border-brand border-line bg-field box-border w-full min-w-0 rounded-control border p-3 text-base text-white placeholder-gray-600 transition-colors focus:outline-none"
       />
     </div>
   );
@@ -839,7 +847,7 @@ function OrderLines({
             <PartThumbnail
               src={line.thumbnail ?? PART_IMAGE_PLACEHOLDER}
               alt={line.itemName}
-              className="bg-field border-line h-12 w-12 shrink-0 rounded-lg border object-cover"
+              className="bg-field border-night-line rounded-control h-12 w-12 shrink-0 border object-cover"
             />
             <span className="min-w-0 flex-1 text-sm text-gray-200">
               {line.itemName}
@@ -872,7 +880,7 @@ function Choice({
 }) {
   return (
     <label
-      className={`has-focus-visible:border-white flex cursor-pointer items-center gap-3 rounded-xl border p-4 transition-colors ${
+      className={`has-focus-visible:border-white rounded-control flex cursor-pointer items-center gap-3 border p-4 transition-colors ${
         selected ? "border-brand bg-field" : "border-line hover:border-white/25"
       }`}
     >
@@ -913,7 +921,7 @@ function Detail({
 }) {
   return (
     <div className="min-w-0">
-      <p className="mb-1 text-xs font-bold tracking-wide text-gray-500 uppercase">
+      <p className="text-haze mb-1 text-sm font-semibold">
         {label}
       </p>
       <div className="text-sm leading-relaxed break-words whitespace-pre-line text-gray-200">
@@ -934,7 +942,7 @@ function Line({
 }) {
   return (
     <div className="flex justify-between gap-4 text-sm md:text-base">
-      <span className="text-gray-400">{label}</span>
+      <span className="text-haze">{label}</span>
       <span
         className={`text-right tabular-nums ${muted ? "text-gray-500" : "text-gray-200"}`}
       >
@@ -967,7 +975,7 @@ function PaymentStep({
 
   if (!configured) {
     return (
-      <div className="mt-auto rounded-xl border-line border bg-admin p-5">
+      <div className="rounded-control border-night-line bg-night mt-auto border p-5">
         <p className="mb-2 text-sm font-semibold text-white">
           Card payment is not switched on yet
         </p>
@@ -977,7 +985,7 @@ function PaymentStep({
         </p>
         <a
           href={`tel:${site.contact.phoneE164}`}
-          className="bg-brand hover:bg-brand-hover block rounded-full px-4 py-3 text-center text-sm font-semibold tracking-wide text-white uppercase transition-colors"
+          className="bg-brand hover:bg-brand-hover rounded-control flex h-12 items-center justify-center px-5 text-sm font-semibold text-white transition-colors"
         >
           Call {site.contact.phone}
         </a>
@@ -990,7 +998,7 @@ function PaymentStep({
       {error && (
         <p
           role="alert"
-          className="mb-3 rounded-xl border-line border bg-field p-3 text-sm text-gray-200"
+          className="rounded-control border-night-line bg-field mb-3 border p-3 text-sm text-gray-200"
         >
           {error}
         </p>
@@ -1000,14 +1008,14 @@ function PaymentStep({
         type="button"
         onClick={onPay}
         disabled={!ready || starting}
-        className="bg-brand hover:bg-brand-hover w-full rounded-xl px-4 py-3.5 text-sm font-semibold tracking-wide text-white uppercase transition-colors disabled:opacity-50"
+        className="bg-brand hover:bg-brand-hover rounded-control h-12 w-full px-5 text-sm font-semibold text-white transition-colors disabled:opacity-50"
       >
         {starting ? "Preparing..." : "Continue to payment"}
       </button>
 
       {ready ? (
         <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-gray-500">
-          <LockClosedIcon className="h-3.5 w-3.5" aria-hidden="true" />
+          <LockSimple size={14} weight="bold" aria-hidden="true" />
           Secure card payment by Stripe
         </p>
       ) : (

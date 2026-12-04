@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowRight, Phone } from "@phosphor-icons/react/dist/ssr";
 import { redirect } from "next/navigation";
 import AccountShell, { StatCard } from "@/components/account/AccountShell";
 import AccountDetailsForm from "@/components/account/AccountDetailsForm";
@@ -62,28 +63,38 @@ export default async function MyAccountPage() {
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[1.15fr_1fr]">
-        <section className="border-line bg-card rounded-2xl border p-5 md:p-6">
-          <h2 className="mb-1 text-lg font-bold">Your details</h2>
-          <p className="mb-6 text-sm text-gray-400">
+        <section className="border-night-line bg-night-raised rounded-tile border p-6 md:p-7">
+          <h2 className="font-display mb-1 text-lg font-semibold tracking-[-0.01em]">
+            Your details
+          </h2>
+          <p className="text-haze mb-6 text-[0.9rem] leading-relaxed">
             We fill the checkout in with these, so you do not type them again.
           </p>
           <AccountDetailsForm account={account} />
         </section>
 
         <div className="space-y-4">
-          <section className="border-line bg-card rounded-2xl border p-5 md:p-6">
+          <section className="border-night-line bg-night-raised rounded-tile border p-6 md:p-7">
             <div className="mb-4 flex items-baseline justify-between gap-4">
-              <h2 className="text-lg font-bold">Recent orders</h2>
+              <h2 className="font-display text-lg font-semibold tracking-[-0.01em]">
+                Recent orders
+              </h2>
               <Link
                 href="/orders"
-                className="text-brand-text text-sm font-semibold hover:underline"
+                className="group text-brand-text inline-flex items-center gap-1 text-sm font-semibold"
               >
                 See all
+                <ArrowRight
+                  size={14}
+                  weight="bold"
+                  aria-hidden="true"
+                  className="transition-transform group-hover:translate-x-0.5"
+                />
               </Link>
             </div>
 
             {orders.length === 0 ? (
-              <p className="text-sm text-gray-400">
+              <p className="text-haze text-sm">
                 Nothing ordered yet.{" "}
                 <Link
                   href="/products"
@@ -98,7 +109,7 @@ export default async function MyAccountPage() {
                 {orders.slice(0, 5).map((order) => (
                   <li
                     key={order.id}
-                    className="border-line/70 flex items-baseline justify-between gap-4 border-b pb-3 last:border-0 last:pb-0"
+                    className="border-night-line flex items-baseline justify-between gap-4 border-b pb-3 last:border-0 last:pb-0"
                   >
                     <div className="min-w-0">
                       <p className="truncate text-sm font-medium">
@@ -106,7 +117,7 @@ export default async function MyAccountPage() {
                         {order.items.length > 1 &&
                           ` +${order.items.length - 1} more`}
                       </p>
-                      <p className="text-xs text-gray-500">
+                      <p className="text-haze text-xs">
                         {order.placedAt
                           ? AU_DATE.format(new Date(order.placedAt))
                           : ""}
@@ -130,15 +141,21 @@ export default async function MyAccountPage() {
             )}
           </section>
 
-          <section className="border-line bg-card rounded-2xl border p-5 md:p-6">
-            <h2 className="mb-1 text-lg font-bold">Need a hand?</h2>
-            <p className="mb-4 text-sm text-gray-400">
+          <section className="border-night-line bg-night-raised rounded-tile border p-6 md:p-7">
+            <span className="bg-brand/15 text-brand-text rounded-control mb-4 inline-flex h-10 w-10 items-center justify-center">
+              <Phone size={20} weight="duotone" aria-hidden="true" />
+            </span>
+            <h2 className="font-display mb-1 text-lg font-semibold tracking-[-0.01em]">
+              Need a hand?
+            </h2>
+            <p className="text-haze mb-5 text-[0.9rem] leading-relaxed">
               Questions about an order, a return, or a part you cannot find.
             </p>
             <a
               href={`tel:${site.contact.phoneE164}`}
-              className="bg-brand hover:bg-brand-hover block rounded-xl px-4 py-3 text-center text-sm font-semibold text-white transition-colors"
+              className="bg-brand hover:bg-brand-hover rounded-control inline-flex h-11 items-center gap-2 px-5 text-sm font-semibold text-white transition-colors"
             >
+              <Phone size={16} weight="fill" aria-hidden="true" />
               Call {site.contact.phone}
             </a>
           </section>

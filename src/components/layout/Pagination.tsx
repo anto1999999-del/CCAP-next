@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CaretLeft, CaretRight } from "@phosphor-icons/react/dist/ssr";
 
 /**
  * Paging through a list, anywhere on the site.
@@ -45,6 +46,7 @@ export default function Pagination({
   noun = "results",
   label,
   hrefForPage,
+  tone = "dark",
 }: {
   page: number;
   pageCount: number;
@@ -58,8 +60,14 @@ export default function Pagination({
   /** Names the nav for a screen reader, e.g. "Article pages". */
   label?: string;
   hrefForPage: (page: number) => string;
+  /** The ground it sits on: the blog list is on the light band, the rest dark. */
+  tone?: "dark" | "light";
 }) {
   if (totalResults === 0) return null;
+  const light = tone === "light";
+  const idle = light
+    ? "border border-snow-line bg-white text-graphite hover:border-black/30 hover:text-black"
+    : "bg-white/[0.07] text-gray-300 hover:bg-white/[0.13] hover:text-white";
 
   const first = (page - 1) * perPage + 1;
 
@@ -68,20 +76,23 @@ export default function Pagination({
       aria-label={label ?? `${noun} pages`}
       className="mt-10 flex flex-col items-center gap-4"
     >
-      <p className="text-sm text-gray-400">
+      <p className={`text-[13px] ${light ? "text-graphite" : "text-haze"}`}>
         Showing {first.toLocaleString()} to{" "}
         {(first + shown - 1).toLocaleString()} of{" "}
         {totalResults.toLocaleString()} {noun}
       </p>
 
       {pageCount > 1 && (
-        <ul className="flex flex-wrap items-center justify-center gap-2">
+        <ul className="flex flex-wrap items-center justify-center gap-1.5">
           <li>
             <Step
               href={hrefForPage(page - 1)}
               disabled={page === 1}
               label="Previous page"
+              idle={idle}
+              light={light}
             >
+              <CaretLeft size={14} weight="bold" aria-hidden="true" />
               Prev
             </Step>
           </li>
@@ -91,7 +102,7 @@ export default function Pagination({
               <li
                 key={`gap-${index}`}
                 aria-hidden="true"
-                className="px-1 text-gray-600"
+                className="px-1 text-gray-500"
               >
                 ...
               </li>
@@ -103,8 +114,8 @@ export default function Pagination({
                   aria-current={entry === page ? "page" : undefined}
                   className={
                     entry === page
-                      ? "bg-brand block min-w-10 rounded-lg px-3 py-2 text-center text-sm font-semibold text-white"
-                      : "block min-w-10 rounded-xl border-line border px-3 py-2 text-center text-sm font-semibold text-gray-300 transition-colors hover:border-white/25 hover:text-white"
+                      ? "bg-brand rounded-control flex h-10 min-w-10 items-center justify-center px-3 text-sm font-semibold text-white tabular-nums"
+                      : `rounded-control flex h-10 min-w-10 items-center justify-center px-3 text-sm font-semibold tabular-nums transition-colors ${idle}`
                   }
                 >
                   {entry}
@@ -118,8 +129,11 @@ export default function Pagination({
               href={hrefForPage(page + 1)}
               disabled={page === pageCount}
               label="Next page"
+              idle={idle}
+              light={light}
             >
               Next
+              <CaretRight size={14} weight="bold" aria-hidden="true" />
             </Step>
           </li>
         </ul>
@@ -132,21 +146,26 @@ function Step({
   href,
   disabled,
   label,
+  idle,
+  light,
   children,
 }: {
   href: string;
   disabled: boolean;
   label: string;
+  /** Classes for an active step on this ground. */
+  idle: string;
+  light: boolean;
   children: React.ReactNode;
 }) {
   const className =
-    "block rounded-lg border px-4 py-2 text-sm font-semibold transition-colors";
+    "rounded-control flex h-10 items-center gap-1.5 px-3.5 text-sm font-semibold transition-colors";
 
   if (disabled) {
     return (
       <span
         aria-disabled="true"
-        className={`${className} cursor-not-allowed border-line text-gray-600`}
+        className={`${className} cursor-not-allowed ${light ? "text-gray-400" : "bg-white/[0.03] text-gray-600"}`}
       >
         {children}
       </span>
@@ -154,11 +173,7 @@ function Step({
   }
 
   return (
-    <Link
-      href={href}
-      aria-label={label}
-      className={`${className} border-line text-gray-300 hover:border-white/25 hover:text-white`}
-    >
+    <Link href={href} aria-label={label} className={`${className} ${idle}`}>
       {children}
     </Link>
   );

@@ -2,6 +2,7 @@
 
 import { useActionState, useRef } from "react";
 import { useFormStatus } from "react-dom";
+import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { submitContactForm, type ContactState } from "@/app/actions/contact";
 import { useRecaptcha } from "@/lib/useRecaptcha";
 import { useLeadOnSuccess } from "@/lib/analytics/useLeadOnSuccess";
@@ -19,11 +20,12 @@ import { useLeadOnSuccess } from "@/lib/analytics/useLeadOnSuccess";
  * request is in flight, and abuse is handled server-side by a real rate limit.
  */
 
-const LABEL_CLASS =
-  "block text-[11px] md:text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2";
+/* Labels are written as the words, not shouted in tracked capitals: the
+   December 2026 design system drops uppercase labels everywhere. */
+const LABEL_CLASS = "text-haze mb-2 block text-[13px] font-medium";
 
 const INPUT_CLASS =
-  "w-full px-4 py-3 rounded-xl bg-field border border-line text-white placeholder-gray-600 transition-colors focus:outline-none focus:border-brand";
+  "rounded-control bg-field border-night-line w-full border px-4 py-3 text-[0.95rem] text-white placeholder-gray-600 transition-colors focus:border-brand focus:outline-none";
 
 const INITIAL_STATE: ContactState = { status: "idle" };
 
@@ -42,7 +44,7 @@ function SubmitButton() {
     <button
       type="submit"
       disabled={pending}
-      className="bg-brand hover:bg-brand-alt focus:ring-brand inline-flex min-w-[200px] items-center justify-center gap-2 rounded-xl px-10 py-3.5 font-bold text-white transition focus:ring-2 focus:ring-offset-2 focus:ring-offset-card focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
+      className="group bg-brand hover:bg-brand-hover focus-visible:ring-brand focus-visible:ring-offset-night-raised rounded-control inline-flex h-11 min-w-[180px] items-center justify-center gap-2 px-6 text-sm font-semibold text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
     >
       {pending ? (
         <>
@@ -72,7 +74,12 @@ function SubmitButton() {
       ) : (
         <>
           <span>Send Message</span>
-          <span aria-hidden="true">→</span>
+          <ArrowRight
+            size={16}
+            weight="bold"
+            aria-hidden="true"
+            className="transition-transform group-hover:translate-x-0.5"
+          />
         </>
       )}
     </button>
@@ -109,20 +116,20 @@ export default function ContactForm() {
 
   return (
     <div className="mx-auto w-full">
-      <div className="border-line bg-card overflow-hidden rounded-2xl border">
-        <div className="p-6 sm:p-8 md:p-10">
+      <div className="border-night-line bg-night-raised rounded-tile overflow-hidden border">
+        <div className="p-5 sm:p-7">
           {state.status !== "idle" && state.message && (
             <div
               role="status"
               aria-live="polite"
-              className={`mb-6 rounded-lg border px-4 py-3 text-sm font-semibold ${
+              className={`rounded-control mb-6 border px-4 py-3 text-sm font-semibold ${
                 /*
                   Dark, like the page it sits on. This was a light-theme box:
                   a pale red panel with dark red text, on black.
                 */
                 state.status === "success"
                   ? "border-green-500/40 bg-green-500/10 text-green-200"
-                  : "border-brand/40 bg-[#1a0d10] text-gray-100"
+                  : "border-brand/40 bg-brand/10 text-gray-100"
               }`}
             >
               {state.message}
@@ -130,7 +137,7 @@ export default function ContactForm() {
           )}
 
           <form ref={formRef} id="contact" action={handleAction} noValidate>
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
               <div>
                 <label htmlFor="name" className={LABEL_CLASS}>
                   Full Name
@@ -207,7 +214,7 @@ export default function ContactForm() {
               </div>
             </div>
 
-            <div className="mt-6">
+            <div className="mt-5">
               <label htmlFor="message" className={LABEL_CLASS}>
                 Message Details
               </label>
@@ -225,7 +232,7 @@ export default function ContactForm() {
               <FieldError message={errors.message} />
             </div>
 
-            <div className="mt-8 flex justify-center">
+            <div className="mt-6 flex">
               <SubmitButton />
             </div>
           </form>

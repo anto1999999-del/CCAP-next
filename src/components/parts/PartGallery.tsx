@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Camera, CaretLeft, CaretRight } from "@phosphor-icons/react/dist/ssr";
 import PartThumbnail from "./PartThumbnail";
 import { fullImageUrl, thumbUrl } from "@/lib/parts/images";
 import type { PartImage } from "@/lib/parts/types";
@@ -34,7 +35,8 @@ export default function PartGallery({
 
   if (images.length === 0) {
     return (
-      <div className="bg-tile-well border-line flex aspect-[4/3] w-full items-center justify-center rounded-2xl border text-sm tracking-wider text-gray-500 uppercase">
+      <div className="bg-tile-well border-night-line rounded-tile flex aspect-[4/3] w-full flex-col items-center justify-center gap-2 border text-sm font-medium text-gray-500">
+        <Camera size={28} weight="duotone" aria-hidden="true" />
         No photo
       </div>
     );
@@ -67,10 +69,10 @@ export default function PartGallery({
               onClick={() => setSelected(position)}
               aria-label={`Show photo ${position + 1} of ${images.length}`}
               aria-pressed={position === index}
-              className={`w-16 shrink-0 overflow-hidden rounded-lg border transition-all lg:w-full ${
+              className={`rounded-control w-16 shrink-0 overflow-hidden border-2 transition-all lg:w-full ${
                 position === index
                   ? "border-brand opacity-100"
-                  : "border-line opacity-60 hover:opacity-100"
+                  : "border-transparent opacity-55 hover:opacity-100"
               }`}
             >
               <PartThumbnail
@@ -83,7 +85,7 @@ export default function PartGallery({
         </div>
       )}
 
-      <div className="group bg-tile-well border-line relative min-w-0 flex-1 overflow-hidden rounded-2xl border">
+      <div className="group bg-tile-well border-night-line rounded-tile relative min-w-0 flex-1 overflow-hidden border">
         <PartThumbnail
           key={fullImageUrl(current)}
           src={fullImageUrl(current)}
@@ -98,12 +100,16 @@ export default function PartGallery({
               Arrows on hover, and always on a touch screen, where there is no
               hover to reveal them.
             */}
-            <Arrow side="left" onClick={() => step(-1)} label="Previous photo" />
+            <Arrow
+              side="left"
+              onClick={() => step(-1)}
+              label="Previous photo"
+            />
             <Arrow side="right" onClick={() => step(1)} label="Next photo" />
 
             <p
               aria-live="polite"
-              className="absolute right-3 bottom-3 rounded-full bg-black/70 px-3 py-1 text-xs font-semibold tabular-nums backdrop-blur-sm"
+              className="absolute right-3 bottom-3 rounded-full bg-black/55 px-3 py-1 text-xs font-medium tabular-nums backdrop-blur-md"
             >
               {index + 1} / {images.length}
             </p>
@@ -128,22 +134,15 @@ function Arrow({
       type="button"
       onClick={onClick}
       aria-label={label}
-      className={`absolute top-1/2 -translate-y-1/2 rounded-full bg-black/60 p-2.5 text-white backdrop-blur-sm transition-all hover:bg-black/80 focus-visible:opacity-100 md:opacity-0 md:group-hover:opacity-100 ${
+      className={`absolute top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-md transition-all hover:bg-black/75 focus-visible:opacity-100 md:opacity-0 md:group-hover:opacity-100 ${
         side === "left" ? "left-3" : "right-3"
       }`}
     >
-      <svg
-        viewBox="0 0 24 24"
-        className="h-5 w-5"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={2.5}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <path d={side === "left" ? "M15 18l-6-6 6-6" : "M9 18l6-6-6-6"} />
-      </svg>
+      {side === "left" ? (
+        <CaretLeft size={18} weight="bold" aria-hidden="true" />
+      ) : (
+        <CaretRight size={18} weight="bold" aria-hidden="true" />
+      )}
     </button>
   );
 }

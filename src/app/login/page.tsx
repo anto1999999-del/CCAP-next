@@ -48,9 +48,11 @@ export default async function LoginPage({
 
 function AccountsUnavailable() {
   return (
-    <div className="bg-admin flex min-h-[60vh] flex-col items-center justify-center px-6 text-center text-white">
-      <h1 className="mb-3 text-2xl font-bold">Accounts are not available</h1>
-      <p className="max-w-md text-sm text-gray-400">
+    <div className="bg-snow font-body flex min-h-[60vh] flex-col items-center justify-center px-6 py-14 text-center text-black">
+      <h1 className="font-display mb-3 text-[clamp(2rem,3.3vw,2.8rem)] leading-[1.08] font-semibold tracking-[-0.03em]">
+        Accounts are not available
+      </h1>
+      <p className="text-graphite max-w-md text-[0.95rem] leading-relaxed">
         This site is not connected to its database, so signing in is switched
         off. Everything else works.
       </p>

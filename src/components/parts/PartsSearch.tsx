@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MagnifyingGlass } from "@phosphor-icons/react/dist/ssr";
 import type { SearchSuggestion } from "@/lib/parts/query";
 import type { PartFilters } from "@/lib/parts/types";
 
@@ -47,7 +48,7 @@ export default function PartsSearch({
   };
 
   return (
-    <div className="w-full sm:max-w-md">
+    <div className="w-full lg:max-w-md">
       <form
         action="/products"
         method="GET"
@@ -63,47 +64,58 @@ export default function PartsSearch({
         <label htmlFor="parts-search" className="sr-only">
           Search parts by name, make or model
         </label>
-        <input
-          // Uncontrolled, and "Clear" is a client-side link: without the key
-          // the results cleared while the box kept the old search in it.
-          key={query}
-          id="parts-search"
-          name="q"
-          type="search"
-          defaultValue={query}
-          placeholder="Search parts, e.g. hilux alternator"
-          className="focus:border-brand min-w-0 flex-1 rounded-xl border-line border bg-tile px-4 py-2.5 text-sm text-white placeholder-gray-500 transition-colors focus:outline-none"
-        />
+        <div className="relative min-w-0 flex-1">
+          <MagnifyingGlass
+            size={16}
+            weight="bold"
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-gray-500"
+          />
+          <input
+            // Uncontrolled, and "Clear" is a client-side link: without the key
+            // the results cleared while the box kept the old search in it.
+            key={query}
+            id="parts-search"
+            name="q"
+            type="search"
+            defaultValue={query}
+            placeholder="Search parts, e.g. hilux alternator"
+            className="focus:border-brand rounded-control border-night-line bg-field h-11 w-full border pr-4 pl-10 text-sm text-white placeholder-gray-500 transition-colors focus:outline-none"
+          />
+        </div>
         <button
           type="submit"
-          className="bg-brand hover:bg-brand-hover rounded-xl px-5 py-2.5 text-sm font-semibold text-white transition-colors"
+          className="bg-brand hover:bg-brand-hover rounded-control inline-flex h-11 shrink-0 items-center px-5 text-sm font-semibold text-white transition-colors active:translate-y-px"
         >
           Search
         </button>
       </form>
 
       {query && (
-        <p className="mt-2 text-xs text-gray-400">
+        <p className="text-haze mt-2.5 text-[13px]">
           {resultCount === 0
             ? `Nothing matches "${query}".`
             : correctedQuery
               ? `No parts match "${query}". Showing ${resultCount?.toLocaleString()} ${resultCount === 1 ? "part" : "parts"} for "${correctedQuery}".`
               : `${resultCount?.toLocaleString()} ${resultCount === 1 ? "part" : "parts"} matching "${query}".`}{" "}
-          <Link href="/products" className="text-brand-text hover:underline">
+          <Link
+            href="/products"
+            className="text-brand-text font-semibold hover:underline"
+          >
             Clear
           </Link>
         </p>
       )}
 
       {query && resultCount === 0 && suggestions.length > 0 && (
-        <p className="mt-1 text-xs text-gray-400">
+        <p className="text-haze mt-1 text-[13px]">
           In stock now:{" "}
           {suggestions.map((suggestion, at) => (
             <span key={suggestion.query}>
               {at > 0 && " · "}
               <Link
                 href={searchHref(suggestion.query)}
-                className="text-brand-text hover:underline"
+                className="text-brand-text font-semibold hover:underline"
               >
                 {suggestion.query}
               </Link>{" "}

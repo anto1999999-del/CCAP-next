@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { Plus } from "@phosphor-icons/react/dist/ssr";
 import Container from "@/components/layout/Container";
-import SectionHeading from "@/components/layout/SectionHeading";
 import type { Faq } from "@/lib/faqs";
 
 /**
@@ -14,18 +14,15 @@ import type { Faq } from "@/lib/faqs";
  * FAQPage structured data and can appear directly in search results, so they
  * need to be present in the markup whether or not a visitor has opened them.
  *
- * `hidden` is driven by the same state so assistive technology does not
- * announce collapsed answers, while crawlers still read them.
+ * Laid out as the home page's FAQ is (heading on the left, one stack of
+ * questions on the right, a plus that turns to a cross) so the question lists
+ * on Contact, Sell your car, Parts and Products read as the same component.
+ * One stack rather than two columns: opening a question then moves only what
+ * is below it, never the column beside it.
  *
- * Two columns from the large breakpoint up. Eight questions in one column ran
- * most of a screen on its own and made three pages feel padded; the same eight
- * side by side take half the height and can be read at a glance. The list is
- * split into two independent stacks rather than laid out with CSS columns, so
- * opening a question moves only the column it is in.
- *
- * The section used to fade from a colour passed in by each page, because each
- * page ended on a different dark. They all end on the same one now, so it does
- * not fade from anything.
+ * Kept on React state rather than the home page's <details>: here opening one
+ * question closes the last, and the redesign changed how this looks, not how
+ * it behaves.
  */
 export default function FaqSection({
   faqs,
@@ -36,101 +33,69 @@ export default function FaqSection({
 }) {
   const [openQuestion, setOpenQuestion] = useState<string | null>(null);
 
-  const half = Math.ceil(faqs.length / 2);
-  const columns = [faqs.slice(0, half), faqs.slice(half)];
-
   return (
-    <div className="bg-admin py-14 text-white md:py-20">
-      <Container>
-        <SectionHeading
-          className="mb-10 md:mb-12"
-          title="Frequently Asked Questions"
-          intro={intro}
-        />
+    <div className="bg-night font-body py-14 text-white md:py-20">
+      <Container className="grid gap-10 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <h2 className="font-display mb-3 text-[clamp(1.7rem,2.5vw,2.2rem)] leading-[1.08] font-semibold tracking-[-0.03em]">
+            Frequently Asked Questions
+          </h2>
+          <p className="text-haze max-w-[36ch] text-[0.95rem] leading-relaxed">
+            {intro}
+          </p>
+        </div>
 
-        <div className="mx-auto grid max-w-6xl items-start gap-4 lg:grid-cols-2 lg:gap-6">
-          {columns.map((column, columnIndex) => (
-            <div key={columnIndex} className="space-y-4">
-              {column.map((faq) => {
-                const isOpen = openQuestion === faq.question;
-                /* Keyed on the question rather than an index, which restarts at
-                   zero in the second column. */
-                const id = faq.question
-                  .toLowerCase()
-                  .replace(/[^a-z0-9]+/g, "-")
-                  .slice(0, 60);
+        <div className="space-y-2 lg:col-span-8">
+          {faqs.map((faq) => {
+            const isOpen = openQuestion === faq.question;
+            /* Keyed on the question rather than an index, so the ids stay
+               stable if the list is reordered. */
+            const id = faq.question
+              .toLowerCase()
+              .replace(/[^a-z0-9]+/g, "-")
+              .slice(0, 60);
 
-                return (
-                  <div
-                    key={faq.question}
-                    className={`overflow-hidden rounded-2xl border transition-colors ${
-                      isOpen
-                        ? "border-brand bg-card"
-                        : "border-line bg-card hover:border-white/25"
-                    }`}
-                  >
-                    <button
-                      id={`faq-button-${id}`}
-                      type="button"
-                      aria-expanded={isOpen}
-                      aria-controls={`faq-panel-${id}`}
-                      onClick={() =>
-                        setOpenQuestion(isOpen ? null : faq.question)
-                      }
-                      className="group flex w-full items-center justify-between gap-4 p-5 text-left"
-                    >
-                      <span
-                        className={`text-sm font-semibold transition-colors md:text-base ${
-                          isOpen
-                            ? "text-brand-text"
-                            : "group-hover:text-brand-text text-white"
-                        }`}
-                      >
-                        {faq.question}
-                      </span>
-                      <span
-                        className={`flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full transition-transform duration-200 ${
-                          isOpen ? "bg-brand rotate-180" : "border-line border"
-                        }`}
-                      >
-                        <svg
-                          className="h-4 w-4 text-white"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                          aria-hidden="true"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M19 9l-7 7-7-7"
-                          />
-                        </svg>
-                      </span>
-                    </button>
+            return (
+              <div
+                key={faq.question}
+                className={`bg-night-raised rounded-control border transition-colors ${
+                  isOpen ? "border-white/15" : "border-night-line"
+                }`}
+              >
+                <button
+                  id={`faq-button-${id}`}
+                  type="button"
+                  aria-expanded={isOpen}
+                  aria-controls={`faq-panel-${id}`}
+                  onClick={() => setOpenQuestion(isOpen ? null : faq.question)}
+                  className="flex min-h-14 w-full items-center justify-between gap-6 px-5 py-4 text-left text-[0.98rem] font-medium"
+                >
+                  {faq.question}
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/[0.06]">
+                    <Plus
+                      size={16}
+                      weight="bold"
+                      aria-hidden="true"
+                      className={`transition-transform duration-200 ${isOpen ? "rotate-45" : ""}`}
+                    />
+                  </span>
+                </button>
 
-                    <div
-                      id={`faq-panel-${id}`}
-                      role="region"
-                      aria-labelledby={`faq-button-${id}`}
-                      className={`overflow-hidden transition-all duration-300 ${
-                        isOpen ? "max-h-[32rem] opacity-100" : "max-h-0 opacity-0"
-                      }`}
-                    >
-                      <div className="px-5 pb-5">
-                        <div className="border-line border-t pt-4">
-                          <p className="text-sm leading-relaxed text-gray-400 md:text-base">
-                            {faq.answer}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          ))}
+                <div
+                  id={`faq-panel-${id}`}
+                  role="region"
+                  aria-labelledby={`faq-button-${id}`}
+                  className={`overflow-hidden transition-all duration-300 ${
+                    isOpen ? "max-h-[32rem] opacity-100" : "max-h-0 opacity-0"
+                  }`}
+                >
+                  <p className="text-haze max-w-[68ch] px-5 pb-5 text-[0.95rem] leading-relaxed">
+                    {faq.answer}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </Container>
     </div>

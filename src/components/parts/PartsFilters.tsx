@@ -2,6 +2,11 @@
 
 import Link from "next/link";
 import { useRef } from "react";
+import {
+  ArrowCounterClockwise,
+  CaretDown,
+  SlidersHorizontal,
+} from "@phosphor-icons/react/dist/ssr";
 import type { FilterOptions, PartFilters } from "@/lib/parts/types";
 import PartTypePicker from "./PartTypePicker";
 
@@ -65,7 +70,7 @@ export default function PartsFilters({
     <form
       /*
         Remounted whenever the filters in the URL change. The selects are
-        uncontrolled and "Reset Filters" is a client-side link, so without this
+        uncontrolled and "Reset filters" is a client-side link, so without this
         the results reset while the boxes went on showing the old make.
       */
       key={[
@@ -82,8 +87,10 @@ export default function PartsFilters({
     >
       {query && <input type="hidden" name="q" value={query} />}
 
-      <h2 className="mb-6 flex items-center gap-2 text-xl font-bold text-white">
-        <span className="bg-brand h-6 w-1 rounded-full" />
+      <h2 className="font-display mb-6 flex items-center gap-3 text-lg font-semibold tracking-tight text-white">
+        <span className="bg-brand/15 text-brand-text rounded-control inline-flex h-10 w-10 items-center justify-center">
+          <SlidersHorizontal size={20} weight="duotone" aria-hidden="true" />
+        </span>
         Filters
       </h2>
 
@@ -119,18 +126,19 @@ export default function PartsFilters({
         />
       </div>
 
-      <div className="mt-8 space-y-3">
+      <div className="mt-7 space-y-2.5">
         <button
           type="submit"
-          className="bg-brand hover:bg-brand-hover focus:ring-brand focus:ring-offset-admin w-full rounded-xl py-3 font-semibold text-white transition-colors focus:ring-2 focus:ring-offset-2 focus:outline-none"
+          className="bg-brand hover:bg-brand-hover focus-visible:ring-brand focus-visible:ring-offset-night-raised rounded-control inline-flex h-11 w-full items-center justify-center px-5 text-sm font-semibold text-white transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none active:translate-y-px"
         >
-          Apply Filters
+          Apply filters
         </button>
         <Link
           href="/products"
-          className="focus:ring-offset-admin block w-full rounded-xl border-line border bg-tile py-3 text-center font-semibold text-gray-300 transition-colors hover:border-white/25 hover:text-white focus:ring-2 focus:ring-gray-600 focus:ring-offset-2 focus:outline-none"
+          className="focus-visible:ring-offset-night-raised rounded-control inline-flex h-11 w-full items-center justify-center gap-2 bg-white/[0.07] px-5 text-sm font-semibold text-white transition-colors hover:bg-white/[0.13] focus-visible:ring-2 focus-visible:ring-white/40 focus-visible:ring-offset-2 focus-visible:outline-none"
         >
-          Reset Filters
+          <ArrowCounterClockwise size={16} weight="bold" aria-hidden="true" />
+          Reset filters
         </Link>
       </div>
     </form>
@@ -160,25 +168,38 @@ function Select({
     <div>
       <label
         htmlFor={`filter-${name}`}
-        className="mb-2 block text-xs font-semibold tracking-wider text-gray-400 uppercase"
+        className="text-haze mb-2 block text-[13px] font-medium"
       >
         {label}
       </label>
-      <select
-        id={`filter-${name}`}
-        name={name}
-        defaultValue={value}
-        disabled={empty}
-        onChange={onChange}
-        className="focus:border-brand focus:ring-brand w-full cursor-pointer appearance-none rounded-xl border-line border bg-tile px-4 py-3 text-sm text-white transition-colors focus:ring-1 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
-      >
-        <option value="">{placeholder}</option>
-        {options.map((option) => (
-          <option key={option} value={option}>
-            {option}
-          </option>
-        ))}
-      </select>
+      {/*
+        `appearance-none` removes the browser's own arrow so the box matches
+        the other fields, so the caret is drawn back in. Without it nothing
+        said these were dropdowns rather than read-only boxes.
+      */}
+      <div className="relative">
+        <select
+          id={`filter-${name}`}
+          name={name}
+          defaultValue={value}
+          disabled={empty}
+          onChange={onChange}
+          className="focus:border-brand focus:ring-brand rounded-control border-night-line bg-field h-11 w-full cursor-pointer appearance-none border pr-10 pl-4 text-sm text-white transition-colors focus:ring-1 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          <option value="">{placeholder}</option>
+          {options.map((option) => (
+            <option key={option} value={option}>
+              {option}
+            </option>
+          ))}
+        </select>
+        <CaretDown
+          size={14}
+          weight="bold"
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-gray-500"
+        />
+      </div>
     </div>
   );
 }

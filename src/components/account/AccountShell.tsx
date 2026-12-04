@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SignOut } from "@phosphor-icons/react/dist/ssr";
 import { signOut } from "@/app/actions/auth";
 import type { Account } from "@/lib/auth/accounts";
 
@@ -74,14 +75,14 @@ export default function AccountShell({
   const groups = GROUPS.filter((group) => account.isAdmin || !group.adminOnly);
 
   return (
-    <div className="bg-admin min-h-screen text-white">
+    <div className="bg-night font-body min-h-screen text-white">
       <div className="mx-auto flex w-full max-w-[1280px] flex-col lg:flex-row">
-        <aside className="border-line w-full flex-shrink-0 border-b p-6 lg:w-72 lg:border-r lg:border-b-0 lg:p-8">
+        <aside className="border-night-line w-full flex-shrink-0 border-b p-6 lg:w-72 lg:border-r lg:border-b-0 lg:p-8">
           <div className="lg:sticky lg:top-24">
-            <p className="mb-1 text-xs font-semibold tracking-[0.22em] text-gray-500 uppercase">
+            <p className="text-haze mb-1 text-sm">
               Signed in as
             </p>
-            <p className="mb-8 truncate text-lg font-extrabold tracking-tight">
+            <p className="font-display mb-8 truncate text-xl font-semibold tracking-[-0.02em]">
               {account.name}
             </p>
 
@@ -89,7 +90,7 @@ export default function AccountShell({
               {groups.map((group) => (
                 <div key={group.heading}>
                   {groups.length > 1 && (
-                    <p className="mb-2 px-4 text-[11px] font-semibold tracking-[0.22em] text-gray-600 uppercase">
+                    <p className="text-haze mb-2 px-4 text-sm font-semibold">
                       {group.heading}
                     </p>
                   )}
@@ -103,8 +104,8 @@ export default function AccountShell({
                             aria-current={current ? "page" : undefined}
                             className={
                               current
-                                ? "bg-brand block rounded-xl px-4 py-2.5 text-sm font-semibold text-white"
-                                : "block rounded-xl px-4 py-2.5 text-sm font-medium text-gray-300 transition-colors hover:bg-white/5 hover:text-white"
+                                ? "bg-brand rounded-control block px-4 py-2.5 text-sm font-semibold text-white"
+                                : "rounded-control block px-4 py-2.5 text-sm font-medium text-gray-300 transition-colors hover:bg-white/[0.07] hover:text-white"
                             }
                           >
                             {item.label}
@@ -117,11 +118,12 @@ export default function AccountShell({
               ))}
             </nav>
 
-            <form action={signOut} className="border-line mt-6 border-t pt-6">
+            <form action={signOut} className="border-night-line mt-6 border-t pt-6">
               <button
                 type="submit"
-                className="w-full rounded-xl border-line border px-4 py-2.5 text-sm font-semibold text-gray-300 transition-colors hover:border-white/25 hover:text-white"
+                className="rounded-control flex h-11 w-full items-center justify-center gap-2 bg-white/[0.07] px-5 text-sm font-semibold text-white transition-colors hover:bg-white/[0.13]"
               >
+                <SignOut size={16} weight="bold" aria-hidden="true" />
                 Sign out
               </button>
             </form>
@@ -130,7 +132,7 @@ export default function AccountShell({
 
         <main className="min-w-0 flex-1 p-6 lg:p-10">
           <header className="mb-8 flex flex-wrap items-center justify-between gap-4">
-            <h1 className="text-2xl font-extrabold tracking-tight md:text-3xl">
+            <h1 className="font-display text-[clamp(2rem,3.3vw,2.8rem)] leading-[1.08] font-semibold tracking-[-0.03em]">
               {title}
             </h1>
             {action}
@@ -163,14 +165,16 @@ export function StatCard({
   }[tone];
 
   return (
-    <div className="border-line bg-card rounded-2xl border p-5">
-      <p className="text-[11px] font-semibold tracking-[0.18em] text-gray-500 uppercase">
+    <div className="border-night-line bg-night-raised rounded-tile border p-5 md:p-6">
+      <p className="text-haze text-sm font-medium">
         {label}
       </p>
-      <p className={`mt-2 text-2xl font-extrabold tabular-nums ${valueColour}`}>
+      <p
+        className={`font-display mt-2 text-2xl font-semibold tracking-[-0.02em] tabular-nums ${valueColour}`}
+      >
         {value}
       </p>
-      {hint && <p className="mt-1 text-xs text-gray-500">{hint}</p>}
+      {hint && <p className="text-haze mt-1 text-xs">{hint}</p>}
     </div>
   );
 }

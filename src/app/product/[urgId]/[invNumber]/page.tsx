@@ -1,5 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import {
+  ArrowRight,
+  Camera,
+  Car,
+  Check,
+  Info,
+  MagnifyingGlass,
+  Phone,
+  Plus,
+  ShieldCheck,
+  Truck,
+} from "@phosphor-icons/react/dist/ssr";
+import type { Icon } from "@phosphor-icons/react";
 import { notFound } from "next/navigation";
 import JsonLd from "@/components/JsonLd";
 import Container from "@/components/layout/Container";
@@ -161,7 +174,7 @@ export default async function ProductPage({ params }: { params: Params }) {
   const related = relatedParts(part, parts);
 
   return (
-    <div className="bg-admin min-h-screen text-white">
+    <div className="bg-night font-body min-h-screen text-white">
       <JsonLd
         data={breadcrumbSchema([
           { name: "Home", path: "/" },
@@ -252,7 +265,7 @@ export default async function ProductPage({ params }: { params: Params }) {
         width: the picture is what somebody is here to look at, so it takes the
         room and the details column is sized to its content.
       */}
-      <Container className="flex flex-col gap-8 py-10 lg:flex-row lg:gap-10">
+      <Container className="flex flex-col gap-8 py-10 lg:flex-row lg:gap-12 lg:py-14">
         <div className="min-w-0 flex-1">
           <PartGallery images={images} name={name} />
           {/*
@@ -274,16 +287,16 @@ export default async function ProductPage({ params }: { params: Params }) {
             in the right place. It used to be four rows down a grey table.
           */}
           {vehicle && (
-            <p className="text-brand-text mb-2 text-xs font-semibold tracking-[0.18em] uppercase">
+            <p className="text-brand-text mb-3 text-sm font-semibold">
               {vehicle}
             </p>
           )}
 
-          <h1 className="mb-5 text-2xl leading-tight font-extrabold tracking-tight text-balance break-words md:text-3xl">
+          <h1 className="font-display mb-6 text-[clamp(2rem,3.3vw,2.8rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-balance break-words">
             {name}
           </h1>
 
-          <div className="border-line bg-card rounded-2xl border p-6">
+          <div className="border-night-line bg-night-raised rounded-tile border p-6">
             {/*
               First in the box, before the price and the button, so nobody
               pays expecting a part to leave today that is still on the car.
@@ -308,15 +321,15 @@ export default async function ProductPage({ params }: { params: Params }) {
 
             {sellable ? (
               <>
-                <p className="text-3xl font-extrabold tabular-nums text-white md:text-4xl">
+                <p className="font-display text-[2.4rem] leading-none font-semibold tracking-[-0.03em] text-white tabular-nums">
                   {formatPrice(part.price)}
                 </p>
-                <p className="mt-1 mb-5 text-xs text-gray-500">
+                <p className="text-haze mt-2.5 mb-5 text-[13px]">
                   Delivery calculated at checkout, or collect from Berkeley Vale
                 </p>
 
                 <AddToCartButton
-                  className="bg-brand hover:bg-brand-hover w-full rounded-xl px-6 py-3.5 text-base font-semibold text-white transition-colors"
+                  className="bg-brand hover:bg-brand-hover rounded-control inline-flex h-12 w-full items-center justify-center gap-2 px-6 text-[0.95rem] font-semibold text-white transition-colors active:translate-y-px"
                   line={{
                     urgId: String(part.urgId),
                     invNumber: String(part.invNumber),
@@ -334,7 +347,7 @@ export default async function ProductPage({ params }: { params: Params }) {
               </>
             ) : (
               <>
-                <p className="text-2xl font-extrabold text-white md:text-3xl">
+                <p className="font-display text-[1.9rem] leading-tight font-semibold tracking-[-0.03em] text-white">
                   Price on request
                 </p>
                 {/*
@@ -343,7 +356,7 @@ export default async function ProductPage({ params }: { params: Params }) {
                   customer's, and reads as a yard that does not know its own
                   stock.
                 */}
-                <p className="mt-1 mb-5 text-xs text-gray-500">
+                <p className="text-haze mt-2.5 mb-5 text-[13px] leading-relaxed">
                   We have this one in the yard. Call us or send a request and we
                   will price it for you, quoting stock{" "}
                   {part.stockNo ?? "number"}.
@@ -351,8 +364,9 @@ export default async function ProductPage({ params }: { params: Params }) {
 
                 <a
                   href={`tel:${site.contact.phoneE164}`}
-                  className="bg-brand hover:bg-brand-hover mb-3 block w-full rounded-xl px-6 py-3.5 text-center text-base font-semibold text-white transition-colors"
+                  className="bg-brand hover:bg-brand-hover rounded-control mb-2.5 inline-flex h-12 w-full items-center justify-center gap-2 px-6 text-[0.95rem] font-semibold text-white transition-colors active:translate-y-px"
                 >
+                  <Phone size={18} weight="bold" aria-hidden="true" />
                   Call {site.contact.phone}
                 </a>
 
@@ -373,10 +387,14 @@ export default async function ProductPage({ params }: { params: Params }) {
               press the button, on three lines rather than in three tall boxes
               further down the page.
             */}
-            <ul className="border-line mt-5 space-y-2.5 border-t pt-5 text-sm text-gray-400">
-              <Assurance>3 month parts warranty</Assurance>
-              <Assurance>Ships Australia-wide, or pick up free</Assurance>
-              <Assurance>Inspected before it leaves the yard</Assurance>
+            <ul className="border-night-line text-haze mt-6 space-y-3 border-t pt-5 text-[0.9rem]">
+              <Assurance icon={ShieldCheck}>3 month parts warranty</Assurance>
+              <Assurance icon={Truck}>
+                Ships Australia-wide, or pick up free
+              </Assurance>
+              <Assurance icon={MagnifyingGlass}>
+                Inspected before it leaves the yard
+              </Assurance>
             </ul>
           </div>
 
@@ -385,7 +403,7 @@ export default async function ProductPage({ params }: { params: Params }) {
             between rows do the same job as a border round the whole thing
             without making it look like a form.
           */}
-          <dl className="divide-line border-line mt-4 divide-y rounded-2xl border px-5 text-sm">
+          <dl className="divide-night-line border-night-line bg-night-raised rounded-tile mt-3 divide-y border px-6 py-1.5 text-[0.9rem]">
             <Row label="Make" value={orNotRecorded(part.manufacturer)} />
             <Row label="Model" value={orNotRecorded(part.model)} />
             <Row label="Fits" value={yearLabel(part)} />
@@ -402,70 +420,95 @@ export default async function ProductPage({ params }: { params: Params }) {
         </div>
       </Container>
 
-      <Container className="pb-4">
-        {/*
-          The description leads, and the warranty and shipping sit beside it.
+      {/*
+        The one light band on the page, the way the home page alternates
+        grounds. It marks the change from buying (photos, price, button) to
+        reading (description and terms), and gives the long dark page a break
+        before the related parts.
+      */}
+      <section className="bg-snow text-night py-14 md:py-20">
+        <Container>
+          {/*
+            The description leads, and the warranty and shipping sit beside it.
 
-          These were three boxes of equal weight across the page, which said the
-          terms mattered as much as the part. They are identical on all 32,000
-          parts; the description is the only thing on this page that is about
-          the part in front of you.
-        */}
-        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-          <section>
-            <h2 className="mb-4 text-lg font-bold text-white">
-              About this part
-            </h2>
-            <p className="text-base leading-relaxed whitespace-pre-wrap text-gray-300">
-              {description ||
-                `${name}.${
-                  part.longIcYear?.length
-                    ? ` Fits ${part.longIcYear.join(", ")}.`
-                    : ""
-                }`}
-            </p>
-            {part.comments && part.comments !== description && (
-              <p className="border-line mt-4 border-t pt-4 text-sm text-gray-400">
-                <span className="font-semibold text-gray-300">
-                  From the yard:{" "}
-                </span>
-                {part.comments}
+            These were three boxes of equal weight across the page, which said
+            the terms mattered as much as the part. They are identical on all
+            32,000 parts; the description is the only thing on this page that is
+            about the part in front of you.
+          */}
+          <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-6">
+            <div className="border-snow-line rounded-tile border bg-white p-6 sm:p-8">
+              <span className="bg-brand/10 text-brand rounded-control mb-5 inline-flex h-10 w-10 items-center justify-center">
+                <Info size={20} weight="duotone" aria-hidden="true" />
+              </span>
+              <h2 className="font-display mb-3 text-[clamp(1.5rem,2vw,1.8rem)] leading-[1.08] font-semibold tracking-[-0.03em]">
+                About this part
+              </h2>
+              <p className="text-graphite max-w-[68ch] text-[0.95rem] leading-relaxed whitespace-pre-wrap">
+                {description ||
+                  `${name}.${
+                    part.longIcYear?.length
+                      ? ` Fits ${part.longIcYear.join(", ")}.`
+                      : ""
+                  }`}
               </p>
-            )}
-          </section>
+              {part.comments && part.comments !== description && (
+                <p className="border-snow-line text-graphite mt-5 max-w-[68ch] border-t pt-5 text-[0.9rem] leading-relaxed">
+                  <span className="text-night font-semibold">
+                    From the yard:{" "}
+                  </span>
+                  {part.comments}
+                </p>
+              )}
+            </div>
 
-          <div className="space-y-4">
-            <Terms
-              title="Warranty"
-              intro={WARRANTY.intro}
-              points={WARRANTY.points}
-            />
-            <Terms
-              title="Shipping and handling"
-              intro={SHIPPING.intro}
-              points={SHIPPING.points}
-            />
+            <div className="space-y-2">
+              <Terms
+                title="Warranty"
+                intro={WARRANTY.intro}
+                points={WARRANTY.points}
+              />
+              <Terms
+                title="Shipping and handling"
+                intro={SHIPPING.intro}
+                points={SHIPPING.points}
+              />
+            </div>
           </div>
-        </div>
-      </Container>
+        </Container>
+      </section>
 
       {related.length > 0 && (
-        <Container className="py-12">
-          <h2 className="mb-6 text-2xl font-extrabold tracking-tight text-white md:text-3xl">
-            More from the same vehicle
-          </h2>
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {related.map((other) => (
-              <PartCard key={partKey(other) ?? other.stockNo} part={other} />
-            ))}
-          </div>
-          <Link
-            href={`/products?make=${encodeURIComponent(part.manufacturer ?? "")}`}
-            className="text-brand-text mt-6 inline-block font-semibold hover:underline"
-          >
-            See every {part.manufacturer ?? "matching"} part we hold
-          </Link>
-        </Container>
+        <section className="py-14 md:py-20">
+          <Container>
+            {/*
+              The heading on the left and the way out on the right, the way
+              the home page sets a section over a row of cards.
+            */}
+            <div className="mb-9 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+              <h2 className="font-display text-[clamp(1.7rem,2.5vw,2.2rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-white">
+                More from the same vehicle
+              </h2>
+              <Link
+                href={`/products?make=${encodeURIComponent(part.manufacturer ?? "")}`}
+                className="group text-brand-text inline-flex items-center gap-1.5 text-sm font-semibold"
+              >
+                See every {part.manufacturer ?? "matching"} part we hold
+                <ArrowRight
+                  size={14}
+                  weight="bold"
+                  aria-hidden="true"
+                  className="transition-transform group-hover:translate-x-0.5"
+                />
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {related.map((other) => (
+                <PartCard key={partKey(other) ?? other.stockNo} part={other} />
+              ))}
+            </div>
+          </Container>
+        </section>
       )}
     </div>
   );
@@ -489,25 +532,23 @@ function Terms({
   points: readonly string[];
 }) {
   return (
-    <details className="border-line bg-card group rounded-2xl border open:pb-5">
-      <summary className="flex cursor-pointer items-center justify-between gap-4 p-5 text-sm font-bold text-white">
+    <details className="home-faq border-snow-line rounded-control border bg-white transition-colors open:border-gray-300 open:pb-5">
+      <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 px-5 py-4 text-[0.98rem] font-medium">
         {title}
-        <svg
-          viewBox="0 0 24 24"
-          className="h-4 w-4 shrink-0 text-gray-500 transition-transform group-open:rotate-180"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={2.5}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M6 9l6 6 6-6" />
-        </svg>
+        <span className="bg-snow flex h-8 w-8 shrink-0 items-center justify-center rounded-full">
+          <Plus
+            size={16}
+            weight="bold"
+            aria-hidden="true"
+            className="home-faq-mark transition-transform duration-200"
+          />
+        </span>
       </summary>
 
       <div className="px-5">
-        <p className="mb-3 text-sm leading-relaxed text-gray-300">{intro}</p>
+        <p className="text-graphite mb-3 text-[0.9rem] leading-relaxed">
+          {intro}
+        </p>
         <Points points={points} />
       </div>
     </details>
@@ -517,16 +558,13 @@ function Terms({
 /** One line of the specification. Label left, value right, on its own row. */
 function Row({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-baseline justify-between gap-4 py-2.5">
-      <dt className="shrink-0 text-gray-500">{label}</dt>
-      <dd className="text-right font-medium break-words text-gray-200">
-        {value}
-      </dd>
+    <div className="flex items-baseline justify-between gap-4 py-3">
+      <dt className="text-haze shrink-0">{label}</dt>
+      <dd className="text-right font-medium break-words text-white">{value}</dd>
     </div>
   );
 }
 
-/** One reassurance in the buy panel: a tick, then the words. */
 /** A short, quiet note about this particular listing. */
 function Notice({
   icon,
@@ -536,49 +574,43 @@ function Notice({
   children: React.ReactNode;
 }) {
   return (
-    <p className="border-line bg-tile mt-3 flex items-start gap-2.5 rounded-xl border px-4 py-3 text-sm leading-relaxed text-gray-300">
-      <svg
-        viewBox="0 0 24 24"
-        className="text-brand-text mt-0.5 h-4 w-4 shrink-0"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={2}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        {icon === "car" ? (
-          <>
-            <path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M3 17v-4l2-5h14l2 5v4" />
-            <path d="M3 13h18" />
-          </>
-        ) : (
-          <>
-            <path d="M4 8h3l2-3h6l2 3h3v11H4z" />
-            <circle cx="12" cy="13" r="3.5" />
-          </>
-        )}
-      </svg>
+    <p className="border-night-line rounded-control mt-3 flex items-start gap-3 border bg-white/[0.04] px-4 py-3 text-[0.9rem] leading-relaxed text-gray-300">
+      {icon === "car" ? (
+        <Car
+          size={18}
+          weight="duotone"
+          aria-hidden="true"
+          className="text-brand-text mt-0.5 shrink-0"
+        />
+      ) : (
+        <Camera
+          size={18}
+          weight="duotone"
+          aria-hidden="true"
+          className="text-brand-text mt-0.5 shrink-0"
+        />
+      )}
       <span>{children}</span>
     </p>
   );
 }
 
-function Assurance({ children }: { children: React.ReactNode }) {
+/** One reassurance in the buy panel: what it is about, then the words. */
+function Assurance({
+  icon: Glyph,
+  children,
+}: {
+  icon: Icon;
+  children: React.ReactNode;
+}) {
   return (
-    <li className="flex items-start gap-2.5">
-      <svg
-        viewBox="0 0 24 24"
-        className="text-brand-text mt-0.5 h-4 w-4 shrink-0"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={3}
-        strokeLinecap="round"
-        strokeLinejoin="round"
+    <li className="flex items-start gap-3">
+      <Glyph
+        size={18}
+        weight="duotone"
         aria-hidden="true"
-      >
-        <path d="M20 6L9 17l-5-5" />
-      </svg>
+        className="text-brand-text mt-px shrink-0"
+      />
       {children}
     </li>
   );
@@ -586,12 +618,15 @@ function Assurance({ children }: { children: React.ReactNode }) {
 
 function Points({ points }: { points: readonly string[] }) {
   return (
-    <ul className="space-y-2 text-sm text-gray-400">
+    <ul className="text-graphite space-y-2 text-[0.9rem] leading-relaxed">
       {points.map((point) => (
-        <li key={point} className="flex gap-2">
-          <span className="text-brand-text" aria-hidden="true">
-            +
-          </span>
+        <li key={point} className="flex gap-2.5">
+          <Check
+            size={15}
+            weight="bold"
+            aria-hidden="true"
+            className="text-brand mt-1 shrink-0"
+          />
           <span>{point}</span>
         </li>
       ))}

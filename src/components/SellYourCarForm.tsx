@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
+import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import {
   submitSaleOffer,
   type SaleOfferState,
@@ -20,11 +21,12 @@ import { useLeadOnSuccess } from "@/lib/analytics/useLeadOnSuccess";
  * request is in flight, with abuse handled server-side.
  */
 
-const LABEL =
-  "mb-2 block text-[11px] font-semibold tracking-wider text-gray-400 uppercase md:text-xs";
+/* Matches the contact form, so the two forms on the site read as one design:
+   plain-case labels, 14px fields on the darker field ground. */
+const LABEL = "text-haze mb-2 block text-[13px] font-medium";
 
 const FIELD =
-  "w-full rounded-xl border-line border bg-field px-4 py-3 text-white placeholder-gray-600 transition-colors focus:border-brand focus:outline-none";
+  "rounded-control bg-field border-night-line w-full border px-4 py-3 text-[0.95rem] text-white placeholder-gray-600 transition-colors focus:border-brand focus:outline-none";
 
 const INITIAL_STATE: SaleOfferState = { status: "idle" };
 
@@ -71,7 +73,7 @@ function SubmitButton() {
     <button
       type="submit"
       disabled={pending}
-      className="bg-brand hover:bg-brand-hover focus:ring-brand w-full rounded-xl px-8 py-4 text-lg font-bold text-white transition-colors focus:ring-2 focus:ring-offset-2 focus:ring-offset-card focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
+      className="group bg-brand hover:bg-brand-hover focus-visible:ring-brand focus-visible:ring-offset-night-raised rounded-control inline-flex h-12 w-full items-center justify-center gap-2 px-6 text-[0.95rem] font-semibold text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
     >
       {pending ? (
         <span className="flex items-center justify-center gap-2">
@@ -99,7 +101,15 @@ function SubmitButton() {
           Sending…
         </span>
       ) : (
-        "SUBMIT SALE OFFER"
+        <>
+          Submit sale offer
+          <ArrowRight
+            size={16}
+            weight="bold"
+            aria-hidden="true"
+            className="transition-transform group-hover:translate-x-0.5"
+          />
+        </>
       )}
     </button>
   );
@@ -128,16 +138,16 @@ export default function SellYourCarForm() {
 
   return (
     <form action={handleAction} noValidate>
-      <div className="border-line bg-card rounded-2xl border">
-        <div className="p-6 md:p-8 lg:p-10">
+      <div className="border-night-line bg-night-raised rounded-tile border text-white">
+        <div className="p-5 sm:p-7">
           {state.status !== "idle" && state.message && (
             <div
               role="status"
               aria-live="polite"
-              className={`mb-6 rounded-xl border px-4 py-3 text-sm font-semibold ${
+              className={`rounded-control mb-6 border px-4 py-3 text-sm font-semibold ${
                 state.status === "success"
                   ? "border-green-500/40 bg-green-500/10 text-green-200"
-                  : "border-brand/40 bg-[#1a0d10] text-gray-100"
+                  : "border-brand/40 bg-brand/10 text-gray-100"
               }`}
             >
               {state.message}
@@ -225,11 +235,11 @@ export default function SellYourCarForm() {
 
             <fieldset>
               <legend className={LABEL}>Drivable</legend>
-              <div className="flex items-center gap-6">
+              <div className="flex items-center gap-3">
                 {(["yes", "no"] as const).map((value) => (
                   <label
                     key={value}
-                    className="flex cursor-pointer items-center gap-2 text-white"
+                    className="rounded-control border-night-line bg-field has-[:checked]:border-brand flex h-11 cursor-pointer items-center gap-2.5 border px-4 text-[0.95rem] text-white transition-colors"
                   >
                     <input
                       type="radio"

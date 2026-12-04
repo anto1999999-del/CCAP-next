@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Check, ShoppingCartSimple } from "@phosphor-icons/react/dist/ssr";
 import { useCart } from "@/lib/cart/CartProvider";
 import type { CartLine } from "@/lib/cart/types";
 
@@ -34,7 +35,16 @@ export default function AddToCartButton({
       }}
       className={className}
     >
-      <span aria-live="polite">{added ? "Added to cart" : "Add to Cart"}</span>
+      {/*
+        The icon changes with the words, so the confirmation can be seen at a
+        glance as well as read. The caller's class lays the two out in a row.
+      */}
+      {added ? (
+        <Check size={16} weight="bold" aria-hidden="true" />
+      ) : (
+        <ShoppingCartSimple size={16} weight="bold" aria-hidden="true" />
+      )}
+      <span aria-live="polite">{added ? "Added to cart" : "Add to cart"}</span>
     </button>
   );
 }

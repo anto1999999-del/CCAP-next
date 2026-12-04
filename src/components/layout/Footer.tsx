@@ -1,5 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
+import {
+  Clock,
+  EnvelopeSimple,
+  FacebookLogo,
+  InstagramLogo,
+  MapPin,
+  Phone,
+} from "@phosphor-icons/react/dist/ssr";
+import type { Icon } from "@phosphor-icons/react";
 import { MAKE_PAGES } from "@/lib/content/make-pages";
 import { PART_CATEGORIES } from "@/lib/content/part-categories";
 import { site } from "@/lib/site";
@@ -59,158 +68,133 @@ const PAYMENT_METHODS = [
   { src: "/images/express.webp", alt: "American Express" },
 ] as const;
 
-const PROFILES = [
+/**
+ * Where else the yard trades. Facebook and Instagram get drawn icons; the
+ * marketplaces have no icon of their own, so their logos are shown in white
+ * inside the same round-cornered chip and take their colour back on hover.
+ * Every chip is the same size, which is what makes the row read as one set.
+ */
+type Profile = {
+  href: string;
+  label: string;
+} & ({ Glyph: Icon } | { src: string; width: number; height: number });
+
+const PROFILES: readonly Profile[] = [
   {
     href: "https://www.facebook.com/marketplace/profile/61555589287454/",
-    src: "/images/facebook.webp",
-    alt: "Central Coast Auto Parts on Facebook",
-    width: 40,
-    height: 40,
-    className: "w-9",
+    label: "Central Coast Auto Parts on Facebook",
+    Glyph: FacebookLogo,
   },
   {
     href: "https://www.instagram.com/centralcoastautoparts/",
-    src: "/images/insta.webp",
-    alt: "Central Coast Auto Parts on Instagram",
-    width: 40,
-    height: 40,
-    className: "w-9",
+    label: "Central Coast Auto Parts on Instagram",
+    Glyph: InstagramLogo,
   },
   {
     href: "https://www.gumtree.com.au/web/s-user/1499623032693",
+    label: "Central Coast Auto Parts on Gumtree",
     src: "/images/kiss.webp",
-    alt: "Central Coast Auto Parts on Gumtree",
     width: 80,
     height: 40,
-    className: "w-20",
   },
   {
     href: "https://www.ebay.com.au/str/centralcoastautopartsaus",
+    label: "Central Coast Auto Parts on eBay",
     src: "/images/ebay.webp",
-    alt: "Central Coast Auto Parts on eBay",
     width: 68,
     height: 42,
-    className: "w-16",
   },
   {
     href: "https://www.partscheck.com.au/global/index.php",
+    label: "partscheck.com.au",
     src: "/images/partscheck_logo.png",
-    alt: "partscheck.com.au",
     width: 68,
     height: 34,
-    className: "w-16",
   },
   {
     href: "https://app.repairconnection.com/",
+    label: "Repair Connection",
     src: "/images/repairconnection.svg",
-    alt: "Repair Connection",
     width: 34,
     height: 34,
-    className: "w-9",
   },
-] as const;
+];
 
-/** A column heading with the brand accent under it, used across the footer. */
+/** A column heading, quiet so the links carry the column. */
 function ColumnHeading({ children }: { children: string }) {
-  return (
-    <div className="mb-5">
-      <h4 className="text-xs font-bold tracking-[0.14em] text-white uppercase">
-        {children}
-      </h4>
-      <span className="bg-brand mt-2 block h-[3px] w-8 rounded-full" />
-    </div>
-  );
+  return <h4 className="mb-4 text-sm font-semibold text-white">{children}</h4>;
 }
 
-/** A footer link with a chevron that slides in on hover. */
+/** A footer link. */
 function FooterLink({ href, label }: { href: string; label: string }) {
   return (
     <li>
       <Link
         href={href}
-        className="group inline-flex items-center gap-1 text-gray-400 transition-colors hover:text-white"
+        className="text-haze inline-block py-0.5 transition-colors hover:text-white"
       >
-        <span
-          aria-hidden="true"
-          className="text-brand w-0 overflow-hidden opacity-0 transition-all duration-200 group-hover:w-2.5 group-hover:opacity-100"
-        >
-          ›
-        </span>
         {label}
       </Link>
     </li>
   );
 }
 
-function BrandBlock() {
-  const { contact, address, hours } = site;
+function ContactRow({
+  Glyph,
+  children,
+}: {
+  Glyph: Icon;
+  children: React.ReactNode;
+}) {
   return (
-    <div className="text-center sm:text-left">
+    <li className="flex items-start gap-3">
+      <Glyph
+        size={18}
+        weight="duotone"
+        aria-hidden="true"
+        className="text-brand-text mt-0.5 shrink-0"
+      />
+      <span>{children}</span>
+    </li>
+  );
+}
+
+function BrandBlock() {
+  const { contact, address } = site;
+  return (
+    <div>
       <Image
         src="/images/darklogo.png"
         alt={site.name}
         width={210}
         height={66}
-        className="mx-auto mb-5 h-14 w-auto object-contain sm:mx-0"
+        className="mb-5 h-12 w-auto object-contain"
       />
 
-      <p className="mb-6 max-w-xs text-sm leading-relaxed text-gray-400">
+      <p className="text-haze mb-6 max-w-xs leading-relaxed">
         Quality second-hand car parts, inspected and warranted, shipped
         Australia-wide from our yard in Berkeley Vale NSW.
       </p>
 
-      <ul className="space-y-3 text-sm text-gray-300">
-        <li className="flex items-start justify-center gap-2.5 sm:justify-start">
-          <Image
-            src="/icons/map.svg"
-            alt=""
-            width={18}
-            height={18}
-            className="mt-0.5 h-[18px] w-[18px] flex-shrink-0"
-          />
-          <span>{address.displayLine}</span>
-        </li>
-        <li className="flex items-start justify-center gap-2.5 sm:justify-start">
-          <Image
-            src="/icons/clock.svg"
-            alt=""
-            width={18}
-            height={18}
-            className="mt-0.5 h-[18px] w-[18px] flex-shrink-0"
-          />
-          <span>{hours.displayLine}</span>
-        </li>
-        <li className="flex items-center justify-center gap-2.5 sm:justify-start">
-          <Image
-            src="/icons/call.svg"
-            alt=""
-            width={18}
-            height={18}
-            className="h-[18px] w-[18px] flex-shrink-0"
-          />
+      <ul className="space-y-3 text-gray-300">
+        <ContactRow Glyph={MapPin}>{address.displayLine}</ContactRow>
+        <ContactRow Glyph={Clock}>
+          Mon to Fri 8 am to 5 pm, Sat 9 am to 2 pm
+        </ContactRow>
+        <ContactRow Glyph={Phone}>
           <a
             href={`tel:${contact.phoneE164}`}
             data-phone-location="footer"
-            className="font-semibold text-white hover:text-brand-text"
+            className="font-semibold text-white hover:underline"
           >
             {contact.phone}
           </a>
-        </li>
-        <li className="flex items-center justify-center gap-2.5 sm:justify-start">
-          <Image
-            src="/icons/email.svg"
-            alt=""
-            width={18}
-            height={18}
-            className="h-[18px] w-[18px] flex-shrink-0"
-          />
-          <a
-            href={`mailto:${contact.email}`}
-            className="break-all hover:text-brand-text"
-          >
+        </ContactRow>
+        <ContactRow Glyph={EnvelopeSimple}>
+          <a href={`mailto:${contact.email}`} className="break-all hover:text-white">
             {contact.email}
           </a>
-        </li>
+        </ContactRow>
       </ul>
 
       <p className="mt-5 text-xs text-gray-500">
@@ -222,10 +206,10 @@ function BrandBlock() {
 
 export default function Footer() {
   return (
-    <div className="bg-card text-white">
+    <div className="bg-night font-body text-white">
       <HelpBand />
 
-      <Container className="py-14 text-sm">
+      <Container className="pt-4 pb-12 text-sm">
         <div className="grid grid-cols-2 gap-x-8 gap-y-10 lg:grid-cols-12 lg:gap-12">
           <div className="col-span-2 lg:col-span-4">
             <BrandBlock />
@@ -276,49 +260,46 @@ export default function Footer() {
           </nav>
         </div>
 
-        {/* Payments and social profiles, on their own bordered strip. */}
-        <div className="border-line mt-12 flex flex-col items-center gap-6 border-t pt-8 md:flex-row md:justify-between">
-          <div className="flex items-center gap-3">
-            <span className="text-xs font-semibold tracking-wide text-gray-500 uppercase">
-              We accept
-            </span>
-            <div className="flex items-center gap-3">
-              {PAYMENT_METHODS.map(({ src, alt }) => (
-                <Image
-                  key={alt}
-                  src={src}
-                  alt={alt}
-                  width={40}
-                  height={26}
-                  className="h-6 w-auto"
-                />
-              ))}
-            </div>
+        {/* Payments and profiles, on their own ruled strip. */}
+        <div className="border-night-line mt-12 flex flex-col gap-6 border-t pt-8 md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="text-xs text-gray-500">We accept</span>
+            {PAYMENT_METHODS.map(({ src, alt }) => (
+              <Image
+                key={alt}
+                src={src}
+                alt={alt}
+                width={40}
+                height={26}
+                className="h-6 w-auto"
+              />
+            ))}
           </div>
 
-          <div className="flex items-center gap-5">
-            <span className="text-xs font-semibold tracking-wide text-gray-500 uppercase">
-              Find us
-            </span>
-            <div className="flex items-center gap-4">
-              {PROFILES.map(({ href, src, alt, width, height, className }) => (
-                <a
-                  key={href}
-                  href={href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="opacity-80 transition-opacity hover:opacity-100"
-                >
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="mr-1 text-xs text-gray-500">Find us</span>
+            {PROFILES.map((profile) => (
+              <a
+                key={profile.href}
+                href={profile.href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={profile.label}
+                className="group border-night-line rounded-control flex h-10 min-w-10 items-center justify-center border bg-white/[0.04] px-2.5 text-white transition-colors hover:border-white/25 hover:bg-white/[0.1]"
+              >
+                {"Glyph" in profile ? (
+                  <profile.Glyph size={19} weight="fill" aria-hidden="true" />
+                ) : (
                   <Image
-                    src={src}
-                    alt={alt}
-                    width={width}
-                    height={height}
-                    className={className}
+                    src={profile.src}
+                    alt=""
+                    width={profile.width}
+                    height={profile.height}
+                    className="h-[18px] w-auto brightness-0 invert transition-[filter] group-hover:filter-none"
                   />
-                </a>
-              ))}
-            </div>
+                )}
+              </a>
+            ))}
           </div>
         </div>
       </Container>
@@ -328,7 +309,7 @@ export default function Footer() {
         CSS, which it is in globals.css. Removing one without the other breaches
         their terms, keep the two together.
       */}
-      <div className="border-line bg-card border-t px-4 py-3 text-center text-[10px] text-gray-400">
+      <div className="border-night-line border-t px-4 py-4 text-center text-[11px] text-gray-500">
         &copy; {new Date().getFullYear()} {site.name}. This site is protected by
         reCAPTCHA and the Google{" "}
         <a

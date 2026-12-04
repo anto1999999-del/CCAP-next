@@ -2,6 +2,7 @@
 
 import { useActionState, useState } from "react";
 import { useFormStatus } from "react-dom";
+import { EnvelopeSimple } from "@phosphor-icons/react/dist/ssr";
 import {
   requestPartPrice,
   type PriceRequestState,
@@ -23,9 +24,9 @@ import { useLeadOnSuccess } from "@/lib/analytics/useLeadOnSuccess";
  * the specification down the page for the majority who only want to look.
  */
 
-const LABEL = "mb-1.5 block text-xs font-semibold tracking-wide text-gray-400";
+const LABEL = "text-haze mb-1.5 block text-[13px] font-medium";
 const FIELD =
-  "border-line bg-shell focus:border-brand w-full rounded-lg border px-3.5 py-2.5 text-sm text-white outline-none transition-colors placeholder:text-gray-600";
+  "border-night-line bg-field focus:border-brand rounded-control w-full border px-3.5 py-2.5 text-sm text-white outline-none transition-colors placeholder:text-gray-600";
 
 const INITIAL_STATE: PriceRequestState = { status: "idle" };
 
@@ -44,7 +45,7 @@ function SubmitButton() {
     <button
       type="submit"
       disabled={pending}
-      className="bg-brand hover:bg-brand-hover w-full rounded-xl px-6 py-3 text-sm font-semibold text-white transition-colors disabled:opacity-60"
+      className="bg-brand hover:bg-brand-hover rounded-control inline-flex h-11 w-full items-center justify-center px-5 text-sm font-semibold text-white transition-colors active:translate-y-px disabled:opacity-60"
     >
       {pending ? "Sending..." : "Send price request"}
     </button>
@@ -82,7 +83,7 @@ export default function PriceRequestForm({
       <div
         role="status"
         aria-live="polite"
-        className="rounded-xl border border-green-500/40 bg-green-500/10 px-4 py-3.5 text-sm font-semibold text-green-200"
+        className="rounded-control border border-green-500/40 bg-green-500/10 px-4 py-3.5 text-sm font-semibold text-green-400"
       >
         {state.message}
       </div>
@@ -94,8 +95,9 @@ export default function PriceRequestForm({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="border-line hover:border-brand w-full rounded-xl border px-6 py-3 text-sm font-semibold text-white transition-colors"
+        className="rounded-control inline-flex h-11 w-full items-center justify-center gap-2 bg-white/[0.07] px-5 text-sm font-semibold text-white transition-colors hover:bg-white/[0.13]"
       >
+        <EnvelopeSimple size={16} weight="bold" aria-hidden="true" />
         Request a price by email
       </button>
     );
@@ -115,15 +117,15 @@ export default function PriceRequestForm({
         <div
           role="status"
           aria-live="polite"
-          className="border-brand/40 rounded-lg border bg-[#1a0d10] px-4 py-3 text-sm font-semibold text-gray-100"
+          className="border-brand/40 bg-brand/10 rounded-control border px-4 py-3 text-sm font-semibold text-gray-100"
         >
           {state.message}
         </div>
       )}
 
-      <p className="text-xs leading-relaxed text-gray-500">
-        We will price <span className="text-gray-300">{itemName}</span> and come
-        straight back to you.
+      <p className="text-haze text-[13px] leading-relaxed">
+        We will price <span className="font-medium text-white">{itemName}</span>{" "}
+        and come straight back to you.
       </p>
 
       <div>

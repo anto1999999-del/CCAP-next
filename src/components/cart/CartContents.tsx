@@ -2,11 +2,14 @@
 
 import Link from "next/link";
 import {
-  LockClosedIcon,
-  MapPinIcon,
-  TruckIcon,
-  XMarkIcon,
-} from "@heroicons/react/24/outline";
+  ArrowLeft,
+  ArrowRight,
+  LockSimple,
+  MapPin,
+  Truck,
+  X,
+} from "@phosphor-icons/react/dist/ssr";
+import type { Icon } from "@phosphor-icons/react";
 import CheckoutSteps from "@/components/checkout/CheckoutSteps";
 import Container from "@/components/layout/Container";
 import PartThumbnail from "@/components/parts/PartThumbnail";
@@ -36,32 +39,40 @@ export default function CartContents() {
 
   if (lines.length === 0) {
     return (
-      <div className="bg-admin flex min-h-[60vh] flex-col items-center justify-center px-6 text-center text-white">
-        <h1 className="mb-3 text-3xl font-bold">Your cart is empty</h1>
-        <p className="mb-8 max-w-md text-sm text-gray-400">
+      <div className="bg-night flex min-h-[60vh] flex-col items-center justify-center px-6 py-14 text-center text-white">
+        <h1 className="font-display mb-3 text-[clamp(2rem,3.3vw,2.8rem)] leading-[1.08] font-semibold tracking-[-0.03em]">
+          Your cart is empty
+        </h1>
+        <p className="text-haze mb-8 max-w-md text-[0.95rem] leading-relaxed">
           Nothing put aside yet. We hold about 32,000 parts, so there is a fair
           chance we have what you are after.
         </p>
         <Link
           href="/products"
-          className="bg-brand hover:bg-brand-hover rounded-md px-6 py-3 font-semibold text-white transition-colors"
+          className="group bg-brand hover:bg-brand-hover rounded-control inline-flex h-11 items-center gap-2 px-5 text-sm font-semibold text-white transition-colors"
         >
           Browse parts
+          <ArrowRight
+            size={16}
+            weight="bold"
+            aria-hidden="true"
+            className="transition-transform group-hover:translate-x-0.5"
+          />
         </Link>
       </div>
     );
   }
 
   return (
-    <div className="bg-admin py-10 pb-16 text-white md:pb-24">
+    <div className="bg-night py-10 pb-16 text-white md:pb-20">
       <Container>
         <header className="mb-8">
           <CheckoutSteps current={1} />
           {/* One colour, like every other heading on the site. */}
-          <h1 className="text-2xl font-extrabold tracking-tight md:text-3xl">
+          <h1 className="font-display text-[clamp(2rem,3.3vw,2.8rem)] leading-[1.08] font-semibold tracking-[-0.03em]">
             Your cart
           </h1>
-          <p className="mt-2 text-sm text-gray-400 md:text-base">
+          <p className="text-haze mt-3 text-[0.95rem] leading-relaxed">
             {count} {count === 1 ? "item" : "items"}. Delivery is priced at
             checkout, once we know where it is going.
           </p>
@@ -69,8 +80,8 @@ export default function CartContents() {
 
         <div className="flex flex-col gap-8 lg:flex-row lg:items-start">
           <div className="min-w-0 flex-1">
-            <div className="border-line bg-card rounded-2xl border">
-              <div className="border-line hidden grid-cols-[1fr_6rem_2rem] gap-4 border-b px-6 py-4 text-xs font-bold tracking-wide text-gray-400 uppercase sm:grid">
+            <div className="border-night-line bg-night-raised rounded-tile border">
+              <div className="border-night-line text-haze hidden grid-cols-[1fr_6rem_2rem] gap-4 border-b px-6 py-4 text-sm font-semibold sm:grid">
                 <span>Part</span>
                 <span className="text-right">Price</span>
                 <span />
@@ -85,7 +96,7 @@ export default function CartContents() {
                     <li
                       key={`${line.urgId}-${line.invNumber}`}
                       className={`grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-3 p-5 sm:grid-cols-[1fr_6rem_2rem] sm:px-6 ${
-                        index > 0 ? "border-line border-t" : ""
+                        index > 0 ? "border-night-line border-t" : ""
                       }`}
                     >
                       <div className="col-span-2 flex min-w-0 items-center gap-4 sm:col-span-1">
@@ -97,11 +108,11 @@ export default function CartContents() {
                           <PartThumbnail
                             src={line.thumbnail ?? PART_IMAGE_PLACEHOLDER}
                             alt={line.itemName}
-                            className="bg-field border-line h-20 w-20 rounded-xl border object-cover transition hover:opacity-90"
+                            className="bg-field border-night-line rounded-control h-20 w-20 border object-cover transition hover:opacity-90"
                           />
                         </Link>
                         <div className="min-w-0">
-                          <h2 className="font-semibold md:text-lg">
+                          <h2 className="font-display text-base font-semibold tracking-[-0.01em] md:text-lg">
                             <Link
                               href={href}
                               className="hover:text-brand-text transition-colors"
@@ -110,7 +121,7 @@ export default function CartContents() {
                             </Link>
                           </h2>
                           {vehicle && (
-                            <p className="text-sm text-gray-400">{vehicle}</p>
+                            <p className="text-haze text-sm">{vehicle}</p>
                           )}
                           {line.stockNo && (
                             <p className="text-xs text-gray-500">
@@ -130,7 +141,7 @@ export default function CartContents() {
                         aria-label={`Remove ${line.itemName}`}
                         className="hover:text-brand-text flex justify-end text-gray-500 transition-colors"
                       >
-                        <XMarkIcon className="h-5 w-5" />
+                        <X size={20} aria-hidden="true" />
                       </button>
                     </li>
                   );
@@ -141,9 +152,10 @@ export default function CartContents() {
             <div className="mt-4 flex items-center justify-between gap-4 text-sm">
               <Link
                 href="/products"
-                className="font-semibold text-gray-300 transition-colors hover:text-white"
+                className="inline-flex items-center gap-1.5 font-semibold text-gray-300 transition-colors hover:text-white"
               >
-                &larr; Continue shopping
+                <ArrowLeft size={15} weight="bold" aria-hidden="true" />
+                Continue shopping
               </Link>
               {/*
                 Quiet, and it asks first. Emptying the cart had the same weight
@@ -163,8 +175,8 @@ export default function CartContents() {
           </div>
 
           <aside className="w-full lg:w-96 lg:shrink-0">
-            <div className="border-line bg-card rounded-2xl border p-6 md:p-7 lg:sticky lg:top-24">
-              <h2 className="mb-5 text-sm font-bold tracking-wide text-white uppercase">
+            <div className="border-night-line bg-night-raised rounded-tile border p-6 md:p-7 lg:sticky lg:top-24">
+              <h2 className="font-display mb-5 text-lg font-semibold tracking-[-0.01em] text-white">
                 Cart totals
               </h2>
 
@@ -185,26 +197,32 @@ export default function CartContents() {
                 twice under two different labels, which reads as though one of
                 them ought to be a different number.
               */}
-              <div className="border-line mt-4 flex items-center justify-between border-t pt-4">
+              <div className="border-night-line mt-4 flex items-center justify-between border-t pt-4">
                 <p className="text-base font-semibold">Total so far</p>
-                <p className="text-2xl font-extrabold tabular-nums text-white">
+                <p className="font-display text-2xl font-semibold tracking-[-0.02em] text-white tabular-nums">
                   {formatCents(Math.round(subtotal * 100))}
                 </p>
               </div>
 
               <Link
                 href="/place-order"
-                className="bg-brand hover:bg-brand-hover mt-5 block w-full rounded-xl px-4 py-3.5 text-center text-sm font-semibold tracking-wide text-white uppercase transition-colors"
+                className="group bg-brand hover:bg-brand-hover rounded-control mt-5 flex h-12 w-full items-center justify-center gap-2 px-5 text-sm font-semibold text-white transition-colors"
               >
-                Proceed to Checkout
+                Proceed to checkout
+                <ArrowRight
+                  size={16}
+                  weight="bold"
+                  aria-hidden="true"
+                  className="transition-transform group-hover:translate-x-0.5"
+                />
               </Link>
 
-              <ul className="border-line mt-5 space-y-2.5 border-t pt-5 text-sm text-gray-400">
-                <Assurance icon={TruckIcon}>Nationwide delivery</Assurance>
-                <Assurance icon={MapPinIcon}>
+              <ul className="border-night-line text-haze mt-5 space-y-2.5 border-t pt-5 text-sm">
+                <Assurance icon={Truck}>Nationwide delivery</Assurance>
+                <Assurance icon={MapPin}>
                   Or pick up from Berkeley Vale
                 </Assurance>
-                <Assurance icon={LockClosedIcon}>
+                <Assurance icon={LockSimple}>
                   Secure card payment by Stripe
                 </Assurance>
               </ul>
@@ -217,15 +235,20 @@ export default function CartContents() {
 }
 
 function Assurance({
-  icon: Icon,
+  icon: Glyph,
   children,
 }: {
-  icon: typeof TruckIcon;
+  icon: Icon;
   children: React.ReactNode;
 }) {
   return (
     <li className="flex items-center gap-2.5">
-      <Icon className="text-brand-text h-4 w-4 shrink-0" aria-hidden="true" />
+      <Glyph
+        size={16}
+        weight="duotone"
+        className="text-brand-text shrink-0"
+        aria-hidden="true"
+      />
       {children}
     </li>
   );
@@ -242,7 +265,7 @@ function Row({
 }) {
   return (
     <div className="flex justify-between gap-4 text-sm md:text-base">
-      <p className="text-gray-400">{label}</p>
+      <p className="text-haze">{label}</p>
       <p className="max-w-[60%] text-right tabular-nums" title={hint}>
         {value}
       </p>

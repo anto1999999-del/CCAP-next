@@ -2,7 +2,7 @@
 
 import { Elements, PaymentElement, useElements, useStripe } from "@stripe/react-stripe-js";
 import { loadStripe } from "@stripe/stripe-js";
-import { LockClosedIcon } from "@heroicons/react/24/outline";
+import { LockSimple } from "@phosphor-icons/react/dist/ssr";
 import { useState } from "react";
 import { site } from "@/lib/site";
 
@@ -52,7 +52,7 @@ export default function PaymentPanel({
 }) {
   if (!stripePromise) {
     return (
-      <p className="rounded-xl border-line border bg-field p-4 text-sm text-gray-300">
+      <p className="rounded-control border-night-line bg-field border p-4 text-sm text-gray-300">
         Card payment is not switched on. Call {site.contact.phone} to pay.
       </p>
     );
@@ -158,7 +158,7 @@ function PayForm({
       {error && (
         <p
           role="alert"
-          className="rounded-xl border-line border bg-field p-3 text-sm text-gray-200"
+          className="rounded-control border-night-line bg-field border p-3 text-sm text-gray-200"
         >
           {error}
         </p>
@@ -167,13 +167,13 @@ function PayForm({
       <button
         type="submit"
         disabled={!stripe || paying}
-        className="bg-brand hover:bg-brand-hover w-full rounded-xl px-4 py-3.5 text-sm font-semibold tracking-wide text-white uppercase transition-colors disabled:opacity-60"
+        className="bg-brand hover:bg-brand-hover rounded-control h-12 w-full px-5 text-sm font-semibold text-white transition-colors disabled:opacity-60"
       >
         {paying ? "Paying..." : `Pay ${amount}`}
       </button>
 
       <p className="flex items-center justify-center gap-1.5 text-center text-xs text-gray-500">
-        <LockClosedIcon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+        <LockSimple size={14} weight="bold" className="shrink-0" aria-hidden="true" />
         Your card details go straight to Stripe, never to our site
       </p>
     </form>

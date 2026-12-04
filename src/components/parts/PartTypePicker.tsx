@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useMemo, useRef, useState } from "react";
+import { Check, MagnifyingGlass, X } from "@phosphor-icons/react/dist/ssr";
 import {
   matchPartTypes,
   partTypeLabel,
@@ -81,9 +82,9 @@ export default function PartTypePicker({
     >
       <label
         htmlFor={id}
-        className="mb-2 block text-xs font-semibold tracking-wider text-gray-400 uppercase"
+        className="text-haze mb-2 block text-[13px] font-medium"
       >
-        Part Type
+        Part type
       </label>
 
       <input ref={hidden} type="hidden" name="part_type" defaultValue={value} />
@@ -138,7 +139,7 @@ export default function PartTypePicker({
               close();
             }
           }}
-          className="focus:border-brand focus:ring-brand border-line bg-tile w-full rounded-xl border py-3 pr-10 pl-10 text-sm text-white transition-colors placeholder:text-gray-500 focus:ring-1 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+          className="focus:border-brand focus:ring-brand border-night-line bg-field rounded-control h-11 w-full border pr-10 pl-10 text-sm text-white transition-colors placeholder:text-gray-500 focus:ring-1 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
         />
 
         {value && !disabled && (
@@ -146,16 +147,9 @@ export default function PartTypePicker({
             type="button"
             aria-label="Clear part type"
             onClick={() => pick(null)}
-            className="absolute top-1/2 right-3 -translate-y-1/2 rounded-full p-1 text-gray-400 transition-colors hover:bg-white/10 hover:text-white"
+            className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-full p-1 text-gray-400 transition-colors hover:bg-white/10 hover:text-white"
           >
-            <svg
-              viewBox="0 0 20 20"
-              fill="currentColor"
-              className="h-4 w-4"
-              aria-hidden="true"
-            >
-              <path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z" />
-            </svg>
+            <X size={14} weight="bold" aria-hidden="true" />
           </button>
         )}
       </div>
@@ -166,7 +160,7 @@ export default function PartTypePicker({
           id={listId}
           role="listbox"
           aria-label="Part types"
-          className="border-line bg-card absolute z-30 mt-2 max-h-72 w-full overflow-y-auto rounded-xl border py-1 shadow-2xl shadow-black/50"
+          className="border-night-line bg-night-raised rounded-control absolute z-30 mt-2 max-h-72 w-full overflow-y-auto border p-1 shadow-2xl shadow-black/50"
         >
           {matches.length === 0 ? (
             <li className="px-4 py-3 text-sm text-gray-400">
@@ -184,7 +178,7 @@ export default function PartTypePicker({
                 onMouseDown={(event) => event.preventDefault()}
                 onMouseEnter={() => setActive(index)}
                 onClick={() => pick(option)}
-                className={`flex cursor-pointer items-center justify-between gap-3 px-4 py-2.5 text-sm ${
+                className={`flex cursor-pointer items-center justify-between gap-3 rounded-[10px] px-3 py-2.5 text-sm ${
                   index === active
                     ? "bg-white/[0.07] text-white"
                     : "text-gray-300"
@@ -192,18 +186,12 @@ export default function PartTypePicker({
               >
                 <Highlight label={option.label} query={query} />
                 {option.code === value && (
-                  <svg
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    className="text-brand-text h-4 w-4 flex-shrink-0"
+                  <Check
+                    size={16}
+                    weight="bold"
                     aria-hidden="true"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
+                    className="text-brand-text shrink-0"
+                  />
                 )}
               </li>
             ))
@@ -215,7 +203,7 @@ export default function PartTypePicker({
         <select
           name="part_type"
           defaultValue={value}
-          className="border-line bg-tile mt-2 w-full rounded-xl border px-4 py-3 text-sm text-white"
+          className="border-night-line bg-field rounded-control mt-2 h-11 w-full border px-4 text-sm text-white"
         >
           <option value="">Select Part Type</option>
           {matchPartTypes(codes, "").map((option) => (
@@ -256,17 +244,11 @@ function Highlight({ label, query }: { label: string; query: string }) {
 
 function SearchIcon() {
   return (
-    <svg
-      viewBox="0 0 20 20"
-      fill="currentColor"
+    <MagnifyingGlass
+      size={16}
+      weight="bold"
       aria-hidden="true"
-      className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-gray-500"
-    >
-      <path
-        fillRule="evenodd"
-        d="M9 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11ZM2 9a7 7 0 1 1 12.452 4.391l3.328 3.329a.75.75 0 1 1-1.06 1.06l-3.329-3.328A7 7 0 0 1 2 9Z"
-        clipRule="evenodd"
-      />
-    </svg>
+      className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-gray-500"
+    />
   );
 }

@@ -11,16 +11,16 @@ import {
   type ReactNode,
 } from "react";
 import {
-  Bars3Icon,
-  ChevronDownIcon,
-  ChevronRightIcon,
-  MapPinIcon,
-  PhoneIcon,
-  ShoppingCartIcon,
-  TruckIcon,
-  UserIcon,
-  XMarkIcon,
-} from "@heroicons/react/24/outline";
+  CaretDown,
+  CaretRight,
+  List,
+  MapPin,
+  Phone,
+  ShoppingCart,
+  Truck,
+  User,
+  X,
+} from "@phosphor-icons/react/dist/ssr";
 import { useCart } from "@/lib/cart/CartProvider";
 import { yardStatus } from "@/lib/hours";
 import { site } from "@/lib/site";
@@ -205,13 +205,13 @@ export default function SiteHeader({ parts }: { parts: PartsMenu }) {
     <>
       <a
         href="#main"
-        className="bg-brand sr-only z-[60] rounded-md px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        className="bg-brand rounded-control sr-only z-[60] px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
       >
         Skip to content
       </a>
 
       {/* The yard's details. Scrolls away; the bar below it stays. */}
-      <div className="border-line bg-card border-b text-[13px] text-gray-400">
+      <div className="border-night-line bg-night-raised text-haze border-b text-[13px]">
         <Container className="flex h-9 items-center justify-between gap-4">
           <div className="flex min-w-0 items-center gap-5">
             <YardState status={status} />
@@ -219,7 +219,7 @@ export default function SiteHeader({ parts }: { parts: PartsMenu }) {
               href="/contact"
               className="hidden items-center gap-1.5 transition-colors hover:text-white md:flex"
             >
-              <MapPinIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <MapPin size={15} className="shrink-0" aria-hidden="true" />
               {site.address.street.replace("Street", "St")},{" "}
               {site.address.suburb}
             </Link>
@@ -227,14 +227,14 @@ export default function SiteHeader({ parts }: { parts: PartsMenu }) {
 
           <div className="flex shrink-0 items-center gap-5">
             <span className="hidden items-center gap-1.5 lg:flex">
-              <TruckIcon className="h-4 w-4" aria-hidden="true" />
+              <Truck size={15} aria-hidden="true" />
               Nationwide delivery
             </span>
             <a
               href={`tel:${site.contact.phoneE164}`}
               className="flex items-center gap-1.5 font-semibold text-white transition-colors hover:text-brand-text"
             >
-              <PhoneIcon className="h-4 w-4" aria-hidden="true" />
+              <Phone size={15} weight="fill" aria-hidden="true" />
               {site.contact.phone}
             </a>
           </div>
@@ -243,7 +243,7 @@ export default function SiteHeader({ parts }: { parts: PartsMenu }) {
 
       <header
         ref={headerRef}
-        className="border-line sticky top-0 z-50 border-b bg-canvas/95 text-white backdrop-blur supports-[backdrop-filter]:bg-canvas/85"
+        className="border-night-line bg-night/95 supports-[backdrop-filter]:bg-night/85 sticky top-0 z-50 border-b text-white backdrop-blur"
       >
         <Container className="flex h-[68px] items-center gap-3 sm:gap-6 xl:gap-8">
           <Link href="/" onClick={close} className="shrink-0">
@@ -264,17 +264,51 @@ export default function SiteHeader({ parts }: { parts: PartsMenu }) {
                 onPointerEnter={hoverOpen("parts")}
                 onPointerLeave={hoverClose}
               >
-                <MenuButton
+                {/*
+                  The word is a link to every part and the chevron beside it
+                  opens the menu. The owner asked for "Parts" to go to the
+                  catalogue; a mouse still gets the menu on hover, and the
+                  chevron keeps it reachable by keyboard and touch, which
+                  have no hover.
+                */}
+                <Link
+                  href="/products"
+                  onClick={close}
+                  aria-current={
+                    pathname === "/products"
+                      ? "page"
+                      : partsActive
+                        ? "true"
+                        : undefined
+                  }
+                  className={barItem(
+                    partsActive,
+                    menu === "parts",
+                    "pr-1 pl-3 after:right-1 after:left-3",
+                  )}
+                >
+                  Parts
+                </Link>
+                <button
                   ref={(node) => {
                     triggers.current.parts = node;
                   }}
-                  open={menu === "parts"}
-                  active={partsActive}
-                  controls="parts-menu"
+                  type="button"
+                  aria-label="Parts menu"
+                  aria-expanded={menu === "parts"}
+                  aria-controls="parts-menu"
                   onClick={toggle("parts")}
+                  className={`rounded-control flex items-center self-center px-1.5 py-2 transition-colors hover:text-white focus-visible:ring-brand focus-visible:ring-2 focus-visible:outline-none ${
+                    partsActive || menu === "parts" ? "text-white" : "text-gray-300"
+                  }`}
                 >
-                  Parts
-                </MenuButton>
+                  <CaretDown
+                    size={14}
+                    weight="bold"
+                    className={`transition-transform duration-200 ${menu === "parts" ? "rotate-180" : ""}`}
+                    aria-hidden="true"
+                  />
+                </button>
               </li>
               <li className="flex">
                 <BarLink
@@ -304,7 +338,7 @@ export default function SiteHeader({ parts }: { parts: PartsMenu }) {
                 {menu === "about" && (
                   <div
                     id="about-menu"
-                    className="nav-drop border-line bg-card absolute top-full left-0 mt-px w-56 overflow-hidden rounded-b-xl border border-t-0 py-2 shadow-2xl shadow-black/60"
+                    className="nav-drop border-night-line bg-night-raised rounded-tile absolute top-full left-0 mt-2 w-56 overflow-hidden border p-2 shadow-2xl shadow-black/60"
                   >
                     {ABOUT_LINKS.map((link) => (
                       <PanelLink
@@ -332,9 +366,9 @@ export default function SiteHeader({ parts }: { parts: PartsMenu }) {
           <div className="ml-auto flex items-center sm:gap-2">
             <a
               href={`tel:${site.contact.phoneE164}`}
-              className="bg-brand hover:bg-brand-hover mr-1 hidden h-11 items-center gap-2 rounded-xl px-4 text-sm font-semibold text-white transition-[background-color,transform] active:scale-[0.97] lg:flex"
+              className="bg-brand hover:bg-brand-hover rounded-control mr-1 hidden h-11 items-center gap-2 px-5 text-sm font-semibold text-white transition-[background-color,transform] active:scale-[0.97] lg:inline-flex"
             >
-              <PhoneIcon className="h-4 w-4" aria-hidden="true" />
+              <Phone size={16} weight="fill" aria-hidden="true" />
               Call the yard
             </a>
 
@@ -350,7 +384,7 @@ export default function SiteHeader({ parts }: { parts: PartsMenu }) {
                 controls="account-menu"
                 onClick={toggle("account")}
               >
-                <UserIcon className="h-6 w-6" aria-hidden="true" />
+                <User size={22} aria-hidden="true" />
                 {/*
                   A dot rather than a name in the bar: without any mark the
                   icon looked the same signed in as signed out.
@@ -365,7 +399,7 @@ export default function SiteHeader({ parts }: { parts: PartsMenu }) {
               {menu === "account" && (
                 <div
                   id="account-menu"
-                  className="nav-drop border-line bg-card absolute top-full right-0 mt-3 w-60 overflow-hidden rounded-xl border py-2 shadow-2xl shadow-black/60"
+                  className="nav-drop border-night-line bg-night-raised rounded-tile absolute top-full right-0 mt-3 w-60 overflow-hidden border p-2 shadow-2xl shadow-black/60"
                 >
                   <AccountLinks session={session} onNavigate={close} />
                 </div>
@@ -381,9 +415,9 @@ export default function SiteHeader({ parts }: { parts: PartsMenu }) {
                   : "Cart"
               }
               aria-current={pathname === "/cart" ? "page" : undefined}
-              className="hover:bg-tile relative flex h-11 w-11 items-center justify-center rounded-xl transition-colors"
+              className="hover:bg-tile rounded-control relative flex h-11 w-11 items-center justify-center transition-colors"
             >
-              <ShoppingCartIcon className="h-6 w-6" aria-hidden="true" />
+              <ShoppingCart size={22} aria-hidden="true" />
               {count > 0 && (
                 <span className="bg-brand ring-canvas absolute top-1 right-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1 text-[11px] leading-none font-bold text-white tabular-nums ring-2">
                   {count > 99 ? "99+" : count}
@@ -396,7 +430,7 @@ export default function SiteHeader({ parts }: { parts: PartsMenu }) {
               className="lg:hidden"
               onClick={() => drawerRef.current?.showModal()}
             >
-              <Bars3Icon className="h-6 w-6" aria-hidden="true" />
+              <List size={24} aria-hidden="true" />
             </IconButton>
           </div>
         </Container>
@@ -406,7 +440,7 @@ export default function SiteHeader({ parts }: { parts: PartsMenu }) {
             id="parts-menu"
             onPointerEnter={hoverOpen("parts")}
             onPointerLeave={hoverClose}
-            className="nav-drop border-line bg-card absolute inset-x-0 top-full hidden border-b shadow-2xl shadow-black/70 lg:block"
+            className="nav-drop border-night-line bg-night-raised absolute inset-x-0 top-full hidden border-b shadow-2xl shadow-black/70 lg:block"
           >
             <Container className="grid grid-cols-12 gap-10 py-8">
               <div className="col-span-4">
@@ -451,42 +485,44 @@ export default function SiteHeader({ parts }: { parts: PartsMenu }) {
                 <Link
                   href="/products"
                   onClick={close}
-                  className="group border-line bg-tile hover:border-brand flex items-center justify-between rounded-2xl border px-5 py-4 transition-colors"
+                  className="group border-night-line bg-night rounded-tile flex items-center justify-between border px-5 py-4 transition-colors hover:border-white/20"
                 >
                   <span>
                     <span className="block font-semibold text-white">
                       Browse every part
                     </span>
-                    <span className="block text-sm text-gray-400">
+                    <span className="text-haze block text-sm">
                       Filter by year, make and model
                     </span>
                   </span>
-                  <ChevronRightIcon
-                    className="text-brand-text h-5 w-5 transition-transform group-hover:translate-x-0.5"
+                  <CaretRight
+                    size={18}
+                    weight="bold"
+                    className="text-brand-text transition-transform group-hover:translate-x-0.5"
                     aria-hidden="true"
                   />
                 </Link>
 
-                <div className="border-line rounded-2xl border p-5">
+                <div className="border-night-line rounded-tile border p-5">
                   <p className="font-semibold text-white">
                     Can&rsquo;t see your part?
                   </p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-gray-400">
+                  <p className="text-haze mt-1.5 text-sm leading-relaxed">
                     Tell us the car and the part, and we will check the yard for
                     you.
                   </p>
                   <div className="mt-4 flex flex-col gap-2">
                     <a
                       href={`tel:${site.contact.phoneE164}`}
-                      className="bg-brand hover:bg-brand-hover flex h-11 items-center justify-center gap-2 rounded-xl text-sm font-semibold text-white transition-[background-color,transform] active:scale-[0.97]"
+                      className="bg-brand hover:bg-brand-hover rounded-control flex h-11 items-center justify-center gap-2 text-sm font-semibold text-white transition-[background-color,transform] active:scale-[0.97]"
                     >
-                      <PhoneIcon className="h-4 w-4" aria-hidden="true" />
+                      <Phone size={16} weight="fill" aria-hidden="true" />
                       Call {site.contact.phone}
                     </a>
                     <Link
                       href="/contact"
                       onClick={close}
-                      className="border-line hover:border-gray-500 flex h-11 items-center justify-center rounded-xl border text-sm font-semibold text-white transition-colors"
+                      className="rounded-control flex h-11 items-center justify-center bg-white/[0.07] text-sm font-semibold text-white transition-colors hover:bg-white/[0.13]"
                     >
                       Send a part request
                     </Link>
@@ -535,8 +571,12 @@ function YardState({ status }: { status: Status }) {
 }
 
 /** A top-level item in the bar. The red rule under it marks where you are. */
-const barItem = (active: boolean, open = false) =>
-  `relative flex h-full items-center gap-1 px-3 text-[15px] font-semibold transition-colors hover:text-white after:absolute after:inset-x-3 after:-bottom-px after:h-0.5 after:origin-left after:bg-brand after:transition-transform after:duration-200 hover:after:scale-x-100 focus-visible:outline-none focus-visible:after:scale-x-100 ${
+const barItem = (
+  active: boolean,
+  open = false,
+  pad = "px-3 after:inset-x-3",
+) =>
+  `relative flex h-full items-center gap-1 ${pad} text-[15px] font-semibold transition-colors hover:text-white after:absolute after:-bottom-px after:h-0.5 after:origin-left after:bg-brand after:transition-transform after:duration-200 hover:after:scale-x-100 focus-visible:outline-none focus-visible:after:scale-x-100 ${
     active || open
       ? "text-white after:scale-x-100"
       : "text-gray-300 after:scale-x-0"
@@ -590,8 +630,10 @@ function MenuButton({
       className={barItem(active, open)}
     >
       {children}
-      <ChevronDownIcon
-        className={`h-4 w-4 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+      <CaretDown
+        size={14}
+        weight="bold"
+        className={`transition-transform duration-200 ${open ? "rotate-180" : ""}`}
         aria-hidden="true"
       />
     </button>
@@ -623,7 +665,7 @@ function IconButton({
       aria-expanded={expanded}
       aria-controls={controls}
       onClick={onClick}
-      className={`hover:bg-tile relative flex h-11 w-11 items-center justify-center rounded-xl text-white transition-colors ${className}`}
+      className={`hover:bg-tile rounded-control relative flex h-11 w-11 items-center justify-center text-white transition-colors ${className}`}
     >
       {children}
     </button>
@@ -632,7 +674,7 @@ function IconButton({
 
 function PanelHeading({ children }: { children: ReactNode }) {
   return (
-    <h2 className="mb-3 text-sm font-semibold text-gray-400">{children}</h2>
+    <h2 className="text-haze mb-3 text-sm font-semibold">{children}</h2>
   );
 }
 
@@ -648,14 +690,16 @@ function PanelLink({
       href={href}
       onClick={onClick}
       aria-current={current ? "page" : undefined}
-      className={`group hover:bg-tile flex items-center justify-between rounded-lg px-3 py-2.5 text-[15px] transition-colors ${
+      className={`group hover:bg-tile rounded-control flex items-center justify-between px-3 py-2.5 text-[15px] transition-colors ${
         current ? "text-brand-text font-semibold" : "text-white"
       }`}
     >
       {label}
       {chevron && (
-        <ChevronRightIcon
-          className="h-4 w-4 text-gray-600 transition-[color,transform] group-hover:translate-x-0.5 group-hover:text-brand-text"
+        <CaretRight
+          size={14}
+          weight="bold"
+          className="group-hover:text-brand-text text-gray-600 transition-[color,transform] group-hover:translate-x-0.5"
           aria-hidden="true"
         />
       )}
@@ -679,7 +723,7 @@ function PanelFoot({
       className="text-brand-text mt-3 inline-flex items-center gap-1 text-sm font-semibold hover:underline"
     >
       {children}
-      <ChevronRightIcon className="h-4 w-4" aria-hidden="true" />
+      <CaretRight size={14} weight="bold" aria-hidden="true" />
     </Link>
   );
 }
@@ -695,7 +739,7 @@ function AccountLinks({
 }) {
   const row = large
     ? "flex items-center justify-between px-1 py-3.5 text-base text-white"
-    : "hover:bg-tile block px-4 py-2.5 text-sm text-white transition-colors";
+    : "hover:bg-tile rounded-control block px-3 py-2.5 text-sm text-white transition-colors";
 
   if (!session?.signedIn) {
     return (
@@ -713,7 +757,7 @@ function AccountLinks({
   return (
     <>
       <p
-        className={`truncate text-xs text-gray-400 ${large ? "px-1 pb-1" : "border-line mb-1 border-b px-4 pt-1 pb-3"}`}
+        className={`text-haze truncate text-xs ${large ? "px-1 pb-1" : "border-night-line mb-1 border-b px-3 pt-1.5 pb-3"}`}
       >
         Signed in as{" "}
         <span className="font-semibold text-white">{session.name}</span>
@@ -765,16 +809,16 @@ function MobileMenu({
   };
 
   const row =
-    "border-line flex items-center justify-between border-b px-1 py-4 text-lg font-semibold text-white";
+    "border-night-line flex items-center justify-between border-b px-1 py-4 text-lg font-semibold text-white";
 
   return (
     <dialog
       ref={ref}
       aria-label="Menu"
-      className="nav-sheet bg-admin m-0 h-dvh max-h-none w-full max-w-none p-0 text-white backdrop:bg-black/70 lg:hidden"
+      className="nav-sheet bg-night m-0 h-dvh max-h-none w-full max-w-none p-0 text-white backdrop:bg-black/70 lg:hidden"
     >
       <div className="flex h-full flex-col">
-        <div className="border-line flex h-[68px] shrink-0 items-center justify-between border-b px-4">
+        <div className="border-night-line flex h-[68px] shrink-0 items-center justify-between border-b px-4">
           <Image
             src="/images/darklogo.png"
             alt="Central Coast Auto Parts"
@@ -786,9 +830,9 @@ function MobileMenu({
             type="button"
             aria-label="Close menu"
             onClick={closeDialog}
-            className="hover:bg-tile flex h-11 w-11 items-center justify-center rounded-xl"
+            className="hover:bg-tile rounded-control flex h-11 w-11 items-center justify-center"
           >
-            <XMarkIcon className="h-6 w-6" aria-hidden="true" />
+            <X size={24} aria-hidden="true" />
           </button>
         </div>
 
@@ -801,8 +845,10 @@ function MobileMenu({
               aria-current={pathname === "/products" ? "page" : undefined}
             >
               Browse every part
-              <ChevronRightIcon
-                className="text-brand-text h-5 w-5"
+              <CaretRight
+                size={18}
+                weight="bold"
+                className="text-brand-text"
                 aria-hidden="true"
               />
             </Link>
@@ -815,7 +861,7 @@ function MobileMenu({
                       href={link.href}
                       onClick={closeDialog}
                       aria-current={pathname === link.href ? "page" : undefined}
-                      className="hover:bg-tile block rounded-lg px-3 py-3 text-base text-gray-200"
+                      className="hover:bg-tile rounded-control block px-3 py-3 text-base text-gray-200"
                     >
                       {link.label}
                     </Link>
@@ -841,7 +887,7 @@ function MobileMenu({
                       href={link.href}
                       onClick={closeDialog}
                       aria-current={pathname === link.href ? "page" : undefined}
-                      className="border-line bg-card active:bg-tile flex h-12 items-center justify-center rounded-xl border text-base text-white"
+                      className="border-night-line bg-night-raised active:bg-tile rounded-control flex h-12 items-center justify-center border text-base text-white"
                     >
                       {link.label}
                     </Link>
@@ -872,8 +918,10 @@ function MobileMenu({
                 className={row}
               >
                 {link.label}
-                <ChevronRightIcon
-                  className="h-5 w-5 text-gray-600"
+                <CaretRight
+                  size={18}
+                  weight="bold"
+                  className="text-gray-600"
                   aria-hidden="true"
                 />
               </Link>
@@ -881,22 +929,22 @@ function MobileMenu({
           </nav>
 
           <section aria-label="Account" className="mt-6">
-            <h2 className="mb-1 px-1 text-sm font-semibold text-gray-400">
+            <h2 className="text-haze mb-1 px-1 text-sm font-semibold">
               Your account
             </h2>
             <AccountLinks session={session} onNavigate={() => {}} large />
           </section>
         </div>
 
-        <div className="border-line bg-card shrink-0 border-t px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+        <div className="border-night-line bg-night-raised shrink-0 border-t px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
           <a
             href={`tel:${site.contact.phoneE164}`}
-            className="bg-brand active:bg-brand-hover flex h-12 items-center justify-center gap-2 rounded-xl text-base font-semibold text-white"
+            className="bg-brand active:bg-brand-hover rounded-control flex h-12 items-center justify-center gap-2 text-base font-semibold text-white"
           >
-            <PhoneIcon className="h-5 w-5" aria-hidden="true" />
+            <Phone size={18} weight="fill" aria-hidden="true" />
             Call {site.contact.phone}
           </a>
-          <div className="mt-3 flex items-center justify-between gap-3 text-[13px] text-gray-400">
+          <div className="text-haze mt-3 flex items-center justify-between gap-3 text-[13px]">
             <YardState status={status} />
             <span className="shrink-0">{site.address.suburb}</span>
           </div>
@@ -914,11 +962,13 @@ function Disclosure({
   children: ReactNode;
 }) {
   return (
-    <details className="group border-line border-b">
+    <details className="group border-night-line border-b">
       <summary className="flex cursor-pointer list-none items-center justify-between px-1 py-4 text-lg font-semibold text-white [&::-webkit-details-marker]:hidden">
         {title}
-        <ChevronDownIcon
-          className="h-5 w-5 text-gray-400 transition-transform duration-200 group-open:rotate-180"
+        <CaretDown
+          size={18}
+          weight="bold"
+          className="text-haze transition-transform duration-200 group-open:rotate-180"
           aria-hidden="true"
         />
       </summary>

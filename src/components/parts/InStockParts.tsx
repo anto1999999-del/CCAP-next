@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import Container from "@/components/layout/Container";
+import SectionHeading from "@/components/layout/SectionHeading";
 import PartCard from "./PartCard";
 import { partKey } from "@/lib/parts/identity";
 import { getCatalogPage } from "@/lib/parts/repository";
@@ -37,12 +39,10 @@ export default async function InStockParts({
   if (!available || page.parts.length === 0) return null;
 
   return (
-    <section className="bg-admin pb-14 text-white md:pb-20">
+    <section className="bg-night font-body pb-14 text-white md:pb-20">
       <Container>
-        <h2 className="mb-8 text-center text-2xl font-extrabold tracking-tight md:text-3xl">
-          {heading}
-        </h2>
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <SectionHeading title={heading} className="mb-9" />
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {page.parts.map((part) => (
             <PartCard key={partKey(part) ?? part.stockNo} part={part} />
           ))}
@@ -50,9 +50,15 @@ export default async function InStockParts({
         <div className="mt-10 text-center">
           <Link
             href={viewAllHref}
-            className="bg-brand hover:bg-brand-hover inline-flex items-center justify-center rounded-full px-6 py-3 text-xs font-bold tracking-[0.12em] text-white uppercase transition-colors"
+            className="group bg-brand hover:bg-brand-hover rounded-control inline-flex h-11 items-center gap-2 px-5 text-sm font-semibold text-white transition-colors active:translate-y-px"
           >
             {viewAllLabel}
+            <ArrowRight
+              size={16}
+              weight="bold"
+              aria-hidden="true"
+              className="transition-transform group-hover:translate-x-0.5"
+            />
           </Link>
         </div>
       </Container>

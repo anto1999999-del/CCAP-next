@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { withSeoOverride } from "@/lib/seo/override-store";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import JsonLd from "@/components/JsonLd";
 import Container from "@/components/layout/Container";
-import PageHero from "@/components/layout/PageHero";
 import Pagination from "@/components/layout/Pagination";
 import { breadcrumbSchema } from "@/lib/schema/breadcrumbs";
 import { listArticles } from "@/lib/blog/repository";
@@ -115,103 +115,163 @@ export default async function BlogIndexPage({
       />
 
       {/*
-        Gradient rather than a photograph: the available hero image has
-        "EXPLORE OUR SALVAGE VEHICLES" burnt into it, so a heading placed over
-        it read as two competing titles.
+        The first screen works as the home page's does: the heading on the
+        dark ground and, beside it, the newest article large with its own
+        photograph, so the page opens on something to read rather than on a
+        banner. Later pages have no featured article and open on the heading
+        alone.
       */}
-      <PageHero
-        eyebrow="Guides & advice"
-        title="BLOG"
-        subtitle="Common faults by make and model, what to check before buying a used part, and how to get more life out of the car you have. Written by the workshop team."
-        actions={[
-          { href: "/products", label: "BROWSE PARTS" },
-          { href: "/gallery", label: "VEHICLE GALLERY" },
-        ]}
-      />
-
-      <div className="bg-admin py-14 text-white md:py-20">
-        <Container>
+      <section className="bg-night border-night-line font-body border-b text-white">
+        <Container
+          className={`grid items-center gap-10 pt-10 pb-12 lg:gap-12 lg:pt-14 lg:pb-16 ${
+            latest ? "lg:grid-cols-12" : ""
+          }`}
+        >
+          <div className={latest ? "lg:col-span-5" : "max-w-3xl"}>
+            <p className="text-haze mb-5 inline-flex items-center gap-2 text-[13px] font-medium">
+              <span
+                className="bg-brand h-1.5 w-1.5 rounded-full"
+                aria-hidden="true"
+              />
+              Guides &amp; advice
+            </p>
+            <h1 className="font-display mb-5 text-[clamp(2rem,3.3vw,2.8rem)] leading-[1.08] font-semibold tracking-[-0.03em]">
+              Blog
+            </h1>
+            <p className="text-haze max-w-[50ch] text-[0.95rem] leading-relaxed">
+              Common faults by make and model, what to check before buying a
+              used part, and how to get more life out of the car you have.
+              Written by the workshop team.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                href="/products"
+                className="group bg-brand hover:bg-brand-hover rounded-control inline-flex h-11 items-center gap-2 px-5 text-sm font-semibold transition-colors active:translate-y-px"
+              >
+                Browse parts
+                <ArrowRight
+                  size={16}
+                  weight="bold"
+                  aria-hidden="true"
+                  className="transition-transform group-hover:translate-x-0.5"
+                />
+              </Link>
+              <Link
+                href="/gallery"
+                className="rounded-control inline-flex h-11 items-center bg-white/[0.07] px-5 text-sm font-semibold transition-colors hover:bg-white/[0.13]"
+              >
+                Vehicle gallery
+              </Link>
+            </div>
+          </div>
 
           {latest && (
             <Link
               href={`/blog/${latest.slug}`}
-              className="group bg-card hover:border-brand/40 border-line mb-10 grid grid-cols-1 items-center overflow-hidden rounded-2xl border transition-colors md:mb-14 md:grid-cols-2"
+              className="group border-night-line bg-night-raised rounded-tile block overflow-hidden border transition-colors hover:border-white/20 lg:col-span-7"
             >
               {latest.featuredImage && (
                 /*
-                  A fixed shape, not the height of the text beside it. With
-                  `md:h-full` the picture took whatever height the excerpt
-                  happened to give it, so a short excerpt squashed the frame to
-                  a letterbox and the crop took the roof and the wheels off the
-                  car. The photograph decides its own shape now and the text
-                  centres against it.
+                  A fixed shape, not the height of the text beside it, so a
+                  short excerpt can never squash the frame into a letterbox
+                  that crops the roof and the wheels off the car.
                 */
-                <div className="bg-tile-well relative aspect-[16/10]">
+                <div className="bg-tile-well relative aspect-[16/9]">
                   <Image
                     src={latest.featuredImage.url}
                     alt={latest.featuredImage.alt || latest.title}
                     fill
                     priority
-                    sizes="(min-width: 768px) 50vw, 100vw"
+                    sizes="(min-width: 1024px) 680px, 100vw"
                     className="object-cover"
                   />
                 </div>
               )}
-              <div className="flex flex-col justify-center p-7 md:p-10">
-                <p className="text-brand-text mb-3 text-[11px] font-semibold tracking-[0.28em] uppercase">
+              <div className="p-6 sm:p-7">
+                <p className="text-brand-text mb-2 text-sm font-semibold">
                   Latest
                 </p>
-                <h2 className="group-hover:text-brand-text mb-3 text-2xl leading-snug font-bold transition-colors md:text-3xl">
+                <h2 className="font-display mb-2 text-[clamp(1.35rem,2vw,1.75rem)] leading-[1.15] font-semibold tracking-[-0.03em] text-balance">
                   {latest.title}
                 </h2>
-                <p className="mb-4 line-clamp-3 text-sm leading-relaxed text-gray-400 md:text-base">
+                <p className="text-haze mb-5 line-clamp-2 text-[0.95rem] leading-relaxed">
                   {latest.excerpt}
                 </p>
-                <p className="text-xs text-gray-500">
-                  {formatDate(latest.publishedAt)}
+                <p className="flex items-center justify-between gap-4 text-[13px]">
+                  <span className="text-haze">
+                    {formatDate(latest.publishedAt)}
+                  </span>
+                  <span className="text-brand-text inline-flex items-center gap-1.5 font-semibold">
+                    Read more
+                    <ArrowRight
+                      size={14}
+                      weight="bold"
+                      aria-hidden="true"
+                      className="transition-transform group-hover:translate-x-1"
+                    />
+                  </span>
                 </p>
               </div>
             </Link>
           )}
+        </Container>
+      </section>
 
-          <h2 className="mb-6 text-xl font-extrabold tracking-tight text-white md:text-2xl">
+      <section className="bg-snow font-body py-14 text-black md:py-20">
+        <Container>
+          <h2 className="font-display mb-8 text-[clamp(1.7rem,2.5vw,2.2rem)] leading-[1.08] font-semibold tracking-[-0.03em]">
             {page === 1 ? "More from the workshop" : `Articles, page ${page}`}
           </h2>
 
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-8 lg:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {rest.map((post) => (
-              <Link
-                key={post.slug}
-                href={`/blog/${post.slug}`}
-                className="group bg-card hover:border-brand/40 flex flex-col overflow-hidden rounded-2xl border-line border transition-colors"
-              >
-                {post.featuredImage && (
-                  <div className="bg-tile-well relative aspect-[16/10]">
-                    <Image
-                      src={post.featuredImage.url}
-                      alt={post.featuredImage.alt || post.title}
-                      fill
-                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                      className="object-cover"
-                    />
+              <li key={post.slug}>
+                <Link
+                  href={`/blog/${post.slug}`}
+                  className="group border-snow-line rounded-tile flex h-full flex-col overflow-hidden border bg-white transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-20px_rgb(0_0_0/0.35)]"
+                >
+                  {post.featuredImage && (
+                    <div className="bg-snow relative aspect-[16/10]">
+                      <Image
+                        src={post.featuredImage.url}
+                        alt={post.featuredImage.alt || post.title}
+                        fill
+                        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                        className="object-cover"
+                      />
+                    </div>
+                  )}
+                  <div className="flex flex-1 flex-col p-6">
+                    <h3 className="font-display mb-1.5 line-clamp-2 text-lg leading-snug font-semibold tracking-tight">
+                      {post.title}
+                    </h3>
+                    <p className="text-graphite mb-3 text-[13px]">
+                      {formatDate(post.publishedAt)}
+                    </p>
+                    <p className="text-graphite mb-5 line-clamp-3 text-[0.9rem] leading-relaxed">
+                      {post.excerpt}
+                    </p>
+                    <span className="text-brand mt-auto inline-flex items-center gap-1.5 text-sm font-semibold">
+                      Read more
+                      <ArrowRight
+                        size={15}
+                        weight="bold"
+                        aria-hidden="true"
+                        className="transition-transform group-hover:translate-x-1"
+                      />
+                    </span>
                   </div>
-                )}
-                <div className="flex flex-1 flex-col p-6">
-                  <h3 className="group-hover:text-brand-text mb-2 line-clamp-2 text-base leading-snug font-bold transition-colors md:text-lg">
-                    {post.title}
-                  </h3>
-                  <p className="mb-4 line-clamp-3 text-sm leading-relaxed text-gray-400">
-                    {post.excerpt}
-                  </p>
-                  <p className="mt-auto text-xs text-gray-500">
-                    {formatDate(post.publishedAt)}
-                  </p>
-                </div>
-              </Link>
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
 
+          {/*
+            The shared pagination is drawn for a dark ground, so on this light
+            band it sits on a dark bar of its own rather than fading into it.
+          */}
           <Pagination
+            tone="light"
             page={page}
             pageCount={pageCount}
             totalResults={posts.length}
@@ -224,7 +284,7 @@ export default async function BlogIndexPage({
             }
           />
         </Container>
-      </div>
+      </section>
     </>
   );
 }

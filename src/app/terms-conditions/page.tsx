@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
+import Container from "@/components/layout/Container";
+import PageHero from "@/components/layout/PageHero";
 import ContactFormSection from "@/components/ContactFormSection";
 import { breadcrumbSchema } from "@/lib/schema/breadcrumbs";
 import { TERMS_SECTIONS } from "@/lib/content/terms";
@@ -25,11 +27,11 @@ export const metadata: Metadata = {
 };
 
 /** Shared body type so every paragraph in a section matches. */
-const BODY = "text-[15px] leading-relaxed text-gray-400 sm:text-base";
+const BODY = "text-base leading-[1.75] text-gray-700";
 
 export default function TermsPage() {
   return (
-    <div className="bg-admin min-h-screen">
+    <div className="bg-snow min-h-screen text-black">
       <JsonLd
         data={breadcrumbSchema([
           { name: "Home", path: "/" },
@@ -37,69 +39,71 @@ export default function TermsPage() {
         ])}
       />
 
-      <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
-        <h1 className="mb-4 text-center text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-          Terms &amp; Conditions
-        </h1>
+      <PageHero
+        title="Terms & Conditions"
+        subtitle="Please read these terms carefully. By purchasing from Central Coast Auto Parts you agree to the following conditions."
+      />
 
-        <p className="mx-auto mb-12 max-w-xl text-center text-sm leading-relaxed text-gray-400 sm:text-base">
-          Please read these terms carefully. By purchasing from Central Coast
-          Auto Parts you agree to the following conditions.
-        </p>
+      {/*
+        Dark text on the light ground, held to a reading measure and set on
+        the same left edge as the heading above it. A legal page is read line
+        by line, and a line much past seventy characters is where readers
+        start losing their place.
+      */}
+      <Container as="section" className="py-14 md:py-20">
+        <article className="max-w-[68ch]">
+          <div className="divide-snow-line divide-y">
+            {TERMS_SECTIONS.map((section, index) => (
+              <section key={section.title} className="py-8 first:pt-0">
+                {/*
+                  These asked for a font called Prata, which was never loaded
+                  anywhere in the codebase, so they fell back to the browser's
+                  default serif while the rest of the site is Arial. Owner's call,
+                  19 Aug 2026: drop it and use the site font.
+                */}
+                <h2 className="font-display mb-3 text-[1.3rem] leading-snug font-semibold tracking-[-0.02em]">
+                  <span className="text-brand tabular-nums">{index + 1}.</span>{" "}
+                  {section.title}
+                </h2>
 
-        <div className="space-y-10">
-          {TERMS_SECTIONS.map((section, index) => (
-            <section
-              key={section.title}
-              className="border-brand/40 relative rounded-r-lg border-l-0 pl-0 sm:border-l-2 sm:pl-6"
-            >
-              {/*
-                These asked for a font called Prata, which was never loaded
-                anywhere in the codebase, so they fell back to the browser's
-                default serif while the rest of the site is Arial. Owner's call,
-                19 Aug 2026: drop it and use the site font.
-              */}
-              <h2 className="mb-3 text-lg font-semibold tracking-tight text-white sm:text-xl">
-                {index + 1}. {section.title}
-              </h2>
+                {section.intro && (
+                  <p className="mb-3 text-base leading-[1.75] text-black">
+                    {section.intro}
+                  </p>
+                )}
 
-              {section.intro && (
-                <p className="mb-3 text-[15px] leading-relaxed text-gray-300 sm:text-base">
-                  {section.intro}
-                </p>
-              )}
+                {section.body && <p className={`${BODY} mb-3`}>{section.body}</p>}
 
-              {section.body && <p className={`${BODY} mb-3`}>{section.body}</p>}
+                {section.clauses?.map((clause) => (
+                  <p key={clause} className={`${BODY} mb-3 last:mb-0`}>
+                    {clause}
+                  </p>
+                ))}
 
-              {section.clauses?.map((clause) => (
-                <p key={clause} className={`${BODY} mb-3 last:mb-0`}>
-                  {clause}
-                </p>
-              ))}
+                {section.bulletsIntro && (
+                  <p className={`${BODY} mt-1 mb-2`}>{section.bulletsIntro}</p>
+                )}
 
-              {section.bulletsIntro && (
-                <p className={`${BODY} mt-1 mb-2`}>{section.bulletsIntro}</p>
-              )}
+                {section.bullets && section.bullets.length > 0 && (
+                  <ul className={`${BODY} mb-3 marker:text-brand list-outside list-disc space-y-1.5 pl-5`}>
+                    {section.bullets.map((line) => (
+                      <li key={line}>{line}</li>
+                    ))}
+                  </ul>
+                )}
 
-              {section.bullets && section.bullets.length > 0 && (
-                <ul className={`${BODY} mb-3 list-outside list-disc space-y-1.5 pl-5`}>
-                  {section.bullets.map((line) => (
-                    <li key={line}>{line}</li>
-                  ))}
-                </ul>
-              )}
+                {section.footer && <p className={BODY}>{section.footer}</p>}
+              </section>
+            ))}
+          </div>
 
-              {section.footer && <p className={BODY}>{section.footer}</p>}
-            </section>
-          ))}
-        </div>
-
-        <footer className="mt-16 border-line border-t pt-8 text-center">
-          <p className="text-sm text-gray-400">
-            Last updated · Central Coast Auto Parts
-          </p>
-        </footer>
-      </div>
+          <footer className="border-snow-line mt-4 border-t pt-8">
+            <p className="text-graphite text-[0.9rem]">
+              Last updated · Central Coast Auto Parts
+            </p>
+          </footer>
+        </article>
+      </Container>
 
       {/*
         The live site shows a contact form here, supplied by the footer, which
@@ -109,7 +113,8 @@ export default function TermsPage() {
         different heading sizes and rule widths. One component is now used
         everywhere, so every page presents the same form.
       */}
-      <ContactFormSection />
+      {/* Both bands are light here, so a rule marks where the policy ends. */}
+      <ContactFormSection className="border-snow-line border-t" />
     </div>
   );
 }

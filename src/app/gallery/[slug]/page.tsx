@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { withSeoOverride } from "@/lib/seo/override-store";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowRight, Clock, Phone } from "@phosphor-icons/react/dist/ssr";
 import JsonLd from "@/components/JsonLd";
 import Container from "@/components/layout/Container";
 import PageHero from "@/components/layout/PageHero";
@@ -100,17 +101,17 @@ export default async function VehiclePage({
 
       <PageHero
         eyebrow={[vehicle.year, vehicle.make].filter(Boolean).join(" ")}
-        title={(vehicle.model || vehicle.title).toUpperCase()}
+        title={vehicle.model || vehicle.title}
         subtitle={`Dismantled at our Berkeley Vale yard. If you need something off this car, or off one like it, call ${site.contact.phone} and we will check for you.`}
         actions={[
-          { href: "/contact", label: "ASK ABOUT A PART" },
-          { href: "/gallery", label: "BACK TO GALLERY" },
+          { href: "/contact", label: "Ask about a part" },
+          { href: "/gallery", label: "Back to gallery" },
         ]}
       />
 
-      <div className="bg-admin py-14 text-white md:py-20">
+      <div className="bg-night font-body py-14 text-white md:py-20">
         <Container>
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[3fr_2fr] lg:gap-14">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[3fr_2fr] lg:gap-12">
             <VehiclePhotos photos={vehicle.photos} title={vehicle.title} />
 
             <div>
@@ -134,40 +135,54 @@ export default async function VehiclePage({
                 wants and a link from a page about a vehicle to the pages
                 selling its parts.
               */}
-              <div className="border-line bg-card mt-8 rounded-2xl border p-6">
-                <h2 className="mb-4 text-base font-bold text-white">
+              <div className="border-night-line bg-night-raised rounded-tile mt-8 border p-6">
+                <h2 className="font-display mb-4 text-lg font-semibold tracking-tight text-white">
                   Looking for a part off this car?
                 </h2>
 
-                <div className="mb-5 flex flex-wrap gap-3">
+                <div className="mb-6 flex flex-wrap gap-3">
                   {vehicle.make && vehicle.model && (
                     <Link
                       href={`/products?make=${encodeURIComponent(vehicle.make)}&model=${encodeURIComponent(vehicle.model)}`}
-                      className="bg-brand hover:bg-brand-hover rounded-xl px-5 py-2.5 text-sm font-semibold text-white transition-colors"
+                      className="group bg-brand hover:bg-brand-hover rounded-control inline-flex h-11 items-center gap-2 px-5 text-sm font-semibold text-white transition-colors"
                     >
                       {vehicle.make} {vehicle.model} parts in stock
+                      <ArrowRight
+                        size={16}
+                        weight="bold"
+                        aria-hidden="true"
+                        className="transition-transform group-hover:translate-x-0.5"
+                      />
                     </Link>
                   )}
                   {vehicle.make && (
                     <Link
                       href={`/products?make=${encodeURIComponent(vehicle.make)}`}
-                      className="border-line rounded-xl border px-5 py-2.5 text-sm font-semibold text-gray-200 transition-colors hover:border-white/30"
+                      className="rounded-control inline-flex h-11 items-center bg-white/[0.07] px-5 text-sm font-semibold text-white transition-colors hover:bg-white/[0.13]"
                     >
                       All {vehicle.make} parts
                     </Link>
                   )}
                 </div>
 
-                <p className="mb-1 text-sm text-gray-400">
+                <p className="text-haze mb-3 text-[0.9rem]">
                   Cannot see it listed? We hold far more than we photograph.
                 </p>
                 <a
                   href={`tel:${site.contact.phoneE164}`}
-                  className="text-brand-text text-2xl font-extrabold tracking-tight"
+                  className="group rounded-control -mx-2 flex items-center gap-3 p-2 transition-colors hover:bg-white/[0.05]"
                 >
-                  {site.contact.phone}
+                  <span className="bg-brand/15 text-brand-text rounded-control inline-flex h-10 w-10 shrink-0 items-center justify-center">
+                    <Phone size={19} weight="duotone" aria-hidden="true" />
+                  </span>
+                  <span className="font-display text-xl font-semibold tracking-tight text-white">
+                    {site.contact.phone}
+                  </span>
                 </a>
-                <p className="mt-3 text-sm text-gray-400">
+                <p className="text-haze mt-1 flex items-center gap-3 text-[13px]">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center">
+                    <Clock size={18} weight="duotone" aria-hidden="true" />
+                  </span>
                   {site.hours.displayLine}
                 </p>
               </div>
@@ -176,20 +191,34 @@ export default async function VehiclePage({
 
           {related.length > 0 && (
             <div className="mt-16 md:mt-20">
-              <h2 className="mb-8 text-2xl font-extrabold tracking-tight md:text-3xl">
-                More from the gallery
-              </h2>
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-8 lg:grid-cols-3">
-                {related.map((other) => (
-                  <VehicleCard key={other.slug} vehicle={other} />
-                ))}
+              <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+                <h2 className="font-display text-[clamp(1.7rem,2.5vw,2.2rem)] leading-[1.08] font-semibold tracking-[-0.03em]">
+                  More from the gallery
+                </h2>
+                <Link
+                  href="/gallery"
+                  className="group text-brand-text inline-flex items-center gap-1.5 text-sm font-semibold"
+                >
+                  See more of the gallery
+                  <ArrowRight
+                    size={15}
+                    weight="bold"
+                    aria-hidden="true"
+                    className="transition-transform group-hover:translate-x-1"
+                  />
+                </Link>
               </div>
-              <Link
-                href="/gallery"
-                className="text-brand-text mt-8 inline-block font-semibold hover:underline"
-              >
-                See more of the gallery
-              </Link>
+              <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {related.map((other, index) => (
+                  <li
+                    key={other.slug}
+                    className="home-reveal"
+                    style={{ "--i": index % 3 } as React.CSSProperties}
+                  >
+                    <VehicleCard vehicle={other} />
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
         </Container>

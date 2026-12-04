@@ -1,11 +1,20 @@
 import type { Metadata } from "next";
 import { withSeoOverride } from "@/lib/seo/override-store";
 import Link from "next/link";
+import {
+  ArrowRight,
+  ListChecks,
+  MagnifyingGlass,
+  ShieldCheck,
+  Truck,
+  Wrench,
+} from "@phosphor-icons/react/dist/ssr";
+import type { Icon } from "@phosphor-icons/react";
 import Container from "@/components/layout/Container";
 import SectionHeading from "@/components/layout/SectionHeading";
 import JsonLd from "@/components/JsonLd";
 import FaqSection from "@/components/FaqSection";
-import CategoryHero from "@/components/parts/CategoryHero";
+import CategoryHero, { CATEGORY_ICONS, YARD_PHOTOS } from "@/components/parts/CategoryHero";
 import { PART_CATEGORIES } from "@/lib/content/part-categories";
 import { BUYING_STEPS, PARTS_FAQS } from "@/lib/content/parts-hub";
 import { faqSchema } from "@/lib/faqs";
@@ -18,6 +27,13 @@ const BASE_METADATA: Metadata = {
     "Used car parts by category in Berkeley Vale NSW. Engines, gearboxes, body panels, electrical, suspension and more, all inspected and warranted.",
   alternates: { canonical: "/parts" },
 };
+
+/**
+ * One drawing per buying step, in step order: find it, check it fits, we
+ * inspect it, it ships. By position because the steps have no key of their
+ * own, and the content module is shared copy rather than presentation.
+ */
+const STEP_ICONS: readonly Icon[] = [MagnifyingGlass, ListChecks, ShieldCheck, Truck];
 
 export default function PartsHubPage() {
   return (
@@ -49,64 +65,95 @@ export default function PartsHubPage() {
         tagline="USED AUTO PARTS, BERKELEY VALE NSW"
         heading="Used Car Parts by Category"
         intro="Central Coast Auto Parts stocks second-hand car parts across all major categories, all inspected, warranted and available for nationwide delivery from Berkeley Vale NSW."
+        photo={YARD_PHOTOS.xv}
       />
 
-      <section className="bg-admin py-14 text-white md:py-20">
+      {/*
+        On the light ground, like the home page's "What We Supply": the
+        categories are the things you can buy, and white cards set them apart
+        from the dark explanatory sections around them.
+      */}
+      <section className="bg-snow py-14 text-black md:py-20">
         <Container>
-          <SectionHeading
-            className="mb-10 md:mb-12"
-            title="Browse by Category"
-            intro="Eight categories covering what comes off the cars in the yard. Every part is inspected, and the major components carry a warranty."
-          />
-
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {PART_CATEGORIES.map((category) => (
-              <Link
-                key={category.slug}
-                href={`/parts/${category.slug}`}
-                className="group border-line bg-card hover:border-brand/60 flex flex-col gap-4 rounded-2xl border p-6 transition-colors"
-              >
-                <div className="border-line flex h-12 w-12 items-center justify-center rounded-xl border bg-white/5 text-2xl">
-                  <span aria-hidden="true">{category.icon}</span>
-                </div>
-                <div>
-                  <h3 className="group-hover:text-brand-text mb-1 text-base font-bold transition-colors md:text-lg">
-                    {category.label}
-                  </h3>
-                  <p className="text-xs tracking-wider text-gray-500 uppercase">
-                    View {category.label.toLowerCase()}
-                  </p>
-                </div>
-              </Link>
-            ))}
+          <div className="mb-9 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+            <h2 className="font-display text-[clamp(1.7rem,2.5vw,2.2rem)] leading-[1.08] font-semibold tracking-[-0.03em]">
+              Browse by Category
+            </h2>
+            <p className="text-graphite max-w-[52ch] text-[0.95rem] leading-relaxed">
+              Seven categories covering what comes off the cars in the yard.
+              Every part is inspected, and the major components carry a
+              warranty.
+            </p>
           </div>
+
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {PART_CATEGORIES.map((category, index) => {
+              const Glyph = CATEGORY_ICONS[category.slug] ?? Wrench;
+              return (
+                <li
+                  key={category.slug}
+                  className="home-reveal"
+                  style={{ "--i": index % 4 } as React.CSSProperties}
+                >
+                  <Link
+                    href={`/parts/${category.slug}`}
+                    className="group border-snow-line rounded-tile flex h-full flex-col border bg-white p-6 sm:min-h-[200px] transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-20px_rgb(0_0_0/0.35)]"
+                  >
+                    <span className="bg-brand/10 text-brand rounded-control mb-6 inline-flex h-10 w-10 items-center justify-center">
+                      <Glyph size={20} weight="duotone" aria-hidden="true" />
+                    </span>
+                    <h3 className="font-display text-lg font-semibold tracking-tight">
+                      {category.label}
+                    </h3>
+                    <span className="text-brand mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold">
+                      View {category.label.toLowerCase()}
+                      <ArrowRight
+                        size={15}
+                        weight="bold"
+                        aria-hidden="true"
+                        className="transition-transform group-hover:translate-x-1"
+                      />
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         </Container>
       </section>
 
-      <section className="bg-admin pb-14 text-white md:pb-20">
+      <section className="bg-night py-14 text-white md:py-20">
         <Container>
           <SectionHeading
-            className="mb-10 md:mb-12"
+            align="left"
+            className="mb-9"
             eyebrow="Buying a used part"
             title="How it works"
             intro="Four things worth knowing before you order, whether it is your own car or a workshop job."
           />
 
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {BUYING_STEPS.map((step) => (
-              <div
-                key={step.title}
-                className="border-line bg-card rounded-2xl border p-6"
-              >
-                <h3 className="mb-2 text-base font-bold text-white">
-                  {step.title}
-                </h3>
-                <p className="text-sm leading-relaxed text-gray-400">
-                  {step.body}
-                </p>
-              </div>
-            ))}
-          </div>
+          <ol className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {BUYING_STEPS.map((step, index) => {
+              const Glyph = STEP_ICONS[index] ?? Wrench;
+              return (
+                <li
+                  key={step.title}
+                  className="home-reveal border-night-line bg-night-raised rounded-tile border p-6"
+                  style={{ "--i": index % 4 } as React.CSSProperties}
+                >
+                  <span className="bg-brand/15 text-brand-text rounded-control mb-6 inline-flex h-10 w-10 items-center justify-center">
+                    <Glyph size={20} weight="duotone" aria-hidden="true" />
+                  </span>
+                  <h3 className="font-display mb-2 text-lg font-semibold tracking-tight">
+                    {step.title}
+                  </h3>
+                  <p className="text-haze text-[0.9rem] leading-relaxed">
+                    {step.body}
+                  </p>
+                </li>
+              );
+            })}
+          </ol>
         </Container>
       </section>
 

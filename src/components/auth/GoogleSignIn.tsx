@@ -74,9 +74,11 @@ export default function GoogleSignIn({ next }: { next: string }) {
     });
 
     window.google?.accounts.id.renderButton(holder.current, {
-      theme: "filled_black",
+      // Google's light outline sits on the white sign-in card; its pill shape
+      // was the one rounded-end control left on a site of square-ish ones.
+      theme: "outline",
       size: "large",
-      shape: "pill",
+      shape: "rectangular",
       text: "continue_with",
       width: 320,
     });

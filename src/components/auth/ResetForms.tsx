@@ -10,6 +10,7 @@ import {
 } from "@/app/actions/auth";
 import { MIN_PASSWORD_LENGTH } from "@/lib/auth/credentials";
 import { site } from "@/lib/site";
+import { AuthHeading, AuthShell } from "./AuthForms";
 
 /**
  * Asking for a reset link, and using one.
@@ -21,25 +22,24 @@ import { site } from "@/lib/site";
 
 const EMPTY: ResetState = {};
 
+/* The same frame as signing in, with a different photo of the yard on each
+   step so the pages do not look like one screen that failed to change. */
 function Shell({
   title,
   intro,
+  image,
   children,
 }: {
   title: string;
   intro: string;
+  image: string;
   children: React.ReactNode;
 }) {
   return (
-    <div className="bg-canvas px-4 py-14 text-white md:py-20">
-      <div className="border-line bg-card mx-auto w-full max-w-md rounded-3xl border p-8 sm:p-10">
-        <h1 className="mb-2 text-2xl font-extrabold tracking-tight sm:text-3xl">
-          {title}
-        </h1>
-        <p className="mb-8 text-sm text-gray-400">{intro}</p>
-        {children}
-      </div>
-    </div>
+    <AuthShell image={image}>
+      <AuthHeading title={title} intro={intro} />
+      {children}
+    </AuthShell>
   );
 }
 
@@ -50,20 +50,21 @@ export function ForgotPasswordForm() {
     <Shell
       title="Forgotten your password"
       intro="Tell us your email address and we will send you a link to set a new one."
+      image="/images/12.webp"
     >
       {state.done ? (
         <>
           <p
             role="status"
-            className="border-line rounded-xl border bg-field p-4 text-sm text-gray-200"
+            className="border-snow-line bg-snow rounded-control border p-4 text-sm text-black"
           >
             {state.message}
           </p>
-          <p className="mt-6 text-sm text-gray-400">
+          <p className="text-graphite mt-6 text-sm">
             Nothing arrived? Check the spam folder, or call us on{" "}
             <a
               href={`tel:${site.contact.phoneE164}`}
-              className="text-brand-text font-semibold"
+              className="text-brand font-semibold"
             >
               {site.contact.phone}
             </a>
@@ -84,9 +85,9 @@ export function ForgotPasswordForm() {
         </form>
       )}
 
-      <p className="border-line mt-8 border-t pt-6 text-sm text-gray-400">
+      <p className="border-snow-line text-graphite mt-8 border-t pt-6 text-sm">
         Remembered it?{" "}
-        <Link href="/login" className="text-brand-text font-semibold hover:underline">
+        <Link href="/login" className="text-brand font-semibold hover:underline">
           Sign in
         </Link>
       </p>
@@ -99,10 +100,14 @@ export function ResetPasswordForm({ token }: { token: string }) {
 
   if (state.done) {
     return (
-      <Shell title="Password changed" intro="You can sign in with it now.">
+      <Shell
+        title="Password changed"
+        intro="You can sign in with it now."
+        image="/images/5.webp"
+      >
         <Link
           href="/login"
-          className="bg-brand hover:bg-brand-hover block w-full rounded-xl px-4 py-3.5 text-center font-bold text-white transition-colors"
+          className="bg-brand hover:bg-brand-hover rounded-control flex h-12 w-full items-center justify-center px-5 text-sm font-semibold text-white transition-colors"
         >
           Sign in
         </Link>
@@ -114,6 +119,7 @@ export function ResetPasswordForm({ token }: { token: string }) {
     <Shell
       title="Set a new password"
       intro="Choose something you have not used elsewhere."
+      image="/images/5.webp"
     >
       <form action={action} className="space-y-5">
         <input type="hidden" name="token" value={token} />
@@ -158,7 +164,7 @@ function Field({
     <div>
       <label
         htmlFor={name}
-        className="mb-2 block text-xs font-semibold tracking-wider text-gray-400 uppercase"
+        className="mb-2 block text-sm font-semibold text-black"
       >
         {label}
       </label>
@@ -169,12 +175,12 @@ function Field({
         autoComplete={autoComplete}
         required
         aria-invalid={error ? true : undefined}
-        className={`focus:ring-brand/30 w-full rounded-xl border bg-field px-4 py-3 text-base text-white transition-colors focus:ring-4 focus:outline-none ${
-          error ? "border-brand" : "focus:border-brand border-line"
+        className={`focus:ring-brand/15 rounded-control h-12 w-full border bg-white px-4 text-base text-black transition-colors focus:ring-4 focus:outline-none ${
+          error ? "border-brand" : "focus:border-brand border-snow-line"
         }`}
       />
-      {hint && <p className="mt-2 text-xs text-gray-500">{hint}</p>}
-      {error && <p className="text-brand-text mt-2 text-sm">{error}</p>}
+      {hint && <p className="text-graphite mt-2 text-sm">{hint}</p>}
+      {error && <p className="text-brand mt-2 text-sm">{error}</p>}
     </div>
   );
 }
@@ -183,7 +189,7 @@ function Problem({ message }: { message: string }) {
   return (
     <p
       role="alert"
-      className="border-brand/40 rounded-xl border bg-[#1a0d10] p-3.5 text-sm text-gray-100"
+      className="border-brand/30 bg-brand/5 rounded-control border p-3.5 text-sm text-black"
     >
       {message}
     </p>
@@ -197,7 +203,7 @@ function Submit({ children }: { children: React.ReactNode }) {
     <button
       type="submit"
       disabled={pending}
-      className="bg-brand hover:bg-brand-hover w-full rounded-xl px-4 py-3.5 font-bold tracking-wide text-white transition-colors disabled:opacity-60"
+      className="bg-brand hover:bg-brand-hover rounded-control h-12 w-full px-5 text-sm font-semibold text-white transition-colors disabled:opacity-60"
     >
       {pending ? "Please wait..." : children}
     </button>

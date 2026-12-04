@@ -46,7 +46,7 @@ export default function AccountDetailsForm({ account }: { account: Account }) {
       {state.message && (
         <p
           role="status"
-          className="rounded-xl border-line border bg-field p-3 text-sm text-gray-200"
+          className="border-night-line bg-field rounded-control border p-3 text-sm text-gray-200"
         >
           {state.message}
         </p>
@@ -74,7 +74,7 @@ function Field({
     <div>
       <label
         htmlFor={`account-${name}`}
-        className="mb-1.5 block text-xs font-semibold tracking-wide text-gray-400 uppercase"
+        className="mb-2 block text-sm font-semibold text-white"
       >
         {label}
       </label>
@@ -84,7 +84,7 @@ function Field({
         defaultValue={defaultValue}
         autoComplete={autoComplete}
         aria-invalid={error ? true : undefined}
-        className="focus:border-brand w-full rounded-xl border-line border bg-field p-3 text-base text-white transition-colors focus:outline-none"
+        className="focus:border-brand border-night-line bg-field rounded-control h-12 w-full border px-4 text-base text-white transition-colors focus:outline-none"
       />
       {error && <p className="text-brand-text mt-1.5 text-sm">{error}</p>}
     </div>
@@ -98,7 +98,7 @@ function Save() {
     <button
       type="submit"
       disabled={pending}
-      className="bg-brand hover:bg-brand-hover rounded-lg px-5 py-2.5 text-sm font-semibold text-white transition-colors disabled:opacity-60"
+      className="bg-brand hover:bg-brand-hover rounded-control inline-flex h-11 items-center px-5 text-sm font-semibold text-white transition-colors disabled:opacity-60"
     >
       {pending ? "Saving..." : "Save details"}
     </button>

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { withSeoOverride } from "@/lib/seo/override-store";
 import Link from "next/link";
+import { ArrowRight, Car } from "@phosphor-icons/react/dist/ssr";
 import Container from "@/components/layout/Container";
 import JsonLd from "@/components/JsonLd";
-import CategoryHero from "@/components/parts/CategoryHero";
+import CategoryHero, { YARD_PHOTOS } from "@/components/parts/CategoryHero";
 import { MAKE_PAGES } from "@/lib/content/make-pages";
 import { makeStock } from "@/lib/parts/make-stock";
 import { breadcrumbSchema } from "@/lib/schema/breadcrumbs";
@@ -59,32 +60,54 @@ export default async function WreckersHubPage() {
         tagline="CAR WRECKERS, BERKELEY VALE NSW"
         heading="Car Wreckers by Make"
         intro="We dismantle the cars Australians actually drive, and hold their parts by the thousand. Pick your make to see what is on the shelf, inspected, warranted and ready to ship Australia-wide from Berkeley Vale."
+        photo={YARD_PHOTOS.wrx}
       />
 
-      <section className="bg-admin py-14 text-white md:py-20">
+      {/*
+        On the light ground, like the home page's "What We Supply": the makes
+        are the way in to the stock, and white cards under the dark hero make
+        them the obvious next thing to touch. Five across at full width, so
+        the ten makes sit in two even rows.
+      */}
+      <section className="bg-snow py-14 text-black md:py-20">
         <Container>
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {counts.map(({ page, count }) => (
-              <Link
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+            {counts.map(({ page, count }, index) => (
+              <li
                 key={page.slug}
-                href={`/wreckers/${page.slug}`}
-                className="border-line bg-card hover:border-brand group rounded-2xl border p-6 transition-colors"
+                className="home-reveal"
+                style={{ "--i": index % 5 } as React.CSSProperties}
               >
-                <h2 className="group-hover:text-brand-text mb-1 text-lg font-bold transition-colors">
-                  {page.label} Wreckers
-                </h2>
-                {count > 0 && (
-                  <p className="text-brand-text text-sm font-semibold tabular-nums">
-                    {count.toLocaleString("en-AU")} parts in stock
+                <Link
+                  href={`/wreckers/${page.slug}`}
+                  className="group border-snow-line rounded-tile flex h-full flex-col border bg-white p-6 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-20px_rgb(0_0_0/0.35)]"
+                >
+                  <span className="bg-brand/10 text-brand rounded-control mb-6 inline-flex h-10 w-10 items-center justify-center">
+                    <Car size={20} weight="duotone" aria-hidden="true" />
+                  </span>
+                  <h2 className="font-display text-lg font-semibold tracking-tight">
+                    {page.label} Wreckers
+                  </h2>
+                  {count > 0 && (
+                    <p className="text-brand mt-1 text-sm font-semibold tabular-nums">
+                      {count.toLocaleString("en-AU")} parts in stock
+                    </p>
+                  )}
+                  <p className="text-graphite mt-3 text-[0.9rem] leading-relaxed">
+                    {page.popularModels.slice(0, 4).join(", ")}
+                    {page.popularModels.length > 4 ? " and more" : ""}
                   </p>
-                )}
-                <p className="mt-3 text-sm leading-relaxed text-gray-400">
-                  {page.popularModels.slice(0, 4).join(", ")}
-                  {page.popularModels.length > 4 ? " and more" : ""}
-                </p>
-              </Link>
+                  <span className="text-brand mt-auto pt-5" aria-hidden="true">
+                    <ArrowRight
+                      size={16}
+                      weight="bold"
+                      className="transition-transform group-hover:translate-x-1"
+                    />
+                  </span>
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
         </Container>
       </section>
     </>

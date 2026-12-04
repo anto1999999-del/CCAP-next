@@ -3,14 +3,19 @@ import { withSeoOverride } from "@/lib/seo/override-store";
 import Image from "next/image";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
+import {
+  ArrowRight,
+  Certificate,
+  MapPin,
+  Truck,
+} from "@phosphor-icons/react/dist/ssr";
 import Container from "@/components/layout/Container";
-import PageHero from "@/components/layout/PageHero";
-import SectionHeading from "@/components/layout/SectionHeading";
 import ContactFormSection from "@/components/ContactFormSection";
 import {
   WhatWeSupply,
   WhyChooseUs,
   WhyUsedParts,
+  YardHero,
 } from "@/components/sections/MarketingSections";
 import { ABOUT_SUPPLY_CARDS, SERVICE_AREAS } from "@/lib/content/sections";
 import { breadcrumbSchema } from "@/lib/schema/breadcrumbs";
@@ -42,120 +47,174 @@ export default function AboutPage() {
         ])}
       />
 
-      <PageHero
+      <YardHero
         eyebrow="Berkeley Vale NSW"
-        title="ABOUT US"
+        title="About us"
         subtitle="A licensed auto dismantler on the Central Coast, supplying used engines, gearboxes, panels and electrical parts. Inspected before they leave the yard and shipped Australia-wide."
-        image="/images/AboutUs.webp"
+        image={{
+          src: "/images/12.webp",
+          alt: "A Subaru XV in the Central Coast Auto Parts yard at Berkeley Vale",
+        }}
         actions={[
-          { href: "/products", label: "BROWSE PARTS" },
-          { href: "/contact", label: "CONTACT US" },
+          { href: "/products", label: "Browse parts" },
+          { href: "/contact", label: "Contact us" },
+        ]}
+        proof={[
+          { icon: Certificate, label: "Licensed NSW auto dismantler" },
+          { icon: Truck, label: "Freight Australia-wide" },
         ]}
       />
 
-      <div className="bg-admin py-16 md:py-20">
-        <Container>
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
-            <div className="order-2 lg:order-1">
-              <div className="border-line relative overflow-hidden rounded-2xl border">
-                <Image
-                  src="/images/about us image.png"
-                  alt="The Central Coast Auto Parts yard at Berkeley Vale"
-                  width={1200}
-                  height={800}
-                  className="h-auto w-full"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
-              </div>
+      {/*
+        The story beside the yard itself. These were a business-card graphic
+        with the phone number set in an image; the yard's own photographs say
+        more about a wrecker than its letterhead does.
+      */}
+      <section className="bg-snow font-body py-14 text-black md:py-20">
+        <Container className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="order-2 grid grid-cols-2 gap-4 lg:order-1 lg:col-span-6">
+            <div className="rounded-tile relative col-span-2 aspect-[16/10] overflow-hidden">
+              <Image
+                src="/images/16.webp"
+                alt="The Central Coast Auto Parts yard at Berkeley Vale"
+                fill
+                sizes="(min-width: 1024px) 600px, 100vw"
+                className="object-cover"
+              />
             </div>
+            <div className="rounded-tile relative aspect-[4/3] overflow-hidden">
+              <Image
+                src="/images/5.webp"
+                alt="A Holden Colorado 7 under cover at the yard"
+                fill
+                sizes="(min-width: 1024px) 300px, 50vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="rounded-tile relative aspect-[4/3] overflow-hidden">
+              <Image
+                src="/images/3.webp"
+                alt="A Lexus IS with its stock details on the windscreen"
+                fill
+                sizes="(min-width: 1024px) 300px, 50vw"
+                className="object-cover"
+              />
+            </div>
+          </div>
 
-            <div className="order-1 lg:order-2">
-              <h2 className="mb-6 text-2xl leading-tight font-extrabold tracking-tight text-balance text-white md:text-3xl">
-                Central Coast&apos;s Trusted Car Wreckers &amp; Used Auto Parts
-                Supplier, Berkeley Vale NSW
-              </h2>
+          <div className="order-1 lg:order-2 lg:col-span-6">
+            <h2 className="font-display mb-6 text-[clamp(1.7rem,2.5vw,2.2rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-balance">
+              Central Coast&apos;s Trusted Car Wreckers &amp; Used Auto Parts
+              Supplier, Berkeley Vale NSW
+            </h2>
 
-              <div className="space-y-5 text-base leading-relaxed text-gray-300 md:text-lg">
-                <p>
-                  Central Coast Auto Parts is a licensed auto dismantler and used
-                  car parts supplier based in{" "}
-                  <span className="font-semibold text-white">
-                    Berkeley Vale, NSW
+            <div className="text-graphite space-y-4 text-[0.95rem] leading-relaxed">
+              <p>
+                Central Coast Auto Parts is a licensed auto dismantler and used
+                car parts supplier based in{" "}
+                <span className="font-semibold text-black">
+                  Berkeley Vale, NSW
+                </span>
+                . We supply quality second-hand{" "}
+                {PART_LINKS.map((link, index) => (
+                  <span key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="text-brand font-medium underline-offset-2 hover:underline"
+                    >
+                      {link.label}
+                    </Link>
+                    {index < PART_LINKS.length - 1 ? ", " : ""}
                   </span>
-                  . We supply quality second-hand{" "}
-                  {PART_LINKS.map((link, index) => (
-                    <span key={link.href}>
-                      <Link
-                        href={link.href}
-                        className="text-brand-text hover:underline"
-                      >
-                        {link.label}
-                      </Link>
-                      {index < PART_LINKS.length - 1 ? ", " : ""}
-                    </span>
-                  ))}{" "}
-                  and more, for cars, 4WDs, vans and light commercials across
-                  all major Japanese, Korean, European and Australian makes and
-                  models.
-                </p>
-                <p>
-                  Every part is carefully inspected before sale and all major
-                  components are sold with a{" "}
-                  <span className="text-brand-text font-bold">warranty</span> for your
-                  peace of mind. We are a fully licensed operation (Licence No.{" "}
-                  {site.contact.licence}) committed to quality and honest service
-                  on every job.
-                </p>
-                <p>
-                  We supply smash repairers, mechanics, insurance companies and
-                  everyday customers across the Central Coast (Gosford, Wyong,
-                  Tuggerah and beyond) as well as Newcastle, Sydney and
-                  Australia-wide with fast freight and same-day dispatch where
-                  possible. Can&apos;t find what you need? Call us on{" "}
-                  <a
-                    href={`tel:${site.contact.phoneE164}`}
-                    className="text-brand-text font-semibold hover:underline"
-                  >
-                    {site.contact.phone}
-                  </a>{" "}
-                  and we&apos;ll check our full stock for you.
-                </p>
-              </div>
-
-              <Link
-                href="/contact"
-                className="bg-brand hover:bg-brand-hover mt-8 inline-block rounded-xl px-8 py-3 font-semibold tracking-wide text-white uppercase transition-colors"
-              >
-                Contact Us
-              </Link>
+                ))}{" "}
+                and more, for cars, 4WDs, vans and light commercials across all
+                major Japanese, Korean, European and Australian makes and
+                models.
+              </p>
+              <p>
+                Every part is carefully inspected before sale and all major
+                components are sold with a{" "}
+                <span className="text-brand font-semibold">warranty</span> for
+                your peace of mind. We are a fully licensed operation (Licence
+                No. {site.contact.licence}) committed to quality and honest
+                service on every job.
+              </p>
+              <p>
+                We supply smash repairers, mechanics, insurance companies and
+                everyday customers across the Central Coast (Gosford, Wyong,
+                Tuggerah and beyond) as well as Newcastle, Sydney and
+                Australia-wide with fast freight and same-day dispatch where
+                possible. Can&apos;t find what you need? Call us on{" "}
+                <a
+                  href={`tel:${site.contact.phoneE164}`}
+                  className="text-brand font-semibold underline-offset-2 hover:underline"
+                >
+                  {site.contact.phone}
+                </a>{" "}
+                and we&apos;ll check our full stock for you.
+              </p>
             </div>
+
+            <Link
+              href="/contact"
+              className="group bg-brand hover:bg-brand-hover rounded-control mt-8 inline-flex h-11 items-center gap-2 px-5 text-sm font-semibold text-white transition-colors active:translate-y-px"
+            >
+              Contact Us
+              <ArrowRight
+                size={16}
+                weight="bold"
+                aria-hidden="true"
+                className="transition-transform group-hover:translate-x-0.5"
+              />
+            </Link>
           </div>
         </Container>
-      </div>
+      </section>
 
-      {/* About lists the same categories as Home but without linking them. */}
-      <WhatWeSupply cards={ABOUT_SUPPLY_CARDS} linked={false} />
+      {/*
+        About lists the same categories as Home but without linking them. On
+        the dark ground here because the sections either side are light.
+      */}
+      <WhatWeSupply cards={ABOUT_SUPPLY_CARDS} linked={false} ground="dark" />
 
-      <section className="border-line bg-admin border-t py-16 text-white md:py-20">
+      <section className="bg-snow font-body py-14 text-black md:py-20">
         <Container>
-          <SectionHeading
-            className="mb-10"
-            eyebrow="Local and nationwide"
-            title="Areas We Serve"
-            intro="Based in Berkeley Vale, we supply used car parts locally and ship Australia-wide every business day."
-          />
-
-          <div className="mx-auto grid max-w-5xl grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-            {SERVICE_AREAS.map((location) => (
-              <div
-                key={location.area}
-                className="border-line bg-card rounded-2xl border px-4 py-4 text-center"
-              >
-                <p className="text-sm font-bold text-white">{location.area}</p>
-                <p className="mt-0.5 text-xs text-gray-500">{location.note}</p>
-              </div>
-            ))}
+          <div className="mb-9 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <p className="text-brand mb-3 text-sm font-semibold">
+                Local and nationwide
+              </p>
+              <h2 className="font-display text-[clamp(1.7rem,2.5vw,2.2rem)] leading-[1.08] font-semibold tracking-[-0.03em]">
+                Areas We Serve
+              </h2>
+            </div>
+            <p className="text-graphite max-w-[46ch] text-[0.95rem] leading-relaxed">
+              Based in Berkeley Vale, we supply used car parts locally and ship
+              Australia-wide every business day.
+            </p>
           </div>
+
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            {SERVICE_AREAS.map((location, index) => (
+              <li
+                key={location.area}
+                className="home-reveal border-snow-line rounded-control flex items-center gap-3 border bg-white p-3"
+                style={{ "--i": index % 6 } as React.CSSProperties}
+              >
+                <span className="bg-brand/10 text-brand rounded-control inline-flex h-9 w-9 shrink-0 items-center justify-center">
+                  <MapPin size={18} weight="duotone" aria-hidden="true" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-sm font-semibold">
+                    {location.area}
+                  </span>
+                  <span className="text-graphite block text-xs">
+                    {location.note}
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
 

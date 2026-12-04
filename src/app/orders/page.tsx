@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { redirect } from "next/navigation";
 import AccountShell, { StatCard } from "@/components/account/AccountShell";
 import PartThumbnail from "@/components/parts/PartThumbnail";
@@ -67,15 +68,21 @@ export default async function OrdersPage() {
       )}
 
       {orders.length === 0 ? (
-        <div className="border-line bg-card rounded-2xl border p-10 text-center">
-          <p className="mb-5 text-gray-300">
+        <div className="border-night-line bg-night-raised rounded-tile border p-10 text-center">
+          <p className="mb-6 text-[0.95rem] text-gray-300">
             You have not ordered anything yet.
           </p>
           <Link
             href="/products"
-            className="bg-brand hover:bg-brand-hover inline-block rounded-xl px-6 py-3 font-semibold text-white transition-colors"
+            className="group bg-brand hover:bg-brand-hover rounded-control inline-flex h-11 items-center gap-2 px-5 text-sm font-semibold text-white transition-colors"
           >
             Browse parts
+            <ArrowRight
+              size={16}
+              weight="bold"
+              aria-hidden="true"
+              className="transition-transform group-hover:translate-x-0.5"
+            />
           </Link>
         </div>
       ) : (
@@ -83,14 +90,14 @@ export default async function OrdersPage() {
           {orders.map((order) => (
             <li
               key={order.id}
-              className="border-line bg-card overflow-hidden rounded-2xl border"
+              className="border-night-line bg-night-raised rounded-tile overflow-hidden border"
             >
-              <div className="border-line/70 flex flex-wrap items-baseline justify-between gap-3 border-b px-5 py-4">
+              <div className="border-night-line flex flex-wrap items-baseline justify-between gap-3 border-b px-5 py-4 md:px-6">
                 <div>
-                  <p className="text-lg font-bold tabular-nums">
+                  <p className="font-display text-xl font-semibold tracking-[-0.02em] tabular-nums">
                     {formatCents(order.amountCents)}
                   </p>
-                  <p className="text-sm text-gray-500">
+                  <p className="text-haze text-sm">
                     {order.placedAt
                       ? AU_DATE.format(new Date(order.placedAt))
                       : ""}
@@ -100,7 +107,7 @@ export default async function OrdersPage() {
                   </p>
                 </div>
                 <span
-                  className={`border-line rounded-full border px-3 py-1 text-xs font-semibold tracking-wide uppercase ${
+                  className={`border-night-line rounded-control border px-3 py-1 text-xs font-semibold ${
                     STATUS_TEXT[order.status] ?? "text-gray-300"
                   }`}
                 >
@@ -108,16 +115,16 @@ export default async function OrdersPage() {
                 </span>
               </div>
 
-              <ul className="divide-line/60 divide-y">
+              <ul className="divide-night-line divide-y">
                 {order.items.map((item, index) => (
                   <li
                     key={`${order.id}-${index}`}
-                    className="flex items-center gap-4 px-5 py-4"
+                    className="flex items-center gap-4 px-5 py-4 md:px-6"
                   >
                     <PartThumbnail
                       src={item.image ?? PART_IMAGE_PLACEHOLDER}
                       alt={item.name}
-                      className="h-16 w-20 flex-shrink-0 rounded-lg object-cover"
+                      className="rounded-control h-16 w-20 flex-shrink-0 object-cover"
                     />
                     <div className="min-w-0 flex-1">
                       {/*
@@ -138,12 +145,12 @@ export default async function OrdersPage() {
                         )}
                       </p>
                       {item.vehicle && (
-                        <p className="truncate text-xs text-gray-500">
+                        <p className="text-haze truncate text-xs">
                           {item.vehicle}
                         </p>
                       )}
                     </div>
-                    <p className="flex-shrink-0 text-sm text-gray-400 tabular-nums">
+                    <p className="text-haze flex-shrink-0 text-sm tabular-nums">
                       {item.quantity} &times; {formatCents(item.priceCents)}
                     </p>
                   </li>
