@@ -22,12 +22,18 @@ export default function PartThumbnail({
   fallbackSrc,
   alt,
   className = "",
+  onUnavailable,
 }: {
   src: string;
   /** Tried once if `src` fails. The small copy, where `src` is the large one. */
   fallbackSrc?: string;
   alt: string;
   className?: string;
+  /**
+   * Called once the photo and its fallback have both failed, so a gallery can
+   * drop it rather than show a "No photo" tile for it.
+   */
+  onUnavailable?: () => void;
 }) {
   const [current, setCurrent] = useState(src);
   const [failed, setFailed] = useState(false);
@@ -62,8 +68,12 @@ export default function PartThumbnail({
       loading="lazy"
       decoding="async"
       onError={() => {
-        if (fallbackSrc && current !== fallbackSrc) setCurrent(fallbackSrc);
-        else setFailed(true);
+        if (fallbackSrc && current !== fallbackSrc) {
+          setCurrent(fallbackSrc);
+        } else {
+          setFailed(true);
+          onUnavailable?.();
+        }
       }}
       className={className}
     />

@@ -37,6 +37,7 @@ const SHOP_LINKS = [
   { href: "/products", label: "Browse All Parts" },
   { href: "/parts", label: "Parts by Category" },
   { href: "/wreckers", label: "Wreckers by Make" },
+  { href: "/on-the-yard", label: "Cars on the Yard" },
   { href: "/sellyourcar", label: "Sell Your Car" },
 ] as const;
 
@@ -199,7 +200,7 @@ function BrandBlock() {
       </ul>
 
       <p className="mt-5 text-xs text-gray-500">
-        Licensed NSW auto dismantler &middot; MD {contact.licence}
+        Licensed NSW Auto Dismantler &middot; {contact.licence}
       </p>
     </div>
   );

@@ -46,6 +46,27 @@ const OWN_SPELLING: Record<string, string> = {
   "bt-50": "BT-50",
   wrx: "WRX",
   brz: "BRZ",
+  // Makes and badges that are initials.
+  mg: "MG",
+  hs: "HS",
+  zs: "ZS",
+  zst: "ZST",
+  bmw: "BMW",
+  ldv: "LDV",
+  gwm: "GWM",
+  byd: "BYD",
+  rx: "RX",
+  nx: "NX",
+  ux: "UX",
+  is: "IS",
+  gs: "GS",
+  es: "ES",
+  cx9: "CX-9",
+  cx5: "CX-5",
+  cx3: "CX-3",
+  cx30: "CX-30",
+  bt50: "BT-50",
+  "mx-5": "MX-5",
 };
 
 function titleCase(text: string): string {
@@ -94,19 +115,44 @@ function carsIn(parts: readonly CatalogPart[]): Map<string, StockCar> {
   return cars;
 }
 
+/** Newest first: stock numbers are issued in order. */
+function byNewest(a: StockCar, b: StockCar): number {
+  return Number(b.stockNo.slice(2)) - Number(a.stockNo.slice(2));
+}
+
 /**
- * The cars most recently brought in, newest first.
+ * The fewest parts a car can have listed and still count as on the yard.
  *
- * Stock numbers are issued in order, so the highest are the newest arrivals.
- * Only cars with a photo of the car itself are shown: a card without one says
- * nothing a visitor can recognise.
+ * Once a car is nearly stripped it is crushed, but a handful of its parts stay
+ * listed on the shelf for months. On 10 Dec 2026 the feed held 339 stock
+ * numbers, of which 176 had ten or more parts; most of the rest had one to
+ * three and no photo. Ten keeps the cars a visitor could still come and see.
  */
+export const MIN_PARTS_ON_YARD = 10;
+
+/**
+ * The cars on the yard, newest arrival first: those still being dismantled
+ * (see MIN_PARTS_ON_YARD) that have a photo of the car itself, since a card
+ * without one says nothing a visitor can recognise.
+ */
+export function yardCars(parts: readonly CatalogPart[]): StockCar[] {
+  return [...carsIn(parts).values()]
+    .filter((car) => car.photo && car.partCount >= MIN_PARTS_ON_YARD)
+    .sort(byNewest);
+}
+
+/** The newest few, for the home page. */
 export function newestStockCars(
   parts: readonly CatalogPart[],
   count: number,
 ): StockCar[] {
-  return [...carsIn(parts).values()]
-    .filter((car) => car.photo)
-    .sort((a, b) => Number(b.stockNo.slice(2)) - Number(a.stockNo.slice(2)))
-    .slice(0, count);
+  return yardCars(parts).slice(0, count);
+}
+
+/** "Hyundai" to "hyundai", "Mercedes-Benz" to "mercedes-benz": the filter's URL form. */
+export function makeSlug(make: string): string {
+  return make
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 }

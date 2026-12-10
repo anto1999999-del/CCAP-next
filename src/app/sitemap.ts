@@ -68,6 +68,7 @@ export default async function sitemap(props: {
     { url: `${site.url}/`, changeFrequency: "weekly", priority: 1 },
     { url: `${site.url}/products`, changeFrequency: "daily", priority: 0.9 },
     { url: `${site.url}/parts`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${site.url}/on-the-yard`, changeFrequency: "daily", priority: 0.7 },
     { url: `${site.url}/about`, changeFrequency: "yearly", priority: 0.6 },
     { url: `${site.url}/contact`, changeFrequency: "yearly", priority: 0.6 },
     {

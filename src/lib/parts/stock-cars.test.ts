@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { newestStockCars } from "./stock-cars";
+import {
+  MIN_PARTS_ON_YARD,
+  makeSlug,
+  newestStockCars,
+  yardCars,
+} from "./stock-cars";
 import type { CatalogPart, PartImage } from "./types";
 
 const VEHICLE: PartImage = {
@@ -38,20 +43,30 @@ const part = (
   images,
 });
 
-describe("newestStockCars", () => {
+/** A car with enough parts listed to count as on the yard. */
+const car = (
+  stockNo: string,
+  images: PartImage[] | null = [VEHICLE],
+  ...rest: [string?, string?, (string | number)?]
+) =>
+  Array.from({ length: MIN_PARTS_ON_YARD }, () =>
+    part(stockNo, images, ...(rest.filter((x) => x !== undefined) as [])),
+  );
+
+describe("yardCars", () => {
   it("groups parts by the car they came off and counts them", () => {
     const parts = [
+      ...car("CC0487"),
       part("CC0487"),
-      part("CC0487"),
-      part("CC0300", [VEHICLE], "HYUNDAI", "STARIA", 2024),
+      ...car("CC0300", [VEHICLE], "HYUNDAI", "STARIA", 2024),
     ];
-    expect(newestStockCars(parts, 10)).toEqual([
+    expect(yardCars(parts)).toEqual([
       {
         stockNo: "CC0487",
         year: "2025",
         make: "Kia",
         model: "Sorento",
-        partCount: 2,
+        partCount: MIN_PARTS_ON_YARD + 1,
         photo: VEHICLE,
       },
       {
@@ -59,48 +74,64 @@ describe("newestStockCars", () => {
         year: "2024",
         make: "Hyundai",
         model: "Staria",
-        partCount: 1,
+        partCount: MIN_PARTS_ON_YARD,
         photo: VEHICLE,
       },
     ]);
   });
 
-  it("puts the newest stock numbers first and stops at the count", () => {
-    const parts = [part("CC0100"), part("CC0510"), part("CC0300")];
-    expect(newestStockCars(parts, 2).map((car) => car.stockNo)).toEqual([
-      "CC0510",
-      "CC0300",
-    ]);
+  it("leaves out a car that is nearly stripped", () => {
+    const parts = [...car("CC0001"), part("CC0002"), part("CC0002")];
+    expect(yardCars(parts).map((c) => c.stockNo)).toEqual(["CC0001"]);
   });
 
   it("uses the car's own photo, found on any of its parts", () => {
     const parts = [
       part("CC0001", [PART_PHOTO]),
-      part("CC0001", [PART_PHOTO, VEHICLE]),
+      ...car("CC0001", [PART_PHOTO, VEHICLE]),
     ];
-    expect(newestStockCars(parts, 1)[0].photo).toEqual(VEHICLE);
+    expect(yardCars(parts)[0].photo).toEqual(VEHICLE);
   });
 
   it("leaves out cars with no photo of the car, and stray stock numbers", () => {
     const parts = [
-      part("CC0002", [PART_PHOTO]),
-      part("GUARD"),
-      part(null),
-      part("CC0001"),
+      ...car("CC0002", [PART_PHOTO]),
+      ...car("GUARD"),
+      ...car("CC0001"),
     ];
-    expect(newestStockCars(parts, 10).map((car) => car.stockNo)).toEqual([
-      "CC0001",
+    expect(yardCars(parts).map((c) => c.stockNo)).toEqual(["CC0001"]);
+  });
+});
+
+describe("newestStockCars", () => {
+  it("puts the newest stock numbers first and stops at the count", () => {
+    const parts = [...car("CC0100"), ...car("CC0510"), ...car("CC0300")];
+    expect(newestStockCars(parts, 2).map((c) => c.stockNo)).toEqual([
+      "CC0510",
+      "CC0300",
+    ]);
+  });
+});
+
+describe("names", () => {
+  it("keeps model names and initials that have their own spelling", () => {
+    const parts = [
+      ...car("CC0486", [VEHICLE], "HYUNDAI", "ILOAD/IMAX"),
+      ...car("CC0497", [VEHICLE], "TOYOTA", "HIACE"),
+      ...car("CC0400", [VEHICLE], "MG", "HS"),
+      ...car("CC0401", [VEHICLE], "MAZDA", "CX9"),
+    ];
+    const names = yardCars(parts).map((c) => `${c.make} ${c.model}`);
+    expect(names).toEqual([
+      "Toyota HiAce",
+      "Hyundai iLoad/iMax",
+      "Mazda CX-9",
+      "MG HS",
     ]);
   });
 
-  it("keeps model names that have their own spelling", () => {
-    const parts = [
-      part("CC0486", [VEHICLE], "HYUNDAI", "ILOAD/IMAX"),
-      part("CC0497", [VEHICLE], "TOYOTA", "HIACE"),
-    ];
-    expect(newestStockCars(parts, 2).map((car) => car.model)).toEqual([
-      "HiAce",
-      "iLoad/iMax",
-    ]);
+  it("turns a make into its filter form", () => {
+    expect(makeSlug("Mercedes-Benz")).toBe("mercedes-benz");
+    expect(makeSlug("Land Rover")).toBe("land-rover");
   });
 });
