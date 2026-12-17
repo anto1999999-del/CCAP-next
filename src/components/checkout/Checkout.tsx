@@ -157,7 +157,6 @@ export default function Checkout({
     key: string;
     quote: CheckoutQuote;
   } | null>(null);
-  const [, startQuoting] = useTransition();
   /*
     Whether a quote has ever come back in this session.
 
@@ -256,17 +255,34 @@ export default function Checkout({
     */
     const delay = hasQuoted.current ? 900 : 0;
 
+    /*
+      A plain call, deliberately not inside startTransition. React holds every
+      transition until all async ones in flight have finished, and a link click
+      is a transition, so while the carrier took its 20 seconds to answer the
+      customer could not leave the page at all (owner report, 17 Dec 2026).
+    */
     const timer = setTimeout(() => {
-      startQuoting(async () => {
-        const quote = await quoteCheckout({
-          lines: identifiers,
-          pickup,
-          suburb: details.suburb.trim(),
-          postcode: details.postcode.trim(),
+      void quoteCheckout({
+        lines: identifiers,
+        pickup,
+        suburb: details.suburb.trim(),
+        postcode: details.postcode.trim(),
+      })
+        /*
+          Outside a transition a failed request no longer reaches an error
+          boundary, so it is answered here, or "Calculating" would stay forever.
+        */
+        .catch(
+          (): CheckoutQuote => ({
+            ok: false,
+            message:
+              "We could not price this just now. Please try again, or call the yard.",
+          }),
+        )
+        .then((quote) => {
+          hasQuoted.current = true;
+          setAnswered({ key, quote });
         });
-        hasQuoted.current = true;
-        setAnswered({ key, quote });
-      });
     }, delay);
 
     return () => clearTimeout(timer);
