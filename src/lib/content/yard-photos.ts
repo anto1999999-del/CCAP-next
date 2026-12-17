@@ -60,6 +60,12 @@ export const NEW_PHOTOS = {
   sorento: fresh("sorento", "Kia Sorento"),
   iload: fresh("iload", "Hyundai iLoad van"),
   i30n: fresh("i30n", "Hyundai i30 N"),
+  /*
+    The front of the i30 N from the yard's eBay store banner, which the owner
+    asked to lead the About page (17 Dec 2026). The banner is the only copy, so
+    this is a crop of it, cut to the hero's 5:4 frame so the grille stays in.
+  */
+  i30nFront: fresh("i30n-front", "Hyundai i30 N"),
   santaFe: fresh("santa-fe", "Hyundai Santa Fe"),
   carnival: fresh("carnival", "Kia Carnival"),
 } as const satisfies Record<string, YardPhoto>;
@@ -69,7 +75,7 @@ export const PAGE_PHOTOS = {
   home: NEW_PHOTOS.sorento,
   homeWhyUs: NEW_PHOTOS.santaFe,
   helpBand: NEW_PHOTOS.iload,
-  about: NEW_PHOTOS.i30n,
+  about: NEW_PHOTOS.i30nFront,
   aboutStory: [NEW_PHOTOS.carnival, NEW_PHOTOS.tasman, NEW_PHOTOS.hiace],
   contact: NEW_PHOTOS.staria,
   contactVisit: NEW_PHOTOS.tasman,
