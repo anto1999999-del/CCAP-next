@@ -82,7 +82,8 @@ type Profile = {
 
 const PROFILES: readonly Profile[] = [
   {
-    href: "https://www.facebook.com/marketplace/profile/61555589287454/",
+    // The yard's current Marketplace profile (Anto, 22 Dec 2026).
+    href: "https://www.facebook.com/marketplace/profile/100005155590795/",
     label: "Central Coast Auto Parts on Facebook",
     Glyph: FacebookLogo,
   },

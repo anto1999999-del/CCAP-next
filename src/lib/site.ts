@@ -67,7 +67,8 @@ export const site = {
    */
   social: [
     "https://www.facebook.com/profile.php?id=61556394574657",
-    "https://www.facebook.com/marketplace/profile/61555589287454/",
+    // Replaced the old Marketplace profile on 22 Dec 2026, at Anto's request.
+    "https://www.facebook.com/marketplace/profile/100005155590795/",
     "https://www.instagram.com/centralcoastautoparts",
     "https://www.gumtree.com.au/web/s-user/1499623032693",
     "https://www.ebay.com.au/str/centralcoastautopartsaus",
